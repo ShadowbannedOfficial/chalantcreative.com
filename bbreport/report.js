@@ -116,12 +116,10 @@
       if (change.kind === 'pending') return { pending: true };
       return { text: change.sentence };
     }
-    if (name === 'postingNonFollowerShare') {
-      var nonFollowerShare = readCount(posting.viewsShareNonFollowers);
-      if (nonFollowerShare.state === 'value') return { text: formatShare(nonFollowerShare.value) };
-      if (nonFollowerShare.state === 'invalid') return { text: nonFollowerShare.message };
-      return { pending: true };
-    }
+    if (name === 'postingNonFollowerShare') return shareToken(posting.viewsShareNonFollowers);
+    if (name === 'postHaltNonFollowerShare') return shareToken(halt.viewsShareNonFollowers);
+    if (name === 'postHaltNonFollowerViews') return countToken(readCount(halt.viewsFromNonFollowers));
+    if (name === 'postHaltNonFollowerChange') return signedShareToken(halt.instagramNonFollowerChange);
     var plain = {
       client: data.client,
       audience: data.audience,
@@ -138,6 +136,19 @@
       return textOrPending(plain[name]);
     }
     return { text: '{{' + name + '}}' };
+  }
+
+  function shareToken(value) {
+    var reading = readCount(value);
+    if (reading.state === 'value') return { text: formatShare(reading.value) };
+    if (reading.state === 'invalid') return { text: reading.message };
+    return { pending: true };
+  }
+
+  function signedShareToken(value) {
+    if (typeof value !== 'number' || !isFinite(value)) return { pending: true };
+    var abs = formatShare(Math.abs(value));
+    return { text: (value < 0 ? '\u2212' : '+') + abs };
   }
 
   function countToken(reading) {
@@ -280,8 +291,14 @@
       if (!item || typeof item !== 'object') return;
       var labelBlank = isBlank(item.label);
       var views = readCount(item.views);
-      if (labelBlank && views.state === 'pending') return;
-      usable.push({ label: labelBlank ? null : String(item.label).trim(), views: views });
+      var viewsLabel = isBlank(item.viewsLabel) ? '' : String(item.viewsLabel).trim();
+      if (labelBlank && views.state === 'pending' && !viewsLabel) return;
+      usable.push({
+        label: labelBlank ? null : String(item.label).trim(),
+        date: isBlank(item.date) ? '' : String(item.date).trim(),
+        views: views,
+        viewsLabel: viewsLabel
+      });
     });
     return usable;
   }
@@ -397,18 +414,8 @@
       section.appendChild(dek);
     }
 
-    section.appendChild(renderSplit(posting, halt, {
-      title: 'Views by audience',
-      note: 'A count is shown only when a count was recorded. Otherwise the line is that side’s share of views.',
-      aLabel: 'Followers',
-      bLabel: 'Non-followers',
-      aKey: 'viewsFromFollowers',
-      bKey: 'viewsFromNonFollowers',
-      aShareKey: 'viewsShareFollowers',
-      bShareKey: 'viewsShareNonFollowers',
-      calloutLabel: copy.calloutLabel,
-      callout: copy.callout
-    }, data, change));
+    section.appendChild(renderAudience(posting, halt, copy, data, change));
+    section.appendChild(renderFormats(posting, halt));
     section.appendChild(renderSplit(posting, halt, {
       title: 'Accounts reached',
       note: 'Accounts reached, split the same way when both sides of a window are filled in.',
@@ -417,27 +424,113 @@
       aKey: 'reachedFollowers',
       bKey: 'reachedNonFollowers'
     }));
-    section.appendChild(renderCount(posting, halt, {
-      title: 'Unfollows',
-      note: 'Accounts that unfollowed during the window.',
-      key: 'unfollows',
-      changeLabel: 'Change'
-    }));
     section.appendChild(renderAverage(posting, halt, metrics));
     section.appendChild(renderExtras(posting, halt));
 
-    var followers = el('article', 'reach-block');
-    followers.appendChild(el('h3', null, 'Followers'));
-    var followerNote = 'Followers on the account. This figure is not split by window.';
-    if (!isBlank(metrics.followersAsOf)) followerNote = 'Followers on the account as of ' + metrics.followersAsOf + '. Not split by window.';
-    followers.appendChild(el('p', 'reach__note', followerNote));
-    var followerNum = el('p', 'reach__num reach__num--solo');
-    followerNum.appendChild(countNode(readCount(metrics.followers)));
-    followers.appendChild(followerNum);
-    section.appendChild(followers);
-
-    section.appendChild(renderTopPosts(metrics));
+    section.appendChild(renderFollowers(metrics));
+    section.appendChild(renderWindowPosts(posting, halt));
     return section;
+  }
+
+  function audienceBasis(period) {
+    var followers = readCount(period.viewsFromFollowers);
+    var nonFollowers = readCount(period.viewsFromNonFollowers);
+    var followerShare = readCount(period.viewsShareFollowers);
+    var nonShare = readCount(period.viewsShareNonFollowers);
+    if (followers.state === 'value' && nonFollowers.state === 'value' && followers.value > 0) {
+      return {
+        follower: followers.value,
+        nonFollower: nonFollowers.value,
+        followerShare: followerShare.state === 'value' ? followerShare.value : (followers.value / (followers.value + nonFollowers.value)) * 100,
+        nonShare: nonShare.state === 'value' ? nonShare.value : (nonFollowers.value / (followers.value + nonFollowers.value)) * 100,
+        counts: true
+      };
+    }
+    if (followerShare.state === 'value' && nonShare.state === 'value' && followerShare.value > 0) {
+      return {
+        follower: followerShare.value,
+        nonFollower: nonShare.value,
+        followerShare: followerShare.value,
+        nonShare: nonShare.value,
+        counts: false
+      };
+    }
+    return null;
+  }
+
+  function formatRatio(nonFollower, follower) {
+    var ratio = nonFollower / follower;
+    return (Math.round(ratio * 10) / 10).toFixed(1) + ' : 1';
+  }
+
+  function renderAudience(posting, halt, copy, data, change) {
+    var block = el('article', 'reach-block ratio');
+    block.appendChild(el('h3', null, 'Views by audience'));
+    block.appendChild(el('p', 'reach__note', 'Non-follower views for each view from someone already following.'));
+    var pair = el('div', 'ratio__pair');
+    pair.appendChild(ratioColumn(posting, 'While posting'));
+    pair.appendChild(ratioColumn(halt, 'When Nativz took over'));
+    block.appendChild(pair);
+    if (!isBlank(copy.ratioCaption)) block.appendChild(el('p', 'ratio__caption', copy.ratioCaption));
+    if (!isBlank(copy.callout)) {
+      var quote = el('blockquote', 'pull');
+      if (!isBlank(copy.calloutLabel)) quote.appendChild(el('span', 'pull__label', copy.calloutLabel));
+      var line = el('p', 'pull__text');
+      appendRich(line, copy.callout, data || {}, change || { kind: 'pending' });
+      quote.appendChild(line);
+      block.appendChild(quote);
+    }
+    return block;
+  }
+
+  function ratioColumn(period, fallback) {
+    var col = el('div', 'ratio__col');
+    var basis = audienceBasis(period);
+    var figure = el('p', 'ratio__figure');
+    if (!basis) figure.appendChild(el('span', 'pending', 'Pending'));
+    else figure.textContent = formatRatio(basis.nonFollower, basis.follower);
+    col.appendChild(figure);
+    col.appendChild(el('h4', 'reach__window', windowName(period, fallback)));
+    if (!basis) {
+      col.appendChild(splitBar({ kind: 'pending' }, windowName(period, fallback) + '. Audience split pending, no bar drawn.'));
+      return col;
+    }
+    var total = basis.nonShare + basis.followerShare;
+    var bar = total === 0 ? { kind: 'undefined' } : {
+      kind: 'ready',
+      aPct: (basis.nonShare / total) * 100,
+      bPct: (basis.followerShare / total) * 100
+    };
+    var visual = splitBar(bar, windowName(period, fallback) + '. Non-followers ' + formatShare(basis.nonShare) + ', followers ' + formatShare(basis.followerShare) + '.');
+    visual.classList.add('ratio__bar');
+    if (visual.firstChild) visual.firstChild.className = 'split__non';
+    if (visual.lastChild && visual.lastChild !== visual.firstChild) visual.lastChild.className = 'split__fol';
+    col.appendChild(visual);
+    col.appendChild(shareLine('Non-followers', { state: 'value', value: basis.nonShare }));
+    col.appendChild(shareLine('Followers', { state: 'value', value: basis.followerShare }));
+    if (basis.counts) {
+      col.appendChild(sideLine('Non-follower views', readCount(period.viewsFromNonFollowers), ''));
+      col.appendChild(sideLine('Follower views', readCount(period.viewsFromFollowers), ''));
+      col.appendChild(instagramCompare(period));
+    } else {
+      col.appendChild(el('p', 'reach__computed', 'Share of views. Counts were not recorded.'));
+    }
+    return col;
+  }
+
+  function instagramCompare(period) {
+    var non = period.instagramNonFollowerChange;
+    var fol = period.instagramFollowerChange;
+    var note = el('p', 'reach__computed');
+    if (typeof non !== 'number' && typeof fol !== 'number') return note;
+    note.appendChild(document.createTextNode('Instagram\u2019s comparison to the prior 30 days. '));
+    if (typeof non === 'number') {
+      note.appendChild(document.createTextNode('Non-followers ' + signedShareToken(non).text + '. '));
+    }
+    if (typeof fol === 'number') {
+      note.appendChild(document.createTextNode('Followers ' + signedShareToken(fol).text + '.'));
+    }
+    return note;
   }
 
   function renderSplit(posting, halt, spec, data, change) {
@@ -548,27 +641,6 @@
     return 'pending';
   }
 
-  function renderCount(posting, halt, spec) {
-    var block = el('article', 'reach-block');
-    block.appendChild(el('h3', null, spec.title));
-    block.appendChild(el('p', 'reach__note', spec.note));
-    var pair = el('div', 'reach__pair');
-    pair.appendChild(countColumn(posting, 'While posting', spec.key));
-    pair.appendChild(countColumn(halt, 'When Nativz took over', spec.key));
-    block.appendChild(pair);
-    var changes = el('div', 'reach__changes');
-    changes.appendChild(changeLine(spec.changeLabel, readCount(posting[spec.key]), readCount(halt[spec.key])));
-    block.appendChild(changes);
-    return block;
-  }
-
-  function countColumn(period, fallback, key) {
-    var col = el('div', 'reach__col');
-    col.appendChild(el('h4', 'reach__window', windowName(period, fallback)));
-    col.appendChild(sideLine('Unfollows', readCount(period[key]), ''));
-    return col;
-  }
-
   function renderAverage(posting, halt, metrics) {
     var block = el('article', 'reach-block');
     block.appendChild(el('h3', null, 'Average views per post'));
@@ -614,25 +686,165 @@
   function renderExtras(posting, halt) {
     var rows = [
       { label: 'Viewers', key: 'viewers' },
+      { label: 'Interactions', key: 'interactions' },
+      { label: 'Interactions from non-followers', key: 'interactionShareNonFollowers', share: true },
+      { label: 'Accounts engaged', key: 'accountsEngaged' },
       { label: 'Profile visits', key: 'profileVisits' },
       { label: 'Link taps', key: 'linkTaps' }
     ];
     var block = el('article', 'reach-block');
     block.appendChild(el('h3', null, 'Also recorded'));
-    block.appendChild(el('p', 'reach__note', 'Read with the posting window. The same lines for the later window stay pending until they are recorded.'));
+    block.appendChild(el('p', 'reach__note', 'Each line is the figure recorded for that window.'));
     var pair = el('div', 'reach__pair');
     pair.appendChild(extraColumn(posting, 'While posting', rows));
     pair.appendChild(extraColumn(halt, 'When Nativz took over', rows));
     block.appendChild(pair);
+    var changes = el('div', 'reach__changes');
+    rows.forEach(function (row) {
+      var before = readCount(posting[row.key]);
+      var after = readCount(halt[row.key]);
+      var wrap = el('p', 'change reach__change');
+      wrap.appendChild(el('span', 'change__label', 'Change, ' + row.label.toLowerCase()));
+      var value = el('span', 'change__value');
+      fillChange(value, row.share ? pointChange(before, after) : changeBetween(before, after));
+      wrap.appendChild(value);
+      changes.appendChild(wrap);
+    });
+    block.appendChild(changes);
     return block;
+  }
+
+  function pointChange(before, after) {
+    if (!before || !after || before.state !== 'value' || after.state !== 'value') return { kind: 'pending' };
+    var diff = Math.round((after.value - before.value) * 10) / 10;
+    if (diff === 0) return { kind: 'flat', sentence: 'No change from the posting period.' };
+    var abs = Math.abs(diff);
+    var digits = Math.round(abs * 10) % 10 === 0 ? String(Math.round(abs)) : abs.toFixed(1);
+    return { kind: diff > 0 ? 'up' : 'down', pctText: digits + ' points' };
   }
 
   function extraColumn(period, fallback, rows) {
     var col = el('div', 'reach__col');
     col.appendChild(el('h4', 'reach__window', windowName(period, fallback)));
     rows.forEach(function (row) {
-      col.appendChild(sideLine(row.label, readCount(period[row.key]), ''));
+      var reading = readCount(period[row.key]);
+      if (row.share) col.appendChild(shareLine(row.label, reading));
+      else col.appendChild(sideLine(row.label, reading, ''));
     });
+    return col;
+  }
+
+  function renderFormats(posting, halt) {
+    var left = posting.viewsByFormat;
+    var right = halt.viewsByFormat;
+    if (!Array.isArray(left) && !Array.isArray(right)) return document.createDocumentFragment();
+    var block = el('article', 'reach-block');
+    block.appendChild(el('h3', null, 'Views by format'));
+    block.appendChild(el('p', 'reach__note', 'The posting window is a share of views. The later window is the count Instagram showed for each format.'));
+    var pair = el('div', 'reach__pair');
+    pair.appendChild(formatColumn(posting, 'While posting'));
+    pair.appendChild(formatColumn(halt, 'When Nativz took over'));
+    block.appendChild(pair);
+    return block;
+  }
+
+  function formatColumn(period, fallback) {
+    var col = el('div', 'reach__col');
+    col.appendChild(el('h4', 'reach__window', windowName(period, fallback)));
+    var items = Array.isArray(period.viewsByFormat) ? period.viewsByFormat : [];
+    if (!items.length) {
+      col.appendChild(sideLine('Formats', { state: 'pending' }, ''));
+      return col;
+    }
+    var weights = items.map(function (item) {
+      if (typeof item.share === 'number') return item.share;
+      if (typeof item.weight === 'number') return item.weight;
+      return 0;
+    });
+    var sum = weights.reduce(function (total, n) { return total + (n > 0 ? n : 0); }, 0);
+    if (sum > 0) {
+      var bar = el('div', 'split');
+      bar.setAttribute('role', 'img');
+      bar.setAttribute('aria-label', items.map(function (item, i) {
+        return item.label + ' ' + formatPiece(item);
+      }).join(', '));
+      items.forEach(function (item, i) {
+        if (!(weights[i] > 0)) return;
+        var seg = el('span', 'split__seg split__seg--' + i);
+        seg.style.width = ((weights[i] / sum) * 100) + '%';
+        bar.appendChild(seg);
+      });
+      col.appendChild(bar);
+    }
+    items.forEach(function (item) {
+      var row = el('div', 'reach__line');
+      row.appendChild(el('span', 'reach__name', item.label));
+      row.appendChild(el('span', 'reach__num', formatPiece(item)));
+      col.appendChild(row);
+    });
+    return col;
+  }
+
+  function formatPiece(item) {
+    if (!isBlank(item.viewsLabel)) return String(item.viewsLabel);
+    if (typeof item.share === 'number') return formatShare(item.share);
+    return 'Pending';
+  }
+
+  function renderFollowers(metrics) {
+    var block = el('article', 'reach-block');
+    block.appendChild(el('h3', null, 'Followers'));
+    var readings = Array.isArray(metrics.followerReadings) ? metrics.followerReadings : [];
+    if (readings.length) {
+      block.appendChild(el('p', 'reach__note', 'Readings of the account. Not split by window.'));
+      readings.forEach(function (reading) {
+        var count = readCount(reading.count);
+        block.appendChild(sideLine(reading.date || 'Date', count, ''));
+      });
+      if (!isBlank(metrics.followersNote)) block.appendChild(el('p', 'reach__computed', metrics.followersNote));
+      return block;
+    }
+    block.appendChild(el('p', 'reach__note', 'Followers on the account. This figure is not split by window.'));
+    var followerNum = el('p', 'reach__num reach__num--solo');
+    followerNum.appendChild(countNode(readCount(metrics.followers)));
+    block.appendChild(followerNum);
+    return block;
+  }
+
+  function renderWindowPosts(posting, halt) {
+    var block = el('article', 'reach-block');
+    block.appendChild(el('h3', null, 'Top posts'));
+    var pair = el('div', 'reach__pair');
+    pair.appendChild(postsColumn(posting, 'While posting'));
+    pair.appendChild(postsColumn(halt, 'When Nativz took over'));
+    block.appendChild(pair);
+    return block;
+  }
+
+  function postsColumn(period, fallback) {
+    var col = el('div', 'reach__col');
+    col.appendChild(el('h4', 'reach__window', windowName(period, fallback)));
+    var posts = topPosts(period.topPosts);
+    if (!posts.length) {
+      var pending = el('p', 'reach__num reach__num--solo');
+      pending.appendChild(countNode({ state: 'pending' }));
+      col.appendChild(pending);
+      return col;
+    }
+    var list = el('ol', 'posts');
+    posts.forEach(function (post) {
+      var item = el('li', 'post');
+      var name = el('span', 'post__label');
+      if (post.date) name.appendChild(document.createTextNode(post.date + ' '));
+      name.appendChild(document.createTextNode(post.label || 'Pending'));
+      item.appendChild(name);
+      var views = el('span', 'post__views');
+      if (post.viewsLabel) views.textContent = post.viewsLabel;
+      else views.appendChild(countNode(post.views));
+      item.appendChild(views);
+      list.appendChild(item);
+    });
+    col.appendChild(list);
     return col;
   }
 

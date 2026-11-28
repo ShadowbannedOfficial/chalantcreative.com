@@ -66,8 +66,6 @@ window.BBREPORT_DATA = {
       and does not turn them into a count.
     reachedFollowers / reachedNonFollowers
       Accounts reached. Both counts are required before that split is drawn.
-    unfollows
-      Unfollows during the window.
     posts
       Posts in the window.
     avgViewsPerPost
@@ -94,10 +92,20 @@ window.BBREPORT_DATA = {
     viewsShareNonFollowers: 54.3,
     reachedFollowers: null,
     reachedNonFollowers: null,
-    unfollows: null,
     viewers: 22459,
+    interactions: 3268,
+    interactionShareNonFollowers: 20.5,
+    accountsEngaged: 651,
     profileVisits: 5346,
     linkTaps: 288,
+    viewsByFormat: [
+      { label: "Reels", share: 47.8 },
+      { label: "Stories", share: 37.6 },
+      { label: "Posts", share: 14.7 }
+    ],
+    topPosts: [
+      { date: "Sep 23", label: "Blueprint reel", views: 5520 }
+    ],
     /* 3,821 is the average of the 9 reels still on the account:
        1,206; 5,035; 1,736; 4,233; 2,937; 3,847; 4,508; 5,370; 5,520.
        Those nine are not listed on the page. Do not divide 114,586 by 9. */
@@ -107,26 +115,47 @@ window.BBREPORT_DATA = {
     avgNote: "Average of the 9 posts still on the account; 8 of Brian's posts were deleted after the handover and their views were not recoverable."
   },
 
-  /* The thirty days when Nativz took over. views stays null until the real count is in. */
+  /* Last 30 days read November 28, 2026. The in-app chart is Oct 29–Nov 27.
+     Do not divide views by a post count: Insights mixes posts and stories
+     without dates, so there is no per-post average for this window. */
   postHalt: {
     label: "When Nativz took over",
     span: "30 days",
-    views: null,
-    start: "",
-    end: "",
-    viewsFromFollowers: null,
-    viewsFromNonFollowers: null,
-    viewsShareFollowers: null,
-    viewsShareNonFollowers: null,
+    views: 39428,
+    start: "October 29, 2026",
+    end: "November 27, 2026",
+    viewsFromFollowers: 24679,
+    viewsFromNonFollowers: 15597,
+    viewsShareFollowers: 61,
+    viewsShareNonFollowers: 39,
+    /* Instagram’s own comparison to the prior 30 days, ending October 28. */
+    instagramFollowerChange: -53.1,
+    instagramNonFollowerChange: -75.5,
     reachedFollowers: null,
     reachedNonFollowers: null,
-    unfollows: null,
-    viewers: null,
-    profileVisits: null,
-    linkTaps: null,
+    viewers: 6048,
+    interactions: 1367,
+    interactionShareNonFollowers: 14.9,
+    accountsEngaged: 262,
+    profileVisits: 1709,
+    linkTaps: 115,
+    viewsByFormat: [
+      { label: "Stories", viewsLabel: "15K", weight: 15 },
+      { label: "Posts", viewsLabel: "14K", weight: 14 },
+      { label: "Reels", viewsLabel: "11K", weight: 11 },
+      { label: "Live", viewsLabel: "0", weight: 0 }
+    ],
+    topPosts: [
+      { date: "Nov 18", label: "DJ Sofii G flyer", viewsLabel: "3.5K" },
+      { date: "Nov 3", label: "Now Hiring Experienced Servers", viewsLabel: "2.8K" },
+      { date: "Nov 13", label: "Opening Week Recap reel", viewsLabel: "2.1K" },
+      { date: "Nov 16", label: "Reel", viewsLabel: "1.1K" },
+      { date: "Nov 19", label: "Reel", viewsLabel: "1.1K" }
+    ],
     posts: null,
     avgViewsPerPost: null,
-    avgNote: "Counts only posts published after Oct 30, 2026."
+    averageFromWindowTotal: false,
+    avgNote: "No per-post average. Insights mixes 44 posts and stories without dates. Counts only posts published after Oct 30, 2026."
   },
 
   /*
@@ -141,8 +170,13 @@ window.BBREPORT_DATA = {
     A blank label together with null views is skipped. Do not leave a sample row.
   */
   metrics: {
-    followers: 648,
-    followersAsOf: "October 31, 2026",
+    /* Account readings. The difference is not assigned to either window. */
+    followerReadings: [
+      { date: "October 29, 2026", count: 646 },
+      { date: "October 31, 2026", count: 648 },
+      { date: "November 27, 2026", count: 748 }
+    ],
+    followersNote: "From October 29 to November 27, 2026, the count went from 646 to 748. The October 31 reading was 648. The difference is not assigned to either window.",
     avgViewsPerPost: null,
     topPosts: null
   },
@@ -157,9 +191,10 @@ window.BBREPORT_DATA = {
   reach: {
     kicker: "Reach",
     title: "Both windows, by audience.",
-    dek: "Views and accounts reached, split between followers and non-followers, plus unfollows and average views per post. A share of views is shown as a percentage when that is what was recorded. The page does not turn a percentage into a count.",
+    dek: "The lead figure is how many non-follower views the account got for each view from someone already following. Shares stay visible. A count is shown only when Instagram recorded a count.",
+    ratioCaption: "The account went from reaching more new people than existing followers to reaching mostly people who already follow it.",
     calloutLabel: "Why it matters",
-    callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. {{postingNonFollowerShare}} of views in the posting window came from people who were not followers."
+    callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views in the later window were {{postHaltNonFollowerViews}}. Instagram’s comparison to the prior 30 days is {{postHaltNonFollowerChange}}."
   },
 
   /*
@@ -209,5 +244,5 @@ window.BBREPORT_DATA = {
 
   /* Footnote. The page picks one from whether the post-halt total is in. */
   sourcePending: "Instagram views. The thirty days when {{handoffFirm}} took over are still open. That total is expected around {{followUpDate}}.",
-  sourceComplete: "Instagram views for the two thirty-day windows above."
+  sourceComplete: "Instagram Insights. The posting window was read October 31, 2026, about October 1–30. The later window was read November 28, 2026; the in-app chart is October 29–November 27, 2026."
 };
