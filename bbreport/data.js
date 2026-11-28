@@ -5,7 +5,7 @@
    The page draws itself from the values below.
 
    NUMBERS
-     Bare number, no quotes:   114000
+     Bare number, no quotes:   114586
      Not recorded yet:         null      → the page shows Pending
      Do not type a guess, a sample, or 0 unless the real count is zero.
 
@@ -58,31 +58,53 @@ window.BBREPORT_DATA = {
     have the real count. Do not type a sample.
 
     viewsFromFollowers / viewsFromNonFollowers
-      Views in that window. Both numbers are required before a split bar
-      or a percentage. One side alone does not imply the other is zero.
+      View counts. Both are required before a split is drawn from counts.
+      One side alone does not imply the other is zero.
+    viewsShareFollowers / viewsShareNonFollowers
+      Share of views, as a percentage, when Insights gave a percent and not a count.
+      Example of the shape: 45.7 means 45.7%. The page labels these "share of views"
+      and does not turn them into a count.
     reachedFollowers / reachedNonFollowers
-      Accounts reached, same rule.
+      Accounts reached. Both counts are required before that split is drawn.
     unfollows
       Unfollows during the window.
     posts
       Posts in the window.
     avgViewsPerPost
-      Type the average, or leave it null. If it is null and both views and
-      posts are numbers (and posts is not zero), the page divides views by posts.
+      Type the average, or leave it null. If it is null, posts and views are
+      both numbers, posts is not zero, and averageFromWindowTotal is not false,
+      the page divides THIS window's views by THIS window's posts. It never
+      uses the other window.
+    averageFromWindowTotal
+      Set false when the average must not be the window total divided by posts.
+    avgNote
+      A sentence shown under that window's average.
   */
   postingPeriod: {
     label: "While Chalant was posting",
     span: "30 days",
-    views: 114000,
-    start: "",
-    end: "",
+    views: 114586,
+    start: "October 1, 2026",
+    end: "October 30, 2026",
+    /* Instagram Insights, Last 30 days, read October 31, 2026.
+       Shares only. Insights did not give follower and non-follower counts. */
     viewsFromFollowers: null,
     viewsFromNonFollowers: null,
+    viewsShareFollowers: 45.7,
+    viewsShareNonFollowers: 54.3,
     reachedFollowers: null,
     reachedNonFollowers: null,
     unfollows: null,
-    posts: null,
-    avgViewsPerPost: null
+    viewers: 22459,
+    profileVisits: 5346,
+    linkTaps: 288,
+    /* 3,821 is the average of the 9 reels still on the account:
+       1,206; 5,035; 1,736; 4,233; 2,937; 3,847; 4,508; 5,370; 5,520.
+       Those nine are not listed on the page. Do not divide 114,586 by 9. */
+    posts: 9,
+    avgViewsPerPost: 3821,
+    averageFromWindowTotal: false,
+    avgNote: "Average of the 9 posts still on the account; 8 of Brian's posts were deleted after the handover and their views were not recoverable."
   },
 
   /* The thirty days when Nativz took over. views stays null until the real count is in. */
@@ -94,16 +116,22 @@ window.BBREPORT_DATA = {
     end: "",
     viewsFromFollowers: null,
     viewsFromNonFollowers: null,
+    viewsShareFollowers: null,
+    viewsShareNonFollowers: null,
     reachedFollowers: null,
     reachedNonFollowers: null,
     unfollows: null,
+    viewers: null,
+    profileVisits: null,
+    linkTaps: null,
     posts: null,
-    avgViewsPerPost: null
+    avgViewsPerPost: null,
+    avgNote: "Counts only posts published after Oct 30, 2026."
   },
 
   /*
     Account-level figures, not split by window.
-    followers stays null until you have the real count.
+    followers is the account total, with the date it was read.
     avgViewsPerPost here is used only when both windows above are still empty.
     Prefer the avgViewsPerPost field on each window.
     topPosts stays null, or becomes a list of real posts only:
@@ -113,7 +141,8 @@ window.BBREPORT_DATA = {
     A blank label together with null views is skipped. Do not leave a sample row.
   */
   metrics: {
-    followers: null,
+    followers: 648,
+    followersAsOf: "October 31, 2026",
     avgViewsPerPost: null,
     topPosts: null
   },
@@ -128,7 +157,9 @@ window.BBREPORT_DATA = {
   reach: {
     kicker: "Reach",
     title: "Both windows, by audience.",
-    dek: "Views and accounts reached, split between followers and non-followers, plus unfollows and average views per post. A percentage or a split bar appears only when both sides of that window are numbers. Nothing here is estimated."
+    dek: "Views and accounts reached, split between followers and non-followers, plus unfollows and average views per post. A share of views is shown as a percentage when that is what was recorded. The page does not turn a percentage into a count.",
+    calloutLabel: "Why it matters",
+    callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. {{postingNonFollowerShare}} of views in the posting window came from people who were not followers."
   },
 
   /*

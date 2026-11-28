@@ -116,6 +116,12 @@
       if (change.kind === 'pending') return { pending: true };
       return { text: change.sentence };
     }
+    if (name === 'postingNonFollowerShare') {
+      var nonFollowerShare = readCount(posting.viewsShareNonFollowers);
+      if (nonFollowerShare.state === 'value') return { text: formatShare(nonFollowerShare.value) };
+      if (nonFollowerShare.state === 'invalid') return { text: nonFollowerShare.message };
+      return { pending: true };
+    }
     var plain = {
       client: data.client,
       audience: data.audience,
@@ -356,9 +362,11 @@
   }
 
   function resolvedAverage(period) {
+    /* This window only. Never the other window's views or posts. */
     var explicit = readCount(period && period.avgViewsPerPost);
     if (explicit.state === 'value') return { state: 'value', value: explicit.value, source: 'entered' };
     if (explicit.state === 'invalid') return explicit;
+    if (period && period.averageFromWindowTotal === false) return { state: 'pending' };
     var posts = readCount(period && period.posts);
     var views = readCount(period && period.views);
     if (posts.state === 'value' && views.state === 'value') {
@@ -370,7 +378,7 @@
     return { state: 'pending' };
   }
 
-  function renderReach(data) {
+  function renderReach(data, change) {
     var copy = data.reach || {};
     var metrics = data.metrics || {};
     var posting = data.postingPeriod || {};
@@ -391,12 +399,16 @@
 
     section.appendChild(renderSplit(posting, halt, {
       title: 'Views by audience',
-      note: 'Views from followers, and views from people who were not following.',
+      note: 'A count is shown only when a count was recorded. Otherwise the line is that side’s share of views.',
       aLabel: 'Followers',
       bLabel: 'Non-followers',
       aKey: 'viewsFromFollowers',
-      bKey: 'viewsFromNonFollowers'
-    }));
+      bKey: 'viewsFromNonFollowers',
+      aShareKey: 'viewsShareFollowers',
+      bShareKey: 'viewsShareNonFollowers',
+      calloutLabel: copy.calloutLabel,
+      callout: copy.callout
+    }, data, change));
     section.appendChild(renderSplit(posting, halt, {
       title: 'Accounts reached',
       note: 'Accounts reached, split the same way when both sides of a window are filled in.',
@@ -412,10 +424,13 @@
       changeLabel: 'Change'
     }));
     section.appendChild(renderAverage(posting, halt, metrics));
+    section.appendChild(renderExtras(posting, halt));
 
     var followers = el('article', 'reach-block');
     followers.appendChild(el('h3', null, 'Followers'));
-    followers.appendChild(el('p', 'reach__note', 'Followers on the account. This figure is not split by window.'));
+    var followerNote = 'Followers on the account. This figure is not split by window.';
+    if (!isBlank(metrics.followersAsOf)) followerNote = 'Followers on the account as of ' + metrics.followersAsOf + '. Not split by window.';
+    followers.appendChild(el('p', 'reach__note', followerNote));
     var followerNum = el('p', 'reach__num reach__num--solo');
     followerNum.appendChild(countNode(readCount(metrics.followers)));
     followers.appendChild(followerNum);
@@ -425,7 +440,7 @@
     return section;
   }
 
-  function renderSplit(posting, halt, spec) {
+  function renderSplit(posting, halt, spec, data, change) {
     var block = el('article', 'reach-block');
     block.appendChild(el('h3', null, spec.title));
     block.appendChild(el('p', 'reach__note', spec.note));
@@ -434,26 +449,97 @@
     pair.appendChild(splitColumn(halt, 'When Nativz took over', spec));
     block.appendChild(pair);
     var changes = el('div', 'reach__changes');
-    changes.appendChild(changeLine('Change, ' + spec.aLabel.toLowerCase(), readCount(posting[spec.aKey]), readCount(halt[spec.aKey])));
-    changes.appendChild(changeLine('Change, ' + spec.bLabel.toLowerCase(), readCount(posting[spec.bKey]), readCount(halt[spec.bKey])));
+    changes.appendChild(changeLineFor(spec, 'a', posting, halt));
+    changes.appendChild(changeLineFor(spec, 'b', posting, halt));
     block.appendChild(changes);
+    if (!isBlank(spec.callout)) {
+      var quote = el('blockquote', 'pull');
+      if (!isBlank(spec.calloutLabel)) quote.appendChild(el('span', 'pull__label', spec.calloutLabel));
+      var line = el('p', 'pull__text');
+      appendRich(line, spec.callout, data || {}, change || { kind: 'pending' });
+      quote.appendChild(line);
+      block.appendChild(quote);
+    }
     return block;
   }
 
+  function sideMode(period, spec, side) {
+    var countKey = side === 'a' ? spec.aKey : spec.bKey;
+    var shareKey = side === 'a' ? spec.aShareKey : spec.bShareKey;
+    var count = readCount(period[countKey]);
+    var share = shareKey ? readCount(period[shareKey]) : { state: 'pending' };
+    if (count.state === 'value') return { mode: 'count', reading: count };
+    if (share.state === 'value') return { mode: 'share', reading: share };
+    if (count.state === 'invalid') return { mode: 'invalid', reading: count };
+    if (share.state === 'invalid') return { mode: 'invalid', reading: share };
+    return { mode: 'pending', reading: { state: 'pending' } };
+  }
+
+  function changeLineFor(spec, side, posting, halt) {
+    var label = 'Change, ' + (side === 'a' ? spec.aLabel : spec.bLabel).toLowerCase();
+    var left = sideMode(posting, spec, side);
+    var right = sideMode(halt, spec, side);
+    var wrap = el('p', 'change reach__change');
+    wrap.appendChild(el('span', 'change__label', label));
+    var value = el('span', 'change__value');
+    var info = { kind: 'pending' };
+    if (left.mode === 'invalid' || right.mode === 'invalid') {
+      info = { kind: 'undefined', sentence: 'Enter a number or null on both windows before a change can be calculated.' };
+    } else if (left.mode !== 'pending' && left.mode === right.mode) {
+      info = changeBetween(left.reading, right.reading);
+    }
+    fillChange(value, info);
+    wrap.appendChild(value);
+    return wrap;
+  }
+
   function splitColumn(period, fallback, spec) {
-    var a = readCount(period[spec.aKey]);
-    var b = readCount(period[spec.bKey]);
-    var share = splitShare(a, b);
-    var aPct = share.kind === 'ready' ? formatShare(share.aPct) : '';
-    var bPct = share.kind === 'ready' ? formatShare(share.bPct) : '';
-    var detail = spec.aLabel + ' ' + readingWords(a) + ', ' + spec.bLabel + ' ' + readingWords(b);
-    if (share.kind === 'ready') detail += '. ' + aPct + ' and ' + bPct;
-    else if (share.kind === 'undefined') detail += '. Percent is not defined when both sides are zero';
-    else detail += '. No bar drawn';
+    var aCount = readCount(period[spec.aKey]);
+    var bCount = readCount(period[spec.bKey]);
+    var fromCounts = splitShare(aCount, bCount);
+    if (fromCounts.kind === 'ready' || fromCounts.kind === 'undefined' || aCount.state === 'value' || bCount.state === 'value') {
+      var aPct = fromCounts.kind === 'ready' ? formatShare(fromCounts.aPct) : '';
+      var bPct = fromCounts.kind === 'ready' ? formatShare(fromCounts.bPct) : '';
+      var detail = spec.aLabel + ' ' + readingWords(aCount) + ', ' + spec.bLabel + ' ' + readingWords(bCount);
+      if (fromCounts.kind === 'ready') detail += '. ' + aPct + ' and ' + bPct;
+      else if (fromCounts.kind === 'undefined') detail += '. Percent is not defined when both sides are zero';
+      else detail += '. No bar drawn';
+      return reachColumn(period, fallback, [
+        sideLine(spec.aLabel, aCount, aPct),
+        sideLine(spec.bLabel, bCount, bPct)
+      ], fromCounts, detail);
+    }
+    var aShare = spec.aShareKey ? readCount(period[spec.aShareKey]) : { state: 'pending' };
+    var bShare = spec.bShareKey ? readCount(period[spec.bShareKey]) : { state: 'pending' };
+    if (aShare.state === 'value' && bShare.state === 'value') {
+      var sum = aShare.value + bShare.value;
+      var bar = sum === 0 ? { kind: 'undefined' } : {
+        kind: 'ready',
+        aPct: (aShare.value / sum) * 100,
+        bPct: (bShare.value / sum) * 100
+      };
+      var shareDetail = 'Share of views. ' + spec.aLabel + ' ' + formatShare(aShare.value) + ', ' + spec.bLabel + ' ' + formatShare(bShare.value) + '. Counts were not recorded.';
+      var col = reachColumn(period, fallback, [
+        shareLine(spec.aLabel, aShare),
+        shareLine(spec.bLabel, bShare)
+      ], bar, shareDetail);
+      col.appendChild(el('p', 'reach__computed', 'Share of views. Counts were not recorded.'));
+      return col;
+    }
     return reachColumn(period, fallback, [
-      sideLine(spec.aLabel, a, aPct),
-      sideLine(spec.bLabel, b, bPct)
-    ], share, detail);
+      sideLine(spec.aLabel, { state: 'pending' }, ''),
+      sideLine(spec.bLabel, { state: 'pending' }, '')
+    ], { kind: 'pending' }, spec.aLabel + ' pending, ' + spec.bLabel + ' pending. No bar drawn');
+  }
+
+  function shareLine(name, reading) {
+    var row = el('div', 'reach__line');
+    row.appendChild(el('span', 'reach__name', name));
+    var num = el('span', 'reach__num');
+    if (reading.state === 'value') num.textContent = formatShare(reading.value);
+    else num.appendChild(countNode(reading));
+    row.appendChild(num);
+    return row;
   }
 
   function readingWords(reading) {
@@ -519,8 +605,34 @@
     col.appendChild(sideLine('Average', average, ''));
     col.appendChild(sideLine('Posts', readCount(period.posts), ''));
     if (average.source === 'computed') {
-      col.appendChild(el('p', 'reach__computed', 'View total divided by the post count.'));
+      col.appendChild(el('p', 'reach__computed', 'This window’s view total divided by this window’s post count.'));
     }
+    if (!isBlank(period.avgNote)) col.appendChild(el('p', 'reach__computed', period.avgNote));
+    return col;
+  }
+
+  function renderExtras(posting, halt) {
+    var rows = [
+      { label: 'Viewers', key: 'viewers' },
+      { label: 'Profile visits', key: 'profileVisits' },
+      { label: 'Link taps', key: 'linkTaps' }
+    ];
+    var block = el('article', 'reach-block');
+    block.appendChild(el('h3', null, 'Also recorded'));
+    block.appendChild(el('p', 'reach__note', 'Read with the posting window. The same lines for the later window stay pending until they are recorded.'));
+    var pair = el('div', 'reach__pair');
+    pair.appendChild(extraColumn(posting, 'While posting', rows));
+    pair.appendChild(extraColumn(halt, 'When Nativz took over', rows));
+    block.appendChild(pair);
+    return block;
+  }
+
+  function extraColumn(period, fallback, rows) {
+    var col = el('div', 'reach__col');
+    col.appendChild(el('h4', 'reach__window', windowName(period, fallback)));
+    rows.forEach(function (row) {
+      col.appendChild(sideLine(row.label, readCount(period[row.key]), ''));
+    });
     return col;
   }
 
@@ -643,7 +755,7 @@
     chartSection.appendChild(figure);
     frag.appendChild(chartSection);
 
-    frag.appendChild(renderReach(data));
+    frag.appendChild(renderReach(data, change));
 
     var notes = el('section', 'block wrap');
     notes.appendChild(el('p', 'eyebrow', isBlank(narrative.kicker) ? 'Notes' : narrative.kicker));
