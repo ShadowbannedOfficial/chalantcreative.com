@@ -53,13 +53,36 @@ window.BBREPORT_DATA = {
     dekComplete: "The first window is the thirty days Chalant was posting to the {{client}} {{platform}}. The second is the thirty days when {{handoffFirm}} took over."
   },
 
-  /* The thirty days Brian was posting. Views are recorded. Dates are not yet. */
+  /*
+    Both windows use the same extra fields. Leave every one null until you
+    have the real count. Do not type a sample.
+
+    viewsFromFollowers / viewsFromNonFollowers
+      Views in that window. Both numbers are required before a split bar
+      or a percentage. One side alone does not imply the other is zero.
+    reachedFollowers / reachedNonFollowers
+      Accounts reached, same rule.
+    unfollows
+      Unfollows during the window.
+    posts
+      Posts in the window.
+    avgViewsPerPost
+      Type the average, or leave it null. If it is null and both views and
+      posts are numbers (and posts is not zero), the page divides views by posts.
+  */
   postingPeriod: {
     label: "While Chalant was posting",
     span: "30 days",
     views: 114000,
     start: "",
-    end: ""
+    end: "",
+    viewsFromFollowers: null,
+    viewsFromNonFollowers: null,
+    reachedFollowers: null,
+    reachedNonFollowers: null,
+    unfollows: null,
+    posts: null,
+    avgViewsPerPost: null
   },
 
   /* The thirty days when Nativz took over. views stays null until the real count is in. */
@@ -68,17 +91,25 @@ window.BBREPORT_DATA = {
     span: "30 days",
     views: null,
     start: "",
-    end: ""
+    end: "",
+    viewsFromFollowers: null,
+    viewsFromNonFollowers: null,
+    reachedFollowers: null,
+    reachedNonFollowers: null,
+    unfollows: null,
+    posts: null,
+    avgViewsPerPost: null
   },
 
   /*
-    Optional. Leave each one null until you have a real figure.
-    avgViewsPerPost is a number or null.
-    topPosts stays null until you have real posts, then becomes a list:
+    Account-level figures, not split by window.
+    followers stays null until you have the real count.
+    avgViewsPerPost here is used only when both windows above are still empty.
+    Prefer the avgViewsPerPost field on each window.
+    topPosts stays null, or becomes a list of real posts only:
       topPosts: [
         { label: "The real post title", views: null }
       ]
-    Put that post's real view count where null is.
     A blank label together with null views is skipped. Do not leave a sample row.
   */
   metrics: {
@@ -94,10 +125,10 @@ window.BBREPORT_DATA = {
     noteComplete: "Each bar is that window’s share of whichever total is higher."
   },
 
-  metricsSection: {
-    kicker: "Also on the account",
-    title: "Other figures.",
-    dek: "Followers, average views per post, and top posts. Each stays pending until a real figure is entered. Nothing on this page is estimated."
+  reach: {
+    kicker: "Reach",
+    title: "Both windows, by audience.",
+    dek: "Views and accounts reached, split between followers and non-followers, plus unfollows and average views per post. A percentage or a split bar appears only when both sides of that window are numbers. Nothing here is estimated."
   },
 
   /*
