@@ -230,7 +230,7 @@ window.BBREPORT_DATA = {
       "A full week after I uploaded my content, they've given zero notes, change requests or feedback.",
       "Nativz has little reason to move my work forward, as it would put a spotlight on the disparity between metrics. If my content never sees the light of day, there's nothing to compare their performance to. I fully expect my approvals to be slow-rolled and my content written off as not meeting the quality standard, with no further instruction.",
       "I want to thank Sherry and David for honoring this contract. Most people in this industry wouldn't have kept their word after bringing on a firm like Nativz.",
-      "This contract gave me the proof I needed to start my business and land new clients, and I'll always be grateful to you for that.",
+      "This contract gave me the proof I needed to start my business and land new clients, which I've done as a direct result of the opportunity you gave me. I'll always be grateful to you for that.",
       "Looking at the account today, B&B is a business I'd approach as a new client, with a proven strategy to turn it around."
     ]
   },
