@@ -958,7 +958,6 @@
     block.appendChild(el('h3', null, 'Followers'));
     var readings = Array.isArray(metrics.followerReadings) ? metrics.followerReadings : [];
     if (readings.length) {
-      block.appendChild(el('p', 'reach__note', 'Readings of the account. Not split by window.'));
       readings.forEach(function (reading) {
         var count = readCount(reading.count);
         var name = !isBlank(reading.label) ? reading.label : (reading.date || 'Date');
