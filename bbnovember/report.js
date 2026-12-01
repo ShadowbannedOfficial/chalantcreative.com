@@ -958,16 +958,17 @@
 
   function renderFollowers(metrics, posting, halt) {
     var block = el('article', 'reach-block');
-    block.appendChild(el('h3', null, 'Followers'));
+    block.appendChild(el('h3', null, 'Account growth'));
     var readings = Array.isArray(metrics.followerReadings) ? metrics.followerReadings : [];
     if (readings.length) {
+      var chart = followerGrowthChart(readings, posting, halt);
+      if (chart) block.appendChild(chart);
+      block.appendChild(el('h4', 'reach__sub', 'Followers'));
       readings.forEach(function (reading) {
         var count = readCount(reading.count);
         var name = !isBlank(reading.label) ? reading.label : (reading.date || 'Date');
         block.appendChild(sideLine(name, count, ''));
       });
-      var chart = followerGrowthChart(readings, posting, halt);
-      if (chart) block.appendChild(chart);
       if (!isBlank(metrics.followersNote)) block.appendChild(el('p', 'reach__computed', metrics.followersNote));
       return block;
     }
