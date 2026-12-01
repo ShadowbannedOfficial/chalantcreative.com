@@ -839,6 +839,9 @@
         line.appendChild(document.createTextNode(' fewer views.'));
         block.appendChild(line);
       }
+      if (!isBlank(metrics.averageFrequencyNote)) {
+        block.appendChild(el('p', 'reach__note', metrics.averageFrequencyNote));
+      }
     } else {
       block.appendChild(el('p', 'reach__note', 'Pending'));
     }
