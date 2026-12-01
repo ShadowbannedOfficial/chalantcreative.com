@@ -27,7 +27,7 @@
    LINES FOR YOU TO REPLACE start with [Brian:
      They show on the page with a gold "For Brian" tag until you rewrite them.
 
-   AFTER SAVING, refresh /bbreport/
+   AFTER SAVING, refresh /bbnovember/
    ============================================================================= */
 
 window.BBREPORT_DATA = {
