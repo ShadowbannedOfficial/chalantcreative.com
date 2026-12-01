@@ -484,7 +484,7 @@
     }
 
     section.appendChild(renderAudience(posting, halt, copy, data, change));
-    section.appendChild(renderFollowers(metrics));
+    section.appendChild(renderFollowers(metrics, posting, halt));
     section.appendChild(renderFormats(posting, halt));
     section.appendChild(renderExtras(posting, halt, data));
     section.appendChild(renderWindowPosts(posting, halt));
@@ -953,7 +953,7 @@
     return 'Pending';
   }
 
-  function renderFollowers(metrics) {
+  function renderFollowers(metrics, posting, halt) {
     var block = el('article', 'reach-block');
     block.appendChild(el('h3', null, 'Followers'));
     var readings = Array.isArray(metrics.followerReadings) ? metrics.followerReadings : [];
@@ -963,7 +963,8 @@
         var name = !isBlank(reading.label) ? reading.label : (reading.date || 'Date');
         block.appendChild(sideLine(name, count, ''));
       });
-      if (!isBlank(metrics.followersNote)) block.appendChild(el('p', 'reach__computed', metrics.followersNote));
+      var chart = followerGrowthChart(readings, posting, halt);
+      if (chart) block.appendChild(chart);
       return block;
     }
     block.appendChild(el('p', 'reach__note', 'Followers on the account. This figure is not split by window.'));
@@ -971,6 +972,52 @@
     followerNum.appendChild(countNode(readCount(metrics.followers)));
     block.appendChild(followerNum);
     return block;
+  }
+
+  function growthPercent(from, to) {
+    if (!(from > 0) || typeof to !== 'number') return null;
+    return ((to - from) / from) * 100;
+  }
+
+  function formatGrowthPct(pct) {
+    var rounded = Math.round(pct * 10) / 10;
+    var body = Math.round(rounded * 10) % 10 === 0 ? String(Math.round(rounded)) : rounded.toFixed(1);
+    return (rounded > 0 ? '+' : '') + body + '%';
+  }
+
+  function followerGrowthChart(readings, posting, halt) {
+    var counts = readings.map(function (reading) { return readCount(reading.count); });
+    if (counts.length < 3 || counts[0].state !== 'value' || counts[1].state !== 'value' || counts[2].state !== 'value') return null;
+    var spans = [
+      { name: windowName(posting, 'While posting'), from: counts[0].value, to: counts[1].value },
+      { name: windowName(halt, 'When Nativz took over'), from: counts[1].value, to: counts[2].value }
+    ];
+    spans.forEach(function (span) { span.pct = growthPercent(span.from, span.to); });
+    if (spans[0].pct == null || spans[1].pct == null) return null;
+    var shown = spans.map(function (span) { return Math.round(span.pct * 10) / 10; });
+    var pair = el('div', 'reach__pair growth');
+    spans.forEach(function (span, i) {
+      var col = el('div', 'reach__col');
+      col.appendChild(el('h4', 'reach__window', span.name));
+      col.appendChild(el('p', 'growth__pct', formatGrowthPct(span.pct)));
+      col.appendChild(el('p', 'growth__span', formatCount(span.from) + ' \u2192 ' + formatCount(span.to) + ' followers'));
+      var width = shown[0] === 0 ? 0 : (shown[i] / shown[0]) * 100;
+      col.appendChild(growthBar(width, span.name + '. ' + formatGrowthPct(span.pct) + ', drawn at ' + (Math.round(width * 10) / 10) + '% of the posting-period change.'));
+      pair.appendChild(col);
+    });
+    return pair;
+  }
+
+  function growthBar(widthPct, label) {
+    var row = el('div', 'bar bar--under');
+    row.setAttribute('role', 'img');
+    row.setAttribute('aria-label', label);
+    var track = el('div', 'track');
+    var fill = el('span', 'fill');
+    fill.style.width = (isFinite(widthPct) ? widthPct : 0) + '%';
+    track.appendChild(fill);
+    row.appendChild(track);
+    return row;
   }
 
   function renderWindowPosts(posting, halt) {

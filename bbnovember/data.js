@@ -179,7 +179,7 @@ window.BBREPORT_DATA = {
       { date: "October 31, 2026", count: 648 },
       { date: "November 28, 2026", count: 748 }
     ],
-    followersNote: "On September 18, 2026, when Chalant took over, the account had 150 followers. The October 31 reading was 648, and the November 28 reading was 748. The difference is not assigned to either window.",
+    followersNote: "",
     avgViewsPerPost: null,
     topPosts: null
   },
