@@ -63,8 +63,8 @@
   "description": "CHALANT is a Dallas–Fort Worth social media agency. Campaign strategy, content creation, and community management, without paid ads."
 }
 </script>
-<link rel="icon" href="favicon.png?v=launch2">
-<link rel="apple-touch-icon" href="favicon.png?v=launch2">
+<link rel="icon" href="favicon.png?v=launch3">
+<link rel="apple-touch-icon" href="favicon.png?v=launch3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=Montserrat:wght@500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
@@ -458,7 +458,7 @@
 
   /* ---------- Storytelling is king ---------- */
   .story{
-    padding-block:clamp(48px,8vh,96px);
+    padding-block:clamp(48px,8vh,96px) clamp(16px,3vh,32px);
   }
   .story__inner{width:100%}
   .story__eyebrow{
@@ -762,7 +762,7 @@
 
   /* ---------- Evergreen ---------- */
   .follow{
-    padding-block:clamp(88px,16vh,200px) clamp(36px,6vh,72px);
+    padding-block:clamp(16px,3vh,32px) clamp(36px,6vh,72px);
   }
   .follow__stage{
     position:relative;
@@ -1013,113 +1013,6 @@
     text-wrap:pretty;
   }
   .services__pane[hidden]{display:none}
-  .services__bullets{
-    margin:1.05em 0 0;
-    padding:0 0 0 1.15em;
-    max-width:32em;
-    color:#fff;
-    font-family:var(--inter);
-    font-size:clamp(15px,1.2vw,18px);
-    font-weight:400;
-    line-height:1.45;
-    letter-spacing:-.011em;
-  }
-  .services__bullets li{margin:0 0 .42em}
-  .services__bullets li::marker{color:var(--gold)}
-  .services__all{margin-top:1.35em;max-width:46em}
-  .services__all-toggle{
-    display:inline-flex;
-    align-items:center;
-    gap:.55em;
-    margin:0;
-    padding:0 0 .28em;
-    border:0;
-    border-bottom:1px solid rgba(232,201,10,.5);
-    background:none;
-    color:var(--gold);
-    font-family:var(--montserrat);
-    font-size:clamp(11px,.85vw,13px);
-    font-weight:600;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-    cursor:pointer;
-    line-height:1.2;
-  }
-  .services__all-toggle:focus{outline:none}
-  .services__all-toggle:focus-visible{
-    outline:2px solid var(--gold);
-    outline-offset:4px;
-  }
-  .services__all-toggle-mark{
-    display:inline-block;
-    width:.55em;
-    height:.55em;
-    border-right:1.5px solid currentColor;
-    border-bottom:1.5px solid currentColor;
-    transform:rotate(45deg) translateY(-1px);
-    transition:transform .2s ease;
-  }
-  .services__all-toggle[aria-expanded="true"] .services__all-toggle-mark{
-    transform:rotate(225deg) translateY(-1px);
-  }
-  @media (prefers-reduced-motion:reduce){
-    .services__all-toggle-mark{transition:none}
-  }
-  .services__catalog[hidden]{display:none}
-  .services__catalog{
-    grid-column:1/-1;
-    margin-top:0;
-    display:grid;
-    grid-template-columns:1fr;
-    gap:1.35em 2.25em;
-  }
-  @media (min-width:700px){
-    .services__catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
-  }
-  @media (min-width:1100px){
-    .services__catalog{grid-template-columns:repeat(4,minmax(0,1fr))}
-  }
-  @media (min-width:900px){
-    .services__layout:has(#services-catalog:not([hidden])){align-items:start}
-  }
-  .services__catalog-group{min-width:0}
-  .services__catalog-group h4{
-    margin:0 0 .55em;
-    padding-bottom:.35em;
-    border-bottom:1px solid rgba(232,201,10,.4);
-    color:var(--gold);
-    font-family:var(--montserrat);
-    font-size:clamp(11px,.8vw,12px);
-    font-weight:600;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-  }
-  .services__catalog-group ul{
-    margin:0;
-    padding:0;
-    list-style:none;
-    color:#fff;
-    font-family:var(--inter);
-    font-size:clamp(13px,1.05vw,15px);
-    font-weight:400;
-    line-height:1.4;
-    letter-spacing:-.011em;
-  }
-  .services__catalog-group li{
-    margin:0 0 .48em;
-    padding-left:.9em;
-    position:relative;
-  }
-  .services__catalog-group li::before{
-    content:"";
-    position:absolute;
-    left:0;
-    top:.55em;
-    width:.35em;
-    height:.35em;
-    background:var(--gold);
-    border-radius:50%;
-  }
   .services__panel{min-height:0}
 
   /* ---------- The mantra ---------- */
@@ -1930,8 +1823,8 @@
   <nav class="page-nav" aria-label="On this page">
     <ul class="page-nav__list">
       <li><a class="page-nav__link" href="#mantra">The mantra</a></li>
-      <li><a class="page-nav__link" href="#architects">Services</a></li>
       <li><a class="page-nav__link" href="#process">Our process</a></li>
+      <li><a class="page-nav__link" href="#architects">Services</a></li>
       <li><a class="page-nav__link" href="#case-study">Case study</a></li>
     </ul>
   </nav>
@@ -1939,10 +1832,10 @@
     <section class="hero" id="top" aria-label="CHALANT CREATIVE">
       <div class="hero__stage">
         <div class="hero__lockup">
-          <img class="hero__tape" src="tape-b3.svg?v=launch2" alt="" width="8000" height="900" aria-hidden="true">
+          <img class="hero__tape" src="tape-b3.svg?v=launch3" alt="" width="8000" height="900" aria-hidden="true">
           <picture>
-            <source srcset="wordmark.svg?v=launch2" type="image/svg+xml">
-            <img class="hero__logo" src="wordmark.png?v=launch2" alt="CHALANT CREATIVE" width="1370" height="468">
+            <source srcset="wordmark.svg?v=launch3" type="image/svg+xml">
+            <img class="hero__logo" src="wordmark.png?v=launch3" alt="CHALANT CREATIVE" width="1370" height="468">
           </picture>
         </div>
       </div>
@@ -2170,6 +2063,30 @@
       </div>
     </section>
 
+    <section class="process" id="process" aria-labelledby="process-heading">
+      <div class="process__inner">
+        <p class="process__eyebrow" data-animate>Our process</p>
+        <h2 class="process__title" id="process-heading" data-animate>Our Process</h2>
+        <ol class="process__phases" data-animate>
+          <li class="process__phase">
+            <p class="process__phase-label">Months 1–3</p>
+            <h3 class="process__phase-title">Rebuild</h3>
+            <p class="process__phase-body">We spend the first 90 days on a complete rebuild of how your business presents itself to the market: its aesthetic, its message, and its voice. This foundation matters. It sets a posting cadence the platforms reward, and everything after it builds on that.</p>
+          </li>
+          <li class="process__phase">
+            <p class="process__phase-label">Months 4–9</p>
+            <h3 class="process__phase-title">Campaign</h3>
+            <p class="process__phase-body">In month four, we launch a campaign built around your niche, using it as a strength to entertain, educate, and sell. Consistent, quality work tells Instagram and TikTok you’re a reliable creator, and the platforms reward you with reach.</p>
+          </li>
+          <li class="process__phase">
+            <p class="process__phase-label">Month 10 On</p>
+            <h3 class="process__phase-title">Expansion</h3>
+            <p class="process__phase-body">In month ten, we begin this generation’s version of the ad campaign. We never run paid ads through the platforms. They have their place for products and events, but for service businesses they mostly work against you. This is where our approach does its best work: the secret sauce, if you will.</p>
+          </li>
+        </ol>
+        <p class="process__cta" data-animate><a href="#contact">Book a call</a></p>
+      </div>
+    </section>
 
     <section class="services" id="architects" aria-labelledby="services-heading">
       <span id="design" class="services__jump" aria-hidden="true"></span>
@@ -2215,13 +2132,6 @@
                 <p class="services__beat-label">Design</p>
               </div>
               <p class="services__panel-body">We assess your public relations needs and design a campaign to achieve the best market position for your business.</p>
-              <ul class="services__bullets">
-                <li>Audit profiles and analyze competitors.</li>
-                <li>Lock voice, visual style, and content pillars.</li>
-                <li>Clean up bios, highlights, and links across platforms.</li>
-                <li>A 12-month organic, no-ad content strategy.</li>
-                <li>Set a baseline and report each month — keep, kill, or add.</li>
-              </ul>
             </div>
             <div class="services__pane" data-service="creation" role="region" aria-labelledby="service-title-creation" hidden>
               <h3 class="services__panel-title" id="service-title-creation">2. Content Creation</h3>
@@ -2237,77 +2147,18 @@
                 <p class="services__beat-label">Distribute &amp; Amplify</p>
               </div>
               <p class="services__panel-body">We distribute your content, amplify it organically, reply to DMs, handle Google reviews, comment back on posts, and schedule.</p>
-              <ul class="services__bullets">
-                <li>Set up and tend a Google Business Profile.</li>
-                <li>Write on-page titles, descriptions, and schema.</li>
-                <li>Build a keyword and content plan tied to the social calendar.</li>
-                <li>Keep name, address, and phone consistent across local listings.</li>
-                <li>Report on organic search each month.</li>
-              </ul>
-              <div class="services__all">
-                <button type="button" class="services__all-toggle" id="services-all-toggle" aria-expanded="false" aria-controls="services-catalog">
-                  <span class="services__all-toggle-mark" aria-hidden="true"></span>
-                  All services
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="services__catalog" id="services-catalog" hidden>
-            <div class="services__catalog-group">
-              <h4>Strategy</h4>
-              <ul>
-                <li>Look and tone guidelines</li>
-                <li>Content calendar and posting cadence</li>
-                <li>Event planning against the calendar</li>
-                <li>Creative direction and shot lists for on-site teams</li>
-                <li>Weekly progress reports</li>
-              </ul>
-            </div>
-            <div class="services__catalog-group">
-              <h4>Content</h4>
-              <ul>
-                <li>Feed posts, Reels, and Stories</li>
-                <li>Documentary-style and short-form video</li>
-                <li>On-site photography and videography</li>
-                <li>On-site film crew and writers’ room, as scoped</li>
-                <li>Serialized, episode-style content</li>
-                <li>Staff and interview features</li>
-                <li>Editing, captions, and scheduling</li>
-                <li>Guest and customer content, reshared with permission</li>
-                <li>Cross-posting to Facebook, TikTok, and YouTube Shorts</li>
-                <li>Google Business Profile content</li>
-                <li>Website or landing-page refresh, when scoped</li>
-                <li>Clipping campaigns, after the first 90 days</li>
-              </ul>
-            </div>
-            <div class="services__catalog-group">
-              <h4>Community</h4>
-              <ul>
-                <li>DMs and public replies during business hours</li>
-                <li>Comments on posts</li>
-                <li>Google and Yelp review replies</li>
-                <li>Scheduling and publishing</li>
-                <li>Same-day escalation when a manager is needed</li>
-                <li>Content approvals before posting</li>
-              </ul>
-            </div>
-            <div class="services__catalog-group">
-              <h4>Search</h4>
-              <ul>
-                <li>Search Console setup</li>
-                <li>Sitemap, robots.txt, and canonical tags</li>
-                <li>Service, location, and FAQ pages, when scoped</li>
-                <li>Internal links and headings that match the offer</li>
-              </ul>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="beat beat--close" id="involvement" aria-labelledby="involvement-heading">
-      <div class="beat__inner">
-        <h2 class="beat__title beat__title--close" id="involvement-heading">Community involvement, in real time.</h2>
+    <section class="story" id="story" aria-labelledby="story-heading">
+      <div class="story__inner">
+        <p class="story__eyebrow" data-animate>No paid ads</p>
+        <h2 class="story__title" id="story-heading" data-animate>Storytelling Is King</h2>
+        <p class="story__body" data-animate>You can’t buy your way around a good story. A paid ad forces your content onto people’s feeds, and it tells the consumer your content isn’t good enough to be picked up by the algorithm, so you paid Instagram to show it to them.</p>
+        <p class="story__body" data-animate>A story earns its place. People can feel the difference.</p>
       </div>
     </section>
 
@@ -2335,31 +2186,6 @@
             <p class="follow__body">We write, produce, and distribute content people can keep finding.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="process" id="process" aria-labelledby="process-heading">
-      <div class="process__inner">
-        <p class="process__eyebrow" data-animate>Our process</p>
-        <h2 class="process__title" id="process-heading" data-animate>Our Process</h2>
-        <ol class="process__phases" data-animate>
-          <li class="process__phase">
-            <p class="process__phase-label">Months 1–3</p>
-            <h3 class="process__phase-title">Rebuild</h3>
-            <p class="process__phase-body">We spend the first 90 days on a complete rebuild of how your business presents itself to the market: its aesthetic, its message, and its voice. This foundation matters. It sets a posting cadence the platforms reward, and everything after it builds on that.</p>
-          </li>
-          <li class="process__phase">
-            <p class="process__phase-label">Months 4–9</p>
-            <h3 class="process__phase-title">Campaign</h3>
-            <p class="process__phase-body">In month four, we launch a campaign built around your niche, using it as a strength to entertain, educate, and sell. Consistent, quality work tells Instagram and TikTok you’re a reliable creator, and the platforms reward you with reach.</p>
-          </li>
-          <li class="process__phase">
-            <p class="process__phase-label">Month 10 On</p>
-            <h3 class="process__phase-title">Expansion</h3>
-            <p class="process__phase-body">In month ten, we begin this generation’s version of the ad campaign. We never run paid ads through the platforms. They have their place for products and events, but for service businesses they mostly work against you. This is where our approach does its best work: the secret sauce, if you will.</p>
-          </li>
-        </ol>
-        <p class="process__cta" data-animate><a href="#contact">Book a call</a></p>
       </div>
     </section>
 
@@ -2493,15 +2319,6 @@
       </div>
     </section>
 
-    <section class="story" id="story" aria-labelledby="story-heading">
-      <div class="story__inner">
-        <p class="story__eyebrow" data-animate>No paid ads</p>
-        <h2 class="story__title" id="story-heading" data-animate>Storytelling Is King</h2>
-        <p class="story__body" data-animate>You can’t buy your way around a good story. A paid ad forces your content onto people’s feeds, and it tells the consumer your content isn’t good enough to be picked up by the algorithm, so you paid Instagram to show it to them.</p>
-        <p class="story__body" data-animate>A story earns its place. People can feel the difference.</p>
-      </div>
-    </section>
-
     <section class="included" id="included" aria-labelledby="included-heading">
       <div class="included__inner">
         <p class="included__eyebrow" data-animate>What's included</p>
@@ -2608,15 +2425,7 @@
     var pinned = false;
     var index = 0;
     var timer = null;
-    var allToggle = layout.querySelector('.services__all-toggle');
-    var allCatalog = layout.querySelector('#services-catalog');
 
-    function setCatalogOpen(open){
-      if (!allToggle || !allCatalog) return;
-      allToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) allCatalog.removeAttribute('hidden');
-      else allCatalog.setAttribute('hidden', '');
-    }
     function show(id){
       if (ids.indexOf(id) < 0) return;
       current = id;
@@ -2634,13 +2443,6 @@
         pane.classList.toggle('is-active', on);
         if (on) pane.removeAttribute('hidden');
         else pane.setAttribute('hidden', '');
-      });
-      if (current !== 'community') setCatalogOpen(false);
-    }
-    if (allToggle){
-      allToggle.addEventListener('click', function(){
-        var open = allToggle.getAttribute('aria-expanded') !== 'true';
-        setCatalogOpen(open);
       });
     }
 
