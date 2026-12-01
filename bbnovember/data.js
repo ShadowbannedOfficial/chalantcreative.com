@@ -230,7 +230,7 @@ window.BBREPORT_DATA = {
     kicker: "Notes",
     title: "",
     paragraphs: [
-      "Some of Chalant's early growth likely came from the buzz around a new Deep Ellum opening, and a dip after an opening is normal. But a drop this extreme warrants concern. A typical post-opening dip would mainly show up as fewer repeat views from followers. Instead, the sharpest drop came from non-followers, down 75.5%. That means Instagram stopped putting the content in front of new people, which comes down to the content, not the calendar. The scratch kitchen opened last week and another concept is on the way, so the account has fresh reasons for people to discover it. It should be growing at the same pace, not slowing.",
+      "Some of Chalant's early growth was likely helped by the buzz around a new Deep Ellum opening, and a dip after an opening is normal. But buzz alone doesn't earn views or reach, and this drop is extreme and, frankly, warrants concern. The sharpest fall came from non-followers, down 75.5%, which means Instagram stopped showing the content to new people. That comes down to the content, not the calendar. With the scratch kitchen just open and another concept on the way, the account should still be growing at the same pace.",
       "To their credit, Nativz keeps a cohesive look across the content. However, the numbers above show how the audience has responded to it."
     ],
     closing: [
