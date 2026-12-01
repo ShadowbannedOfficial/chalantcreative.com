@@ -191,7 +191,7 @@ window.BBREPORT_DATA = {
     kicker: "Comparison",
     title: "Drawn to scale.",
     notePending: "Bar length follows the recorded view total. The window that is still open has no bar, so it is not read as zero.",
-    noteComplete: "Each bar is that window’s share of whichever total is higher."
+    noteComplete: "That's roughly two-thirds of the account's views gone."
   },
 
   reach: {
