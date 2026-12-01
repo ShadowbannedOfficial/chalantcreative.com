@@ -1188,17 +1188,6 @@
     notes.appendChild(prose);
     frag.appendChild(notes);
 
-    var closingParas = narrative.closing || [];
-    if (closingParas.length) {
-      var closing = el('section', 'block wrap');
-      var closingProse = el('div', 'prose');
-      closingParas.forEach(function (paragraph) {
-        appendCopy(closingProse, paragraph, data, change);
-      });
-      closing.appendChild(closingProse);
-      frag.appendChild(closing);
-    }
-
     frag.appendChild(renderClaims(data, change));
 
     var close = el('section', 'block wrap');
@@ -1256,6 +1245,17 @@
     else source.appendChild(el('span', 'pending', 'Pending'));
     close.appendChild(source);
     frag.appendChild(close);
+
+    var closingParas = narrative.closing || [];
+    if (closingParas.length) {
+      var closing = el('section', 'block wrap');
+      var closingProse = el('div', 'prose');
+      closingParas.forEach(function (paragraph) {
+        appendCopy(closingProse, paragraph, data, change);
+      });
+      closing.appendChild(closingProse);
+      frag.appendChild(closing);
+    }
 
     var foot = el('footer', 'foot');
     var footInner = el('div', 'foot__inner');
