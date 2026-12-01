@@ -231,6 +231,9 @@ window.BBREPORT_DATA = {
       "Around {{handoffDate}}, {{handoffFirm}} took over direction of the account. The total for the thirty days when {{handoffFirm}} took over is {{postHaltViews}}.",
       "[Brian: replace this once the second total is in. Write what the comparison means, and what you recommend.]",
       "To their credit, Nativz keeps a cohesive look across the content, even if it reads sanitized and lifeless. The numbers above show how the audience has responded to it.",
+      "On October 30, I was told to stop posting, and that Nativz would add me to their content portal. After three weeks of repeated requests, they finally gave me access.",
+      "A full week after I uploaded my content, they've given zero notes, change requests or feedback.",
+      "Given the numbers above, Nativz has little reason to move my work forward, and I expect it will be slow-rolled and written off as 'not a proper reel.'",
       "I want to thank Sherry and David for honoring this contract. Most people in this industry wouldn't have kept their word after bringing on a firm like Nativz.",
       "This contract gave me the proof I needed to start my business and land new clients, and I'll always be grateful to you for that.",
       "Looking at the account today, B&B is a business I'd approach as a new client, with a proven strategy to turn it around."
