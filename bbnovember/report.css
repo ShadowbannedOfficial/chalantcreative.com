@@ -244,6 +244,8 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   text-transform: uppercase;
 }
 
+.nowrap { white-space: nowrap; }
+
 .section-title {
   max-width: 16em;
   font-family: var(--heading);

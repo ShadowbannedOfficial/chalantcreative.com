@@ -16,6 +16,23 @@
     return node;
   }
 
+  function appendUnbroken(node, text, pattern) {
+    var source = String(text);
+    var flags = pattern.flags.indexOf('g') === -1 ? pattern.flags + 'g' : pattern.flags;
+    var re = new RegExp(pattern.source, flags);
+    var last = 0;
+    var match;
+    while ((match = re.exec(source))) {
+      if (match.index > last) node.appendChild(document.createTextNode(source.slice(last, match.index)));
+      var word = el('span', 'nowrap');
+      word.textContent = match[0].replace(/-/g, '\u2011');
+      node.appendChild(word);
+      last = match.index + match[0].length;
+      if (!match[0].length) break;
+    }
+    if (last < source.length) node.appendChild(document.createTextNode(source.slice(last)));
+  }
+
   function clear(node) {
     while (node.firstChild) node.removeChild(node.firstChild);
   }
@@ -454,7 +471,8 @@
     var section = el('section', 'block wrap');
     section.id = 'reach';
     section.appendChild(el('p', 'eyebrow', isBlank(copy.kicker) ? 'Reach' : copy.kicker));
-    var title = el('h2', 'section-title', isBlank(copy.title) ? 'Followers vs non-followers' : copy.title);
+    var title = el('h2', 'section-title');
+    appendUnbroken(title, isBlank(copy.title) ? 'Followers vs non\u2011followers' : copy.title, /non[-\u2011]followers/ig);
     title.id = 'reach-heading';
     section.setAttribute('aria-labelledby', 'reach-heading');
     section.appendChild(title);

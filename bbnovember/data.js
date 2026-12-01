@@ -197,7 +197,7 @@ window.BBREPORT_DATA = {
 
   reach: {
     kicker: "Reach",
-    title: "Followers vs non-followers",
+    title: "Followers vs non\u2011followers",
     dek: "",
     ratioCaption: "The account now reaches mostly existing followers instead of new people.",
     calloutLabel: "Why it matters",
