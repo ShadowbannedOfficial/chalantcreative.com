@@ -970,6 +970,7 @@
       list.appendChild(item);
     });
     col.appendChild(list);
+    if (!isBlank(period.topPostsNote)) col.appendChild(el('p', 'reach__computed', period.topPostsNote));
     return col;
   }
 

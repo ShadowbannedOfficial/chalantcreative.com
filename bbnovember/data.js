@@ -151,12 +151,9 @@ window.BBREPORT_DATA = {
       { label: "Live", viewsLabel: "0", weight: 0 }
     ],
     topPosts: [
-      { date: "Nov 18", label: "DJ Sofii G flyer", viewsLabel: "3.5K" },
-      { date: "Nov 3", label: "Now Hiring Experienced Servers", viewsLabel: "2.8K" },
-      { date: "Nov 13", label: "Opening Week Recap reel", viewsLabel: "2.1K" },
-      { date: "Nov 16", label: "Reel", viewsLabel: "1.1K" },
-      { date: "Nov 19", label: "Reel", viewsLabel: "1.1K" }
+      { date: "Nov 18", label: "DJ Sofii G flyer", viewsLabel: "3.5K" }
     ],
+    topPostsNote: "These views came through the collaborator's reach, a good strategy, particularly for weaker content.",
     posts: null,
     avgViewsPerPost: 992,
     medianViewsPerPost: 819,
