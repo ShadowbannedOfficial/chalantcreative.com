@@ -496,6 +496,8 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   border-top: 1px solid var(--rule);
 }
 
+.block > .reach-block:first-child { margin-top: 0; }
+
 .reach-block h3 {
   margin: 0;
   font-family: var(--heading);

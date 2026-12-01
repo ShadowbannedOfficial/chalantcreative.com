@@ -118,8 +118,15 @@
     }
     if (name === 'postingNonFollowerShare') return shareToken(posting.viewsShareNonFollowers);
     if (name === 'postHaltNonFollowerShare') return shareToken(halt.viewsShareNonFollowers);
-    if (name === 'postingNonFollowerAbout') return aboutViewsToken(posting);
-    if (name === 'postHaltNonFollowerViews') return countToken(readCount(halt.viewsFromNonFollowers));
+    if (name === 'postingNonFollowerAbout' || name === 'postHaltNonFollowerViews') {
+      var nonFollowerPair = pairedViewText(
+        viewFigure(posting, 'viewsFromNonFollowers', 'viewsShareNonFollowers'),
+        viewFigure(halt, 'viewsFromNonFollowers', 'viewsShareNonFollowers')
+      );
+      var nonFollowerText = name === 'postingNonFollowerAbout' ? nonFollowerPair.left : nonFollowerPair.right;
+      if (!nonFollowerText) return { pending: true };
+      return { text: nonFollowerText };
+    }
     if (name === 'postHaltNonFollowerChange') return signedShareToken(halt.instagramNonFollowerChange);
     var plain = {
       client: data.client,
@@ -461,15 +468,6 @@
     section.appendChild(renderAudience(posting, halt, copy, data, change));
     section.appendChild(renderFollowers(metrics));
     section.appendChild(renderFormats(posting, halt));
-    section.appendChild(renderSplit(posting, halt, {
-      title: 'Accounts reached',
-      note: 'Accounts reached, split the same way when both sides of a window are filled in.',
-      aLabel: 'Followers',
-      bLabel: 'Non-followers',
-      aKey: 'reachedFollowers',
-      bKey: 'reachedNonFollowers'
-    }));
-    section.appendChild(renderAverage(posting, halt, metrics));
     section.appendChild(renderExtras(posting, halt, data));
     section.appendChild(renderWindowPosts(posting, halt));
     return section;
@@ -514,9 +512,17 @@
   function renderAudience(posting, halt, copy, data, change) {
     var block = el('article', 'reach-block ratio');
     var benchmark = rawRatio(audienceBasis(posting));
+    var nonFollowerViews = pairedViewText(
+      viewFigure(posting, 'viewsFromNonFollowers', 'viewsShareNonFollowers'),
+      viewFigure(halt, 'viewsFromNonFollowers', 'viewsShareNonFollowers')
+    );
+    var followerViews = pairedViewText(
+      viewFigure(posting, 'viewsFromFollowers', 'viewsShareFollowers'),
+      viewFigure(halt, 'viewsFromFollowers', 'viewsShareFollowers')
+    );
     var pair = el('div', 'ratio__pair');
-    pair.appendChild(ratioColumn(posting, 'While posting', benchmark));
-    pair.appendChild(ratioColumn(halt, 'When Nativz took over', benchmark));
+    pair.appendChild(ratioColumn(posting, 'While posting', benchmark, nonFollowerViews.left, followerViews.left));
+    pair.appendChild(ratioColumn(halt, 'When Nativz took over', benchmark, nonFollowerViews.right, followerViews.right));
     block.appendChild(pair);
     if (!isBlank(copy.ratioCaption)) block.appendChild(el('p', 'ratio__caption', copy.ratioCaption));
     if (!isBlank(copy.callout)) {
@@ -530,7 +536,7 @@
     return block;
   }
 
-  function ratioColumn(period, fallback, benchmark) {
+  function ratioColumn(period, fallback, benchmark, nonFollowerViews, followerViews) {
     var col = el('div', 'ratio__col');
     var basis = audienceBasis(period);
     var figure = el('p', 'ratio__figure');
@@ -549,8 +555,8 @@
     col.appendChild(ratioScaleBar(width, name + '. Non-follower ratio drawn at ' + (Math.round(width * 10) / 10) + '% of the posting period.'));
     col.appendChild(shareLine('Non-followers', { state: 'value', value: basis.nonShare }));
     col.appendChild(shareLine('Followers', { state: 'value', value: basis.followerShare }));
-    col.appendChild(viewCountLine('Non-follower views', period, 'viewsFromNonFollowers', 'viewsShareNonFollowers'));
-    col.appendChild(viewCountLine('Follower views', period, 'viewsFromFollowers', 'viewsShareFollowers'));
+    col.appendChild(viewCountLine('Non-follower views', nonFollowerViews));
+    col.appendChild(viewCountLine('Follower views', followerViews));
     if (basis.counts) col.appendChild(instagramCompare(period));
     else col.appendChild(el('p', 'reach__computed', 'Share of views. The view counts are estimated from Instagram\u2019s percentage split.'));
     return col;
@@ -570,13 +576,36 @@
     return track;
   }
 
-  function viewCountLine(label, period, countKey, shareKey) {
-    var count = readCount(period[countKey]);
-    var row = sideLine(label, count.state === 'value' ? count : { state: 'pending' }, '');
-    if (count.state !== 'value') {
-      var estimate = aboutShareViews(period, shareKey);
-      if (!estimate.pending) row.querySelector('.reach__num').textContent = estimate.text;
+  function viewFigure(period, countKey, shareKey) {
+    var count = readCount(period && period[countKey]);
+    if (count.state === 'value') return { kind: 'exact', value: count.value };
+    var views = readCount(period && period.views);
+    var share = readCount(period && period[shareKey]);
+    if (views.state === 'value' && share.state === 'value') {
+      return { kind: 'derived', value: views.value * share.value / 100 };
     }
+    return { kind: 'pending' };
+  }
+
+  function kLabel(n) {
+    return Math.round(n / 1000) + 'K';
+  }
+
+  /* A derived side sets the format for the whole pair, so neither side looks more exact. */
+  function pairedViewText(a, b) {
+    var useK = a.kind === 'derived' || b.kind === 'derived';
+    function text(fig) {
+      if (fig.kind === 'pending') return '';
+      return useK ? kLabel(fig.value) : formatCount(fig.value);
+    }
+    return { left: text(a), right: text(b) };
+  }
+
+  function viewCountLine(label, text) {
+    if (!text) return sideLine(label, { state: 'pending' }, '');
+    var row = el('div', 'reach__line');
+    row.appendChild(el('span', 'reach__name', label));
+    row.appendChild(el('span', 'reach__num', text));
     return row;
   }
 
@@ -631,7 +660,7 @@
   }
 
   function changeLineFor(spec, side, posting, halt) {
-    var label = 'Change, ' + (side === 'a' ? spec.aLabel : spec.bLabel).toLowerCase();
+    var label = side === 'a' ? spec.aLabel : spec.bLabel;
     var left = sideMode(posting, spec, side);
     var right = sideMode(halt, spec, side);
     var wrap = el('p', 'change reach__change');
@@ -716,8 +745,8 @@
     pair.appendChild(averageColumn(halt, 'When Nativz took over', right, rightTypical));
     block.appendChild(pair);
     var changes = el('div', 'reach__changes');
-    changes.appendChild(changeLine('Change, average', left, right));
-    changes.appendChild(changeLine('Change, typical post', leftTypical, rightTypical));
+    changes.appendChild(changeLine('Average', left, right));
+    changes.appendChild(changeLine('Typical post', leftTypical, rightTypical));
     block.appendChild(changes);
     var legacy = readCount(metrics.avgViewsPerPost);
     if (left.state !== 'value' && right.state !== 'value' && legacy.state === 'value') {
@@ -769,7 +798,7 @@
       var before = readCount(posting[row.key]);
       var after = readCount(halt[row.key]);
       var wrap = el('p', 'change reach__change');
-      wrap.appendChild(el('span', 'change__label', 'Change, ' + row.label.toLowerCase()));
+      wrap.appendChild(el('span', 'change__label', row.label));
       var value = el('span', 'change__value');
       fillChange(value, row.share ? pointChange(before, after) : changeBetween(before, after));
       wrap.appendChild(value);
@@ -805,7 +834,7 @@
     if (!Array.isArray(left) && !Array.isArray(right)) return document.createDocumentFragment();
     var block = el('article', 'reach-block');
     block.appendChild(el('h3', null, 'Views by format'));
-    block.appendChild(el('p', 'reach__note', 'Both windows are counts, in the same order. The posting window\u2019s figures are estimates, derived from Instagram\u2019s percentage split of that window\u2019s view total. The later window is the count Instagram showed.'));
+    block.appendChild(el('p', 'reach__note', 'Reels, stories, and posts, in the same order.'));
     var labels = formatLabels(posting, halt);
     var pair = el('div', 'reach__pair');
     pair.appendChild(formatColumn(posting, 'While posting', labels));
@@ -824,13 +853,15 @@
       labels.push(name);
     }
     preferred.forEach(function (name) {
-      var present = [posting.viewsByFormat, halt.viewsByFormat].some(function (list) {
+      var lists = [posting.viewsByFormat, halt.viewsByFormat];
+      var onBoth = lists.every(function (list) {
         return (list || []).some(function (item) { return item.label === name; });
       });
-      if (present) add(name);
+      if (onBoth) add(name);
     });
-    [posting.viewsByFormat, halt.viewsByFormat].forEach(function (list) {
-      (list || []).forEach(function (item) { add(item.label); });
+    (posting.viewsByFormat || []).forEach(function (item) {
+      var onHalt = (halt.viewsByFormat || []).some(function (other) { return other.label === item.label; });
+      if (onHalt) add(item.label);
     });
     return labels;
   }
@@ -872,16 +903,13 @@
       row.appendChild(el('span', 'reach__num', formatPiece(item, period.views)));
       col.appendChild(row);
     });
-    if (items.some(function (item) { return typeof item.share === 'number' && isBlank(item.viewsLabel); })) {
-      col.appendChild(el('p', 'reach__computed', 'Estimated from Instagram\u2019s percentage split.'));
-    }
     return col;
   }
 
   function formatPiece(item, views) {
     if (!isBlank(item.viewsLabel)) return String(item.viewsLabel);
     if (typeof item.share === 'number' && typeof views === 'number') {
-      return aboutLabel(aboutCount(views, item.share));
+      return kLabel(views * item.share / 100);
     }
     if (typeof item.share === 'number') return formatShare(item.share);
     return 'Pending';
@@ -1045,6 +1073,11 @@
       heroBlock.appendChild(dek);
     }
     frag.appendChild(heroBlock);
+
+    var average = el('section', 'block wrap');
+    average.id = 'average';
+    average.appendChild(renderAverage(data.postingPeriod || {}, data.postHalt || {}, data.metrics || {}));
+    frag.appendChild(average);
 
     frag.appendChild(renderReach(data, change));
 
