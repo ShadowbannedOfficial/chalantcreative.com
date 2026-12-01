@@ -544,7 +544,7 @@
       drop.appendChild(document.createTextNode('Views from non-followers dropped '));
       drop.appendChild(el('strong', null, formatShare(Math.abs(nonFollowerDrop))));
       drop.appendChild(document.createTextNode(' under Nativz, and the ratio fell '));
-      drop.appendChild(el('strong', null, isBlank(copy.ratioFell) ? '50%' : copy.ratioFell));
+      drop.appendChild(el('strong', null, isBlank(copy.ratioFell) ? '47%' : copy.ratioFell));
       drop.appendChild(document.createTextNode('.'));
       block.appendChild(drop);
     }
@@ -564,6 +564,8 @@
   }
 
   function followerShareViews(period) {
+    var count = readCount(period && period.viewsFromFollowers);
+    if (count.state === 'value') return kLabelTenths(count.value);
     var views = readCount(period && period.views);
     var share = readCount(period && period.viewsShareFollowers);
     if (views.state !== 'value' || share.state !== 'value') return '';
@@ -664,12 +666,20 @@
     return Math.round(n / 1000) + 'K';
   }
 
-  /* A derived side sets the format for the whole pair, so neither side looks more exact. */
+  function kLabelTenths(n) {
+    var tenths = Math.round(n / 100) / 10;
+    var whole = Math.round(tenths * 10) % 10 === 0;
+    return (whole ? String(Math.round(tenths)) : tenths.toFixed(1)) + 'K';
+  }
+
+  /* A derived side sets the format for the whole pair, so neither side looks more exact.
+     An exact count keeps a tenth when it is not a round thousand, so 15,476 reads 15.5K. */
   function pairedViewText(a, b) {
     var useK = a.kind === 'derived' || b.kind === 'derived';
     function text(fig) {
       if (fig.kind === 'pending') return '';
-      return useK ? kLabel(fig.value) : formatCount(fig.value);
+      if (!useK) return formatCount(fig.value);
+      return fig.kind === 'exact' ? kLabelTenths(fig.value) : kLabel(fig.value);
     }
     return { left: text(a), right: text(b) };
   }

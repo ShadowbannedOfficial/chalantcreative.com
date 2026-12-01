@@ -117,25 +117,23 @@ window.BBREPORT_DATA = {
     avgNote: ""
   },
 
-  /* Last 30 days read November 28, 2026. The in-app chart is Oct 31–Nov 29.
-     The average below is not that view total divided by a post count.
-     It is 24,789 views across 25 feed posts from Oct 31–Nov 30, 2026
-     that had a view count (24,789 / 25 = 991.56, shown as 992).
-     One collab post published from another account had no view count
-     and is excluded. The median of those 25 posts is 819. */
+  /* Oct 31–Nov 29 window, Instagram custom range.
+     Average 1,013 and median 839 are the verified figures for 24 feed posts.
+     averageFromWindowTotal is false, so the page uses those figures
+     instead of dividing the window view total by the post count. */
   postHalt: {
     label: "When Nativz took over",
     span: "30 days",
-    views: 39428,
+    views: 39959,
     start: "October 31, 2026",
     end: "November 29, 2026",
-    viewsFromFollowers: 24679,
-    viewsFromNonFollowers: 15597,
-    viewsShareFollowers: 61,
-    viewsShareNonFollowers: 39,
+    viewsFromFollowers: 24481,
+    viewsFromNonFollowers: 15476,
+    viewsShareFollowers: 61.3,
+    viewsShareNonFollowers: 38.7,
     /* Instagram’s own comparison to the prior 30 days, ending October 28. */
     instagramFollowerChange: -53.1,
-    instagramNonFollowerChange: -75.5,
+    instagramNonFollowerChange: -75.2,
     reachedFollowers: null,
     reachedNonFollowers: null,
     viewers: 6048,
@@ -154,9 +152,9 @@ window.BBREPORT_DATA = {
       { date: "Nov 18", label: "DJ Sofii G flyer", viewsLabel: "3.5K" }
     ],
     topPostsNote: "These views came largely from DJ Sofii G's audience through post collaboration, a good strategy when content isn't landing on its own.",
-    posts: null,
-    avgViewsPerPost: 992,
-    medianViewsPerPost: 819,
+    posts: 24,
+    avgViewsPerPost: 1013,
+    medianViewsPerPost: 839,
     averageFromWindowTotal: false,
     avgNote: ""
   },
@@ -207,7 +205,7 @@ window.BBREPORT_DATA = {
     ratioCaption: "",
     calloutLabel: "Why it matters",
     callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views were {{postingNonFollowerAbout}} under Chalant, and {{postHaltNonFollowerViews}} under Nativz. This explains the fall-off in account growth.",
-    ratioFell: "50%"
+    ratioFell: "47%"
   },
 
   formatCallout: "Reels matter most. They're the main format Instagram uses to test content on new audiences. Fewer Reels views means the content isn't landing\u2026 or passing the test, and that's a big reason reach and views fell.",
@@ -233,7 +231,7 @@ window.BBREPORT_DATA = {
     kicker: "Notes",
     title: "",
     paragraphs: [
-      "Some of Chalant's early growth was likely helped by the buzz around a new Deep Ellum opening, and a dip after an opening is normal. But this drop is extreme and, frankly, warrants concern. The sharpest fall came from non-followers, down 75.5%, which means Instagram stopped showing the content to new people. That comes down to the content, not the calendar. With the scratch kitchen just open and another concept on the way, the account should still be growing at the same pace.",
+      "Some of Chalant's early growth was likely helped by the buzz around a new Deep Ellum opening, and a dip after an opening is normal. But this drop is extreme and, frankly, warrants concern. The sharpest fall came from non-followers, down 75.2%, which means Instagram stopped showing the content to new people. That comes down to the content, not the calendar. With the scratch kitchen just open and another concept on the way, the account should still be growing at the same pace.",
       "To their credit, Nativz keeps a cohesive look across the content. However, the numbers above show how the audience has responded to it."
     ],
     closing: [
