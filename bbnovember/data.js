@@ -192,7 +192,7 @@ window.BBREPORT_DATA = {
 
   engagement: {
     title: "Engagement & Traffic",
-    note: "Each line is the figure recorded for that window."
+    note: ""
   },
 
   reach: {

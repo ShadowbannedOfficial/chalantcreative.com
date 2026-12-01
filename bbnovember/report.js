@@ -834,7 +834,7 @@
     ];
     var block = el('article', 'reach-block');
     block.appendChild(el('h3', null, isBlank(copy.title) ? 'Engagement & Traffic' : copy.title));
-    block.appendChild(el('p', 'reach__note', isBlank(copy.note) ? 'Each line is the figure recorded for that window.' : copy.note));
+    if (!isBlank(copy.note)) block.appendChild(el('p', 'reach__note', copy.note));
     block.appendChild(engagementTable(posting, halt, rows));
     block.appendChild(el('p', 'reach__computed', 'Instagram reports non-follower interactions only as a share of total interactions, so these counts are calculated from those shares.'));
     return block;
