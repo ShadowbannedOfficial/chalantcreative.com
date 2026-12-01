@@ -1163,11 +1163,16 @@
     frag.appendChild(renderReach(data, change));
 
     var notes = el('section', 'block wrap');
-    notes.appendChild(el('p', 'eyebrow', isBlank(narrative.kicker) ? 'Notes' : narrative.kicker));
-    var notesTitle = el('h2', 'section-title', isBlank(narrative.title) ? 'Notes.' : narrative.title);
-    notesTitle.id = 'notes-heading';
-    notes.setAttribute('aria-labelledby', 'notes-heading');
-    notes.appendChild(notesTitle);
+    var notesKicker = isBlank(narrative.kicker) ? 'Notes' : narrative.kicker;
+    notes.appendChild(el('p', 'eyebrow', notesKicker));
+    if (!isBlank(narrative.title)) {
+      var notesTitle = el('h2', 'section-title', narrative.title);
+      notesTitle.id = 'notes-heading';
+      notes.setAttribute('aria-labelledby', 'notes-heading');
+      notes.appendChild(notesTitle);
+    } else {
+      notes.setAttribute('aria-label', notesKicker);
+    }
     var prose = el('div', 'prose');
     (narrative.paragraphs || []).forEach(function (paragraph) {
       appendCopy(prose, paragraph, data, change);
@@ -1190,13 +1195,8 @@
     close.setAttribute('aria-labelledby', 'next-heading');
     close.appendChild(closeTitle);
 
-    var items = (next.items || []).filter(function (item) { return !isBlank(item); });
-    if (!items.length) {
-      var noSteps = el('p', 'dek');
-      noSteps.style.marginTop = '28px';
-      noSteps.appendChild(el('span', 'pending', 'Pending'));
-      close.appendChild(noSteps);
-    } else {
+    var items = (next.items || []).filter(function (item) { return !isBlank(item) && !isDraft(item); });
+    if (items.length) {
       var ol = el('ol', 'steps');
       items.forEach(function (item, index) {
         var li = el('li', 'steps__item');

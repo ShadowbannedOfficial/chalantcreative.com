@@ -223,13 +223,8 @@ window.BBREPORT_DATA = {
 
   narrative: {
     kicker: "Notes",
-    title: "What the two windows are.",
+    title: "",
     paragraphs: [
-      "This note is for {{audience}}, from {{author}} at {{studio}}. It covers the {{client}} {{platform}} account in {{place}}.",
-      "Chalant posted for thirty days. In that window the account received {{postingViews}} views.",
-      "[Brian: replace this with the dates of that posting window and anything you want Sherry and David to remember about the month.]",
-      "Around {{handoffDate}}, {{handoffFirm}} took over direction of the account. The total for the thirty days when {{handoffFirm}} took over is {{postHaltViews}}.",
-      "[Brian: replace this once the second total is in. Write what the comparison means, and what you recommend.]",
       "To their credit, Nativz keeps a cohesive look across the content, even if it reads sanitized and lifeless. The numbers above show how the audience has responded to it.",
       "On October 30, I was told to stop posting, and that Nativz would add me to their content portal. After three weeks of repeated requests, they finally gave me access.",
       "A full week after I uploaded my content, they've given zero notes, change requests or feedback.",
@@ -244,16 +239,13 @@ window.BBREPORT_DATA = {
     kicker: "Next",
     title: "What happens next.",
     /* Delete a line by removing it. An empty list shows Pending. */
-    items: [
-      "[Brian: replace this with the first thing you want Sherry and David to do.]",
-      "[Brian: replace this with a second step, or delete this line.]"
-    ]
+    items: []
   },
 
   contact: {
     email: "",
     phone: "",
-    note: "[Brian: replace this with the best way to reach you.]"
+    note: ""
   },
 
   /* Footnote. The page picks one from whether the post-halt total is in. */
