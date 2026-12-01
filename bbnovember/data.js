@@ -206,8 +206,11 @@ window.BBREPORT_DATA = {
     dek: "",
     ratioCaption: "",
     calloutLabel: "Why it matters",
-    callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views were {{postingNonFollowerAbout}} under Chalant, and {{postHaltNonFollowerViews}} under Nativz. This explains the fall-off in account growth."
+    callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views were {{postingNonFollowerAbout}} under Chalant, and {{postHaltNonFollowerViews}} under Nativz. This explains the fall-off in account growth.",
+    ratioFell: "50%"
   },
+
+  formatCallout: "Reels matter most. They're the main format Instagram uses to test content on new audiences. Fewer Reels views means the content isn't landing\u2026 or passing the test, and that's a big reason reach and views fell.",
 
   /*
     Two claims Nativz has stated. Edit the sentences here.

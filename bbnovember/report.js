@@ -485,7 +485,7 @@
 
     section.appendChild(renderAudience(posting, halt, copy, data, change));
     section.appendChild(renderFollowers(metrics, posting, halt));
-    section.appendChild(renderFormats(posting, halt));
+    section.appendChild(renderFormats(posting, halt, data));
     section.appendChild(renderExtras(posting, halt, data));
     section.appendChild(renderWindowPosts(posting, halt));
     return section;
@@ -543,7 +543,9 @@
       var drop = el('p', 'change__value statline');
       drop.appendChild(document.createTextNode('Views from non-followers dropped '));
       drop.appendChild(el('strong', null, formatShare(Math.abs(nonFollowerDrop))));
-      drop.appendChild(document.createTextNode(' under Nativz.'));
+      drop.appendChild(document.createTextNode(' under Nativz, and the ratio fell '));
+      drop.appendChild(el('strong', null, isBlank(copy.ratioFell) ? '50%' : copy.ratioFell));
+      drop.appendChild(document.createTextNode('.'));
       block.appendChild(drop);
     }
     if (!isBlank(copy.callout)) {
@@ -1047,7 +1049,7 @@
     return col;
   }
 
-  function renderFormats(posting, halt) {
+  function renderFormats(posting, halt, data) {
     var left = posting.viewsByFormat;
     var right = halt.viewsByFormat;
     if (!Array.isArray(left) && !Array.isArray(right)) return document.createDocumentFragment();
@@ -1060,7 +1062,14 @@
     pair.appendChild(formatColumn(posting, 'While posting', labels));
     pair.appendChild(formatColumn(halt, 'When Nativz took over', labels));
     block.appendChild(pair);
-    block.appendChild(el('p', 'reach__computed', 'Reels matter most. They\'re the main format Instagram uses to test content on new audiences. Fewer Reels views means the content isn\'t landing\u2026 or passing the test, and that\'s a big reason reach and views fell.'));
+    var formatCallout = data && data.formatCallout;
+    if (!isBlank(formatCallout)) {
+      var quote = el('blockquote', 'pull');
+      var label = data.reach && data.reach.calloutLabel;
+      quote.appendChild(el('span', 'pull__label', isBlank(label) ? 'Why it matters' : label));
+      quote.appendChild(el('p', 'pull__text', formatCallout));
+      block.appendChild(quote);
+    }
     return block;
   }
 
