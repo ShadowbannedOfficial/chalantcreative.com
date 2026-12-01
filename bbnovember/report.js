@@ -116,6 +116,13 @@
   }
 
   function changeInfo(data) {
+    var reported = data.postHalt && data.postHalt.instagramViewsChange;
+    if (typeof reported === 'number' && isFinite(reported) && reported !== 0) {
+      var pctText = (Math.round(Math.abs(reported) * 10) / 10).toFixed(1) + '%';
+      var kind = reported > 0 ? 'up' : 'down';
+      var word = kind === 'up' ? 'Up ' : 'Down ';
+      return { kind: kind, pctText: pctText, sentence: word + pctText + ' from the posting period.' };
+    }
     return changeBetween(
       readCount(data.postingPeriod && data.postingPeriod.views),
       readCount(data.postHalt && data.postHalt.views)
@@ -519,7 +526,7 @@
 
   function formatRatio(nonFollower, follower) {
     var ratio = nonFollower / follower;
-    return (Math.round(ratio * 10) / 10).toFixed(1) + ' : 1';
+    return (Math.round(ratio * 100) / 100).toFixed(2) + ' : 1';
   }
 
   function rawRatio(basis) {
@@ -1017,6 +1024,14 @@
       var mid = el('span', 'engage__mid');
       mid.appendChild(el('span', 'engage__name', row.label));
       var change = row.share ? pointChange(before, after) : changeBetween(before, after);
+      if (row.key === 'viewers' && (change.kind === 'up' || change.kind === 'down') && before.state === 'value' && before.value) {
+        var tenths = Math.round(Math.abs((after.value - before.value) / before.value * 100) * 10) / 10;
+        change = {
+          kind: change.kind,
+          pctText: tenths.toFixed(1) + '%',
+          sentence: (change.kind === 'up' ? 'Up ' : 'Down ') + tenths.toFixed(1) + '% from the posting period.'
+        };
+      }
       mid.appendChild(el('span', 'engage__delta', shortChange(change)));
       top.appendChild(mid);
       top.appendChild(el('span', 'engage__num engage__num--right', row.share ? (after.state === 'value' ? formatShare(after.value) : 'Pending') : (after.state === 'value' ? formatCount(after.value) : 'Pending')));

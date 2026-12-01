@@ -132,11 +132,13 @@ window.BBREPORT_DATA = {
     viewsShareFollowers: 61.3,
     viewsShareNonFollowers: 38.7,
     /* Instagram’s own comparison to the prior 30 days, ending October 28. */
-    instagramFollowerChange: -53.1,
+    instagramFollowerChange: -53.6,
+    /* Hero uses Instagram's reported view change, not the rounded arithmetic of the two totals. */
+    instagramViewsChange: -65.3,
     instagramNonFollowerChange: -75.2,
     reachedFollowers: null,
     reachedNonFollowers: null,
-    viewers: 6048,
+    viewers: 6064,
     interactions: 1367,
     interactionShareNonFollowers: 14.9,
     accountsEngaged: 262,
