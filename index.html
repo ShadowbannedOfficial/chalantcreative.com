@@ -63,8 +63,8 @@
   "description": "CHALANT is a Dallas–Fort Worth social media agency. Campaign strategy, content creation, and community management, without paid ads."
 }
 </script>
-<link rel="icon" href="favicon.png?v=launch4">
-<link rel="apple-touch-icon" href="favicon.png?v=launch4">
+<link rel="icon" href="favicon.png?v=launch5">
+<link rel="apple-touch-icon" href="favicon.png?v=launch5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=Montserrat:wght@500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
@@ -1399,8 +1399,8 @@
   /* Sell: tap-to-pay — phone moves in, waves pulse, screen floods PAID */
   .tap{
     position:relative;
-    width:min(240px,100%);
-    height:236px;
+    width:min(180px,100%);
+    height:177px;
     flex:0 0 auto;
     overflow:visible;
   }
@@ -1410,10 +1410,19 @@
     top:0;
     z-index:2;
     transform-origin:90% 70%;
-    transform:translate(0,4px) rotate(8deg);
+    transform:translate(0,3px) rotate(8deg);
     will-change:transform;
   }
+  .tap .phone{
+    width:96px;
+    height:177px;
+  }
   .tap .phone__screen{
+    top:9.32%;
+    left:7.81%;
+    right:7.81%;
+    bottom:5.93%;
+    border-radius:6.25%;
     -webkit-mask-image:none;
     mask-image:none;
     background:#050505;
@@ -1429,20 +1438,20 @@
     color:#000;
     font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
     font-weight:700;
-    font-size:42px;
+    font-size:31.5px;
     letter-spacing:-.02em;
     line-height:1;
     white-space:nowrap;
-    padding:0 6px;
+    padding:0 4.5px;
     box-sizing:border-box;
     opacity:1;
   }
   .tap__waves-mark{
     position:absolute;
-    right:62px;
-    top:78px;
-    width:52px;
-    height:64px;
+    right:46.5px;
+    top:58.5px;
+    width:39px;
+    height:48px;
     display:block;
     overflow:visible;
     z-index:3;
@@ -1452,10 +1461,10 @@
   }
   .tap__reader{
     position:absolute;
-    right:2px;
-    bottom:18px;
-    width:88px;
-    height:148px;
+    right:1.5px;
+    bottom:13.5px;
+    width:66px;
+    height:111px;
     display:block;
     overflow:visible;
     z-index:1;
@@ -1502,7 +1511,7 @@
     [data-motion="entertain"] .slot__flash{opacity:.18}
   }
   @media (prefers-reduced-motion:no-preference){
-    .tap__phone{transform:translate(-36px,8px) rotate(-8deg)}
+    .tap__phone{transform:translate(-27px,6px) rotate(-8deg)}
     .tap__paid{opacity:0}
     .tap__wave{stroke:rgba(255,255,255,.45)}
     .tap__waves-mark{transform:scale(.92);opacity:.55}
@@ -1618,10 +1627,10 @@
       70%,100%{opacity:0;transform:translate(var(--sx,8px),-26px) scale(.25)}
     }
     @keyframes tap-phone{
-      0%,16.7%{transform:translate(-36px,8px) rotate(-8deg)}
-      58.3%{transform:translate(-6px,2px) rotate(6deg)}
-      66.7%{transform:translate(-2px,3px) rotate(7deg)}
-      75%,100%{transform:translate(0,4px) rotate(8deg)}
+      0%,16.7%{transform:translate(-27px,6px) rotate(-8deg)}
+      58.3%{transform:translate(-4.5px,1.5px) rotate(6deg)}
+      66.7%{transform:translate(-1.5px,2.25px) rotate(7deg)}
+      75%,100%{transform:translate(0,3px) rotate(8deg)}
     }
     @keyframes tap-paid{
       0%,79%{opacity:0}
@@ -1832,10 +1841,10 @@
     <section class="hero" id="top" aria-label="CHALANT CREATIVE">
       <div class="hero__stage">
         <div class="hero__lockup">
-          <img class="hero__tape" src="tape-b3.svg?v=launch4" alt="" width="8000" height="900" aria-hidden="true">
+          <img class="hero__tape" src="tape-b3.svg?v=launch5" alt="" width="8000" height="900" aria-hidden="true">
           <picture>
-            <source srcset="wordmark.svg?v=launch4" type="image/svg+xml">
-            <img class="hero__logo" src="wordmark.png?v=launch4" alt="CHALANT CREATIVE" width="1370" height="468">
+            <source srcset="wordmark.svg?v=launch5" type="image/svg+xml">
+            <img class="hero__logo" src="wordmark.png?v=launch5" alt="CHALANT CREATIVE" width="1370" height="468">
           </picture>
         </div>
       </div>
@@ -2067,7 +2076,7 @@
       <div class="story__inner">
         <p class="story__eyebrow" data-animate>No paid ads</p>
         <h2 class="story__title" id="story-heading" data-animate>Storytelling Is King</h2>
-        <p class="story__body" data-animate>You can’t buy your way around a good story. A paid ad forces your content onto people’s feeds, and it tells the consumer your content isn’t good enough to be picked up by the algorithm, so you paid Instagram to show it to them.</p>
+        <p class="story__body" data-animate>You can’t buy your way around a good story. A paid ad forces your content onto people’s feeds, and it tells the consumer your content isn’t good enough to be picked up by the algorithm.</p>
         <p class="story__body" data-animate>A story earns its place. People can feel the difference.</p>
       </div>
     </section>
