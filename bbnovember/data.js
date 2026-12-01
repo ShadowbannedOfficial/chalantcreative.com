@@ -1,0 +1,248 @@
+/* =============================================================================
+   BOOTS & BOOZE — SOCIAL PROGRESS REPORT
+   Edit this file only. Do not change index.html, report.js, or report.css.
+
+   The page draws itself from the values below.
+
+   NUMBERS
+     Bare number, no quotes:   114586
+     Not recorded yet:         null      → the page shows Pending
+     Do not type a guess, a sample, or 0 unless the real count is zero.
+
+   DATES AND SENTENCES
+     In quotes:                "October 30, 2026"
+     Not written yet:          ""        → a date range shows Pending
+
+   PERCENT CHANGE
+     You do not enter it. Once postHalt.views is a number, the page computes
+     the change from postingPeriod.views and redraws the bars.
+
+   TOKENS you can use inside any sentence:
+     {{postingViews}}  {{postHaltViews}}  {{changeSentence}}
+     {{postingRange}}  {{postHaltRange}}
+     {{client}}  {{audience}}  {{author}}  {{studio}}  {{place}}  {{platform}}
+     {{handoffFirm}}  {{handoffDate}}  {{followUpDate}}
+     A token whose value is null or blank shows Pending. It never invents a number.
+
+   LINES FOR YOU TO REPLACE start with [Brian:
+     They show on the page with a gold "For Brian" tag until you rewrite them.
+
+   AFTER SAVING, refresh /bbnovember/
+   ============================================================================= */
+
+window.BBREPORT_DATA = {
+
+  studio: "Chalant Creative",
+  client: "Boots & Booze",
+  audience: "Sherry and David",
+  author: "Brian Moore",
+  authorRole: "Social media manager",
+  place: "Dallas",
+  platform: "Instagram",
+
+  /* When Nativz took over direction, and when the second view count is expected. */
+  handoffFirm: "Nativz",
+  handoffDate: "October 30, 2026",
+  followUpDate: "November 29, 2026",
+
+  hero: {
+    kicker: "For {{audience}}",
+    /* Shown while postHalt.views is null. */
+    dekPending: "The first window is the thirty days Chalant was posting to the {{client}} {{platform}}. The second is the thirty days when {{handoffFirm}} took over, and it is not in yet.",
+    /* Shown once both view totals are numbers. {{changeSentence}} is computed. */
+    dekComplete: "The first window is the thirty days Chalant was posting to the {{client}} {{platform}}. The second is the thirty days when {{handoffFirm}} took over."
+  },
+
+  /*
+    Both windows use the same extra fields. Leave every one null until you
+    have the real count. Do not type a sample.
+
+    viewsFromFollowers / viewsFromNonFollowers
+      View counts. Both are required before a split is drawn from counts.
+      One side alone does not imply the other is zero.
+    viewsShareFollowers / viewsShareNonFollowers
+      Share of views, as a percentage, when Insights gave a percent and not a count.
+      Example of the shape: 45.7 means 45.7%. The page labels these "share of views"
+      and does not turn them into a count.
+    reachedFollowers / reachedNonFollowers
+      Accounts reached. Both counts are required before that split is drawn.
+    posts
+      Posts in the window.
+    avgViewsPerPost
+      Type the average, or leave it null. If it is null, posts and views are
+      both numbers, posts is not zero, and averageFromWindowTotal is not false,
+      the page divides THIS window's views by THIS window's posts. It never
+      uses the other window.
+    averageFromWindowTotal
+      Set false when the average must not be the window total divided by posts.
+    avgNote
+      A sentence shown under that window's average.
+  */
+  postingPeriod: {
+    label: "While Chalant was posting",
+    span: "30 days",
+    views: 114586,
+    start: "October 1, 2026",
+    end: "October 30, 2026",
+    /* Instagram Insights, Last 30 days, read October 31, 2026.
+       Shares only. Insights did not give follower and non-follower counts. */
+    viewsFromFollowers: null,
+    viewsFromNonFollowers: null,
+    viewsShareFollowers: 45.7,
+    viewsShareNonFollowers: 54.3,
+    reachedFollowers: null,
+    reachedNonFollowers: null,
+    viewers: 22459,
+    interactions: 3268,
+    interactionShareNonFollowers: 20.5,
+    accountsEngaged: 651,
+    profileVisits: 5346,
+    linkTaps: 288,
+    viewsByFormat: [
+      { label: "Reels", share: 47.8 },
+      { label: "Stories", share: 37.6 },
+      { label: "Posts", share: 14.7 }
+    ],
+    topPosts: [
+      { date: "Sep 23", label: "Blueprint reel", views: 5520 }
+    ],
+    /* 3,821 is the average of the 9 reels still on the account:
+       1,206; 5,035; 1,736; 4,233; 2,937; 3,847; 4,508; 5,370; 5,520.
+       Those nine are not listed on the page. Do not divide 114,586 by 9. */
+    posts: 9,
+    avgViewsPerPost: 3821,
+    averageFromWindowTotal: false,
+    avgNote: "Average of the 9 posts still on the account; 8 of Brian's posts were deleted after the handover and their views were not recoverable."
+  },
+
+  /* Last 30 days read November 28, 2026. The in-app chart is Oct 29–Nov 27.
+     Do not divide views by a post count: Insights mixes posts and stories
+     without dates, so there is no per-post average for this window. */
+  postHalt: {
+    label: "When Nativz took over",
+    span: "30 days",
+    views: 39428,
+    start: "October 29, 2026",
+    end: "November 27, 2026",
+    viewsFromFollowers: 24679,
+    viewsFromNonFollowers: 15597,
+    viewsShareFollowers: 61,
+    viewsShareNonFollowers: 39,
+    /* Instagram’s own comparison to the prior 30 days, ending October 28. */
+    instagramFollowerChange: -53.1,
+    instagramNonFollowerChange: -75.5,
+    reachedFollowers: null,
+    reachedNonFollowers: null,
+    viewers: 6048,
+    interactions: 1367,
+    interactionShareNonFollowers: 14.9,
+    accountsEngaged: 262,
+    profileVisits: 1709,
+    linkTaps: 115,
+    viewsByFormat: [
+      { label: "Stories", viewsLabel: "15K", weight: 15 },
+      { label: "Posts", viewsLabel: "14K", weight: 14 },
+      { label: "Reels", viewsLabel: "11K", weight: 11 },
+      { label: "Live", viewsLabel: "0", weight: 0 }
+    ],
+    topPosts: [
+      { date: "Nov 18", label: "DJ Sofii G flyer", viewsLabel: "3.5K" },
+      { date: "Nov 3", label: "Now Hiring Experienced Servers", viewsLabel: "2.8K" },
+      { date: "Nov 13", label: "Opening Week Recap reel", viewsLabel: "2.1K" },
+      { date: "Nov 16", label: "Reel", viewsLabel: "1.1K" },
+      { date: "Nov 19", label: "Reel", viewsLabel: "1.1K" }
+    ],
+    posts: null,
+    avgViewsPerPost: null,
+    averageFromWindowTotal: false,
+    avgNote: "No per-post average. Insights mixes 44 posts and stories without dates. Counts only posts published after Oct 30, 2026."
+  },
+
+  /*
+    Account-level figures, not split by window.
+    followers is the account total, with the date it was read.
+    avgViewsPerPost here is used only when both windows above are still empty.
+    Prefer the avgViewsPerPost field on each window.
+    topPosts stays null, or becomes a list of real posts only:
+      topPosts: [
+        { label: "The real post title", views: null }
+      ]
+    A blank label together with null views is skipped. Do not leave a sample row.
+  */
+  metrics: {
+    /* Account readings. The difference is not assigned to either window. */
+    followerReadings: [
+      { date: "October 29, 2026", count: 646 },
+      { date: "October 31, 2026", count: 648 },
+      { date: "November 27, 2026", count: 748 }
+    ],
+    followersNote: "From October 29 to November 27, 2026, the count went from 646 to 748. The October 31 reading was 648. The difference is not assigned to either window.",
+    avgViewsPerPost: null,
+    topPosts: null
+  },
+
+  comparison: {
+    kicker: "Comparison",
+    title: "Drawn to scale.",
+    notePending: "Bar length follows the recorded view total. The window that is still open has no bar, so it is not read as zero.",
+    noteComplete: "Each bar is that window’s share of whichever total is higher."
+  },
+
+  reach: {
+    kicker: "Reach",
+    title: "Both windows, by audience.",
+    dek: "The lead figure is how many non-follower views the account got for each view from someone already following. Shares stay visible. A count is shown only when Instagram recorded a count.",
+    ratioCaption: "The account went from reaching more new people than existing followers to reaching mostly people who already follow it.",
+    calloutLabel: "Why it matters",
+    callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views in the later window were {{postHaltNonFollowerViews}}. Instagram’s comparison to the prior 30 days is {{postHaltNonFollowerChange}}."
+  },
+
+  /*
+    Two claims Nativz has stated. Edit the sentences here.
+    The 1 billion figure is their claim, not a Chalant measurement.
+    A line that starts with [Brian: shows as a draft note until you replace it.
+  */
+  claims: {
+    kicker: "Two claims",
+    title: "On views and revenue.",
+    paragraphs: [
+      "{{handoffFirm}} has said that views do not equal revenue. That is fair. Views alone are not sales. Reach is what puts the bar in front of new customers in the first place.",
+      "{{handoffFirm}} promotes having generated 1 billion views.",
+      "Set side by side, the two claims leave a question that is reasonable to ask."
+    ],
+    questionLabel: "Worth asking",
+    question: "If views do not equal revenue, which client was {{handoffFirm}}'s top-performing video for, and how much revenue did it generate?"
+  },
+
+  narrative: {
+    kicker: "Notes",
+    title: "What the two windows are.",
+    paragraphs: [
+      "This note is for {{audience}}, from {{author}} at {{studio}}. It covers the {{client}} {{platform}} account in {{place}}.",
+      "Chalant posted for thirty days. In that window the account received {{postingViews}} views.",
+      "[Brian: replace this with the dates of that posting window and anything you want Sherry and David to remember about the month.]",
+      "Around {{handoffDate}}, {{handoffFirm}} took over direction of the account. The total for the thirty days when {{handoffFirm}} took over is {{postHaltViews}}.",
+      "[Brian: replace this once the second total is in. Write what the comparison means, and what you recommend.]"
+    ]
+  },
+
+  nextSteps: {
+    kicker: "Next",
+    title: "What happens next.",
+    /* Delete a line by removing it. An empty list shows Pending. */
+    items: [
+      "[Brian: replace this with the first thing you want Sherry and David to do.]",
+      "[Brian: replace this with a second step, or delete this line.]"
+    ]
+  },
+
+  contact: {
+    email: "",
+    phone: "",
+    note: "[Brian: replace this with the best way to reach you.]"
+  },
+
+  /* Footnote. The page picks one from whether the post-halt total is in. */
+  sourcePending: "Instagram views. The thirty days when {{handoffFirm}} took over are still open. That total is expected around {{followUpDate}}.",
+  sourceComplete: "Instagram Insights. The posting window was read October 31, 2026, about October 1–30. The later window was read November 28, 2026; the in-app chart is October 29–November 27, 2026."
+};
