@@ -721,7 +721,7 @@
       { label: 'Link taps', key: 'linkTaps' }
     ];
     var block = el('article', 'reach-block');
-    block.appendChild(el('h3', null, 'Also recorded'));
+    block.appendChild(el('h3', null, 'Engagement & Traffic'));
     block.appendChild(el('p', 'reach__note', 'Each line is the figure recorded for that window.'));
     var pair = el('div', 'reach__pair');
     pair.appendChild(extraColumn(posting, 'While posting', rows));
