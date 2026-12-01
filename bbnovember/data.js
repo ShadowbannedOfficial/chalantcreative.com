@@ -248,7 +248,7 @@ window.BBREPORT_DATA = {
     paragraphs: [
       "As our contract winds down, I'd advise that my remaining time would add more value creating original reels than just filming events.",
       "Since I was told to stop posting, I'm happy to shoot extra days without billing add-ons, as long as it's part of Chalant's original content strategy.",
-      "I haven't had the chance to produce any of my original B&B concepts yet. Everything so far has been requested or existing footage cut into content, and it still performed well. I've been waiting on the buildout to finish, and I have multiple reels written and ready to shoot, with 2\u20133 weeks left under our contract.",
+      "I haven't had the chance to produce any of my original B&B concepts yet. Everything so far has been requested or existing footage cut into content, and it still performed well. I've been waiting on the buildout to finish, and I have multiple reels written and ready to shoot that don't depend on outside talent, with 2\u20133 weeks left under our contract.",
       "If Nativz is going to handle all of the kitchen and bar content/reels, I'm happy to hire someone to cover the Rumple Party, billed as an add-on per our contract."
     ]
   },
