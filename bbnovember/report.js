@@ -546,7 +546,7 @@
     if (!isBlank(copy.ratioCaption)) block.appendChild(el('p', 'ratio__caption', copy.ratioCaption));
     var nonFollowerDrop = halt.instagramNonFollowerChange;
     if (typeof nonFollowerDrop === 'number' && isFinite(nonFollowerDrop)) {
-      block.appendChild(el('p', 'reach__computed', 'Views from non-followers dropped ' + formatShare(Math.abs(nonFollowerDrop)) + ' under Nativz.'));
+      block.appendChild(el('p', 'reach__computed reach__computed--accent', 'Views from non-followers dropped ' + formatShare(Math.abs(nonFollowerDrop)) + ' under Nativz.'));
     }
     if (!isBlank(copy.callout)) {
       var quote = el('blockquote', 'pull');
@@ -825,7 +825,7 @@
   function renderExtras(posting, halt, data) {
     var copy = (data && data.engagement) || {};
     var rows = [
-      { label: 'Viewers', key: 'viewers' },
+      { label: 'Unique viewers', key: 'viewers' },
       { label: 'Interactions', key: 'interactions' },
       { label: 'Interactions from non-followers', derived: 'nonFollowerInteractions' },
       { label: 'Accounts engaged', key: 'accountsEngaged' },
@@ -836,7 +836,6 @@
     block.appendChild(el('h3', null, isBlank(copy.title) ? 'Engagement & Traffic' : copy.title));
     if (!isBlank(copy.note)) block.appendChild(el('p', 'reach__note', copy.note));
     block.appendChild(engagementTable(posting, halt, rows));
-    block.appendChild(el('p', 'reach__computed', 'Instagram reports non-follower interactions only as a share of total interactions, so these counts are calculated from those shares.'));
     return block;
   }
 
@@ -930,7 +929,7 @@
     pair.appendChild(formatColumn(posting, 'While posting', labels));
     pair.appendChild(formatColumn(halt, 'When Nativz took over', labels));
     block.appendChild(pair);
-    block.appendChild(el('p', 'reach__computed', 'Reels matter most. They\'re the main format Instagram uses to test content on new audiences. Fewer Reels views means the content isn\'t landing, and that\'s a big reason reach and views fell.'));
+    block.appendChild(el('p', 'reach__computed', 'Reels matter most. They\'re the main format Instagram uses to test content on new audiences. Fewer Reels views means the content isn\'t landing\u2026 or passing the test, and that\'s a big reason reach and views fell.'));
     return block;
   }
 

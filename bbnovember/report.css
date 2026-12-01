@@ -277,7 +277,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   margin-top: clamp(16px, 2vh, 22px);
 }
 
-.hero .change { margin-top: clamp(22px, 3vh, 36px); }
+.hero .change { margin-top: clamp(14px, 2vh, 22px); }
 
 .hero .chart__note { margin-top: clamp(22px, 3vh, 32px); }
 
@@ -340,6 +340,10 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 }
 
 .pair__title + .pair .pair__col { padding-top: clamp(14px, 2vh, 22px); }
+
+.pair__col:last-child { border-bottom: 0; }
+
+.pair__title + .pair .pair__col { padding-bottom: 0; }
 
 .pair {
   display: grid;
@@ -682,6 +686,8 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   font-size: 13px;
   line-height: 1.4;
 }
+
+.reach__computed--accent { color: var(--yellow); }
 
 .reach .track,
 .reach-block .track { margin-top: 14px; }

@@ -153,7 +153,7 @@ window.BBREPORT_DATA = {
     topPosts: [
       { date: "Nov 18", label: "DJ Sofii G flyer", viewsLabel: "3.5K" }
     ],
-    topPostsNote: "These views came from DJ Sofii G's audience through post collaboration, a good strategy, particularly for weaker content.",
+    topPostsNote: "These views came largely from DJ Sofii G's audience through post collaboration, a good strategy, particularly for weaker content.",
     posts: null,
     avgViewsPerPost: 992,
     medianViewsPerPost: 819,
@@ -179,7 +179,7 @@ window.BBREPORT_DATA = {
       { date: "October 31, 2026", count: 648, label: "Oct 31 · Nativz takes over" },
       { date: "November 30, 2026", count: 753, label: "Nov 30 · One month under Nativz" }
     ],
-    followersNote: "With no management, the account had grown to 150 followers. Under Nativz, it gained 105.",
+    followersNote: "With no management, the account had grown to 150 followers. Under Nativz, it grew by 105.",
     avgViewsPerPost: null,
     topPosts: null
   },
@@ -201,7 +201,7 @@ window.BBREPORT_DATA = {
     dek: "",
     ratioCaption: "",
     calloutLabel: "Why it matters",
-    callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views were {{postingNonFollowerAbout}} while Chalant was posting, and {{postHaltNonFollowerViews}} under Nativz. This explains the fall-off in account growth."
+    callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views were {{postingNonFollowerAbout}} under Chalant, and {{postHaltNonFollowerViews}} under Nativz. This explains the fall-off in account growth."
   },
 
   /*
@@ -228,7 +228,7 @@ window.BBREPORT_DATA = {
       "To their credit, Nativz keeps a cohesive look across the content, even if it reads sanitized and lifeless. The numbers above show how the audience has responded to it.",
       "On October 30, I was told to stop posting, and that Nativz would add me to their content portal. After three weeks of repeated requests, they finally gave me access.",
       "A full week after I uploaded my content, they've given zero acknowledgement, notes, change requests or feedback.",
-      "Nativz has little reason to move my work forward. If my content never sees the light of day, there's nothing to compare their performance to. I fully expect my approvals to be slow-rolled and my content written off as not meeting the quality standard, with no further instruction."
+      "Nativz has little reason to move my work forward. If my content never sees the light of day, there's nothing to compare their performance to. I fully expect my approvals to be slow-rolled and my content arbitrarily written off as not meeting their quality standard, with no further instruction."
     ],
     closing: [
       "I want to thank Sherry and David for honoring this contract. Most people in this industry wouldn't have kept their word after bringing on a firm like Nativz.",
