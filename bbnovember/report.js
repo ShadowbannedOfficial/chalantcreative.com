@@ -422,8 +422,8 @@
     bar.setAttribute('aria-label', label);
     var a = el('span', 'split__a');
     var b = el('span', 'split__b');
-    a.style.width = share.aPct + '%';
-    b.style.width = share.bPct + '%';
+    a.style.setProperty('--w', share.aPct + '%');
+    b.style.setProperty('--w', share.bPct + '%');
     bar.appendChild(a);
     bar.appendChild(b);
     return bar;
@@ -539,6 +539,7 @@
       viewFigure(halt, 'viewsFromFollowers', 'viewsShareFollowers')
     );
     var pair = el('div', 'ratio__pair');
+    pair.setAttribute('data-chart', '');
     pair.appendChild(ratioColumn(posting, 'While posting', benchmark, nonFollowerViews.left, followerViews.left));
     pair.appendChild(ratioColumn(halt, 'When Nativz took over', benchmark, nonFollowerViews.right, followerViews.right));
     block.appendChild(pair);
@@ -590,7 +591,7 @@
       return track;
     }
     var fill = el('span', 'fill');
-    fill.style.width = widthPct + '%';
+    fill.style.setProperty('--w', widthPct + '%');
     track.appendChild(fill);
     return track;
   }
@@ -760,6 +761,7 @@
     var rightTypical = readCount(halt.medianViewsPerPost);
     var benchmark = left.state === 'value' && left.value > 0 ? left.value : null;
     var pair = el('div', 'reach__pair');
+    pair.setAttribute('data-chart', '');
     pair.appendChild(averageColumn(posting, 'While posting', left, leftTypical, benchmark));
     pair.appendChild(averageColumn(halt, 'When Nativz took over', right, rightTypical, benchmark));
     block.appendChild(pair);
@@ -809,7 +811,7 @@
     var width = (average.value / benchmark) * 100;
     var track = el('div', 'track');
     var fill = el('span', 'fill');
-    fill.style.width = width + '%';
+    fill.style.setProperty('--w', width + '%');
     track.appendChild(fill);
     row.appendChild(track);
     row.setAttribute('aria-label', name + '. Average drawn at ' + (Math.round(width * 10) / 10) + '% of the posting period.');
@@ -877,6 +879,7 @@
     block.appendChild(el('p', 'reach__note', 'Reels, stories, and posts, in the same order.'));
     var labels = formatLabels(posting, halt);
     var pair = el('div', 'reach__pair');
+    pair.setAttribute('data-chart', '');
     pair.appendChild(formatColumn(posting, 'While posting', labels));
     pair.appendChild(formatColumn(halt, 'When Nativz took over', labels));
     block.appendChild(pair);
@@ -933,7 +936,7 @@
       items.forEach(function (item, i) {
         if (!(weights[i] > 0)) return;
         var seg = el('span', 'split__seg split__seg--' + i);
-        seg.style.width = ((weights[i] / sum) * 100) + '%';
+        seg.style.setProperty('--w', ((weights[i] / sum) * 100) + '%');
         bar.appendChild(seg);
       });
       col.appendChild(bar);
@@ -1001,6 +1004,7 @@
     if (spans[0].pct == null || spans[1].pct == null) return null;
     var shown = spans.map(function (span) { return Math.round(span.pct * 10) / 10; });
     var pair = el('div', 'reach__pair growth');
+    pair.setAttribute('data-chart', '');
     spans.forEach(function (span, i) {
       var col = el('div', 'reach__col');
       col.appendChild(el('h4', 'reach__window', span.name));
@@ -1019,7 +1023,7 @@
     row.setAttribute('aria-label', label);
     var track = el('div', 'track');
     var fill = el('span', 'fill');
-    fill.style.width = (isFinite(widthPct) ? widthPct : 0) + '%';
+    fill.style.setProperty('--w', (isFinite(widthPct) ? widthPct : 0) + '%');
     track.appendChild(fill);
     row.appendChild(track);
     return row;
@@ -1126,6 +1130,7 @@
     heroBlock.appendChild(viewsTitle);
 
     var h1 = el('div', 'pair');
+    h1.setAttribute('data-chart', '');
     var postingCol = periodColumn(data.postingPeriod, 'While posting');
     var haltCol = periodColumn(data.postHalt, 'When Nativz took over');
     h1.appendChild(postingCol);
@@ -1270,9 +1275,25 @@
     main.appendChild(frag);
     main.hidden = false;
 
-    requestAnimationFrame(function () {
-      scaleBars(postingCol._bar, haltCol._bar);
-    });
+    scaleBars(postingCol._bar, haltCol._bar);
+    watchCharts(main);
+  }
+
+  function watchCharts(root) {
+    var charts = root.querySelectorAll('[data-chart]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || typeof IntersectionObserver !== 'function') {
+      charts.forEach(function (chart) { chart.classList.add('is-in'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.4 });
+    charts.forEach(function (chart) { observer.observe(chart); });
   }
 
   function renderAhead(data, change) {
@@ -1344,7 +1365,6 @@
     rows.forEach(function (row) {
       var pct = max === 0 ? 0 : (row._value / max) * 100;
       row._fill.style.setProperty('--w', pct + '%');
-      row._fill.classList.add('is-in');
     });
   }
 

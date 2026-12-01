@@ -514,15 +514,29 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   border-radius: 2px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .fill.is-in {
-    width: var(--w);
-    transition: width .9s var(--ease);
-  }
+.fill,
+.split__a,
+.split__b,
+.split__seg {
+  width: 0;
+  transition: width 1.2s cubic-bezier(.16, 1, .3, 1);
+}
+
+[data-chart].is-in .fill,
+[data-chart].is-in .split__a,
+[data-chart].is-in .split__b,
+[data-chart].is-in .split__seg {
+  width: var(--w);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fill.is-in { width: var(--w); }
+  .fill,
+  .split__a,
+  .split__b,
+  .split__seg {
+    transition: none;
+    width: var(--w);
+  }
 }
 
 /* ---------- Reach ---------- */
