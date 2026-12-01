@@ -196,8 +196,8 @@ window.BBREPORT_DATA = {
 
   reach: {
     kicker: "Reach",
-    title: "Both windows, by audience.",
-    dek: "The lead figure is how many non-follower views the account got for each view from someone already following.",
+    title: "Followers vs non-followers",
+    dek: "",
     ratioCaption: "The account went from reaching more new people than existing followers to reaching mostly people who already follow it.",
     calloutLabel: "Why it matters",
     callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views were {{postingNonFollowerAbout}} while Chalant was posting, and {{postHaltNonFollowerViews}} in the later window. Instagram’s comparison to the prior 30 days is {{postHaltNonFollowerChange}}. This explains the fall-off in account growth."

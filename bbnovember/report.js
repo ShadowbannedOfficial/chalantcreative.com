@@ -447,7 +447,7 @@
     var section = el('section', 'block wrap');
     section.id = 'reach';
     section.appendChild(el('p', 'eyebrow', isBlank(copy.kicker) ? 'Reach' : copy.kicker));
-    var title = el('h2', 'section-title', isBlank(copy.title) ? 'Both windows, by audience.' : copy.title);
+    var title = el('h2', 'section-title', isBlank(copy.title) ? 'Followers vs non-followers' : copy.title);
     title.id = 'reach-heading';
     section.setAttribute('aria-labelledby', 'reach-heading');
     section.appendChild(title);
@@ -508,8 +508,6 @@
 
   function renderAudience(posting, halt, copy, data, change) {
     var block = el('article', 'reach-block ratio');
-    block.appendChild(el('h3', null, 'Views by audience'));
-    block.appendChild(el('p', 'reach__note', 'Non-follower views for each view from someone already following.'));
     var pair = el('div', 'ratio__pair');
     pair.appendChild(ratioColumn(posting, 'While posting'));
     pair.appendChild(ratioColumn(halt, 'When Nativz took over'));
