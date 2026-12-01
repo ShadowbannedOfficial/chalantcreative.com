@@ -199,7 +199,7 @@ window.BBREPORT_DATA = {
     kicker: "Reach",
     title: "Followers vs non\u2011followers",
     dek: "",
-    ratioCaption: "The account now reaches mostly existing followers instead of new people.",
+    ratioCaption: "",
     calloutLabel: "Why it matters",
     callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views were {{postingNonFollowerAbout}} while Chalant was posting, and {{postHaltNonFollowerViews}} in the later window. Instagram’s comparison to the prior 30 days is {{postHaltNonFollowerChange}}. This explains the fall-off in account growth."
   },

@@ -575,8 +575,6 @@
     col.appendChild(shareLine('Followers', { state: 'value', value: basis.followerShare }));
     col.appendChild(viewCountLine('Non-follower views', nonFollowerViews));
     col.appendChild(viewCountLine('Follower views', followerViews));
-    if (basis.counts) col.appendChild(instagramCompare(period));
-    else col.appendChild(el('p', 'reach__computed', 'Share of views. The view counts are estimated from Instagram\u2019s percentage split.'));
     return col;
   }
 
