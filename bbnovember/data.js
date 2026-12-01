@@ -234,7 +234,8 @@ window.BBREPORT_DATA = {
     title: "",
     paragraphs: [
       "Some of Chalant's early growth was likely helped by the buzz around a new Deep Ellum opening, and a dip after an opening is normal. But this drop is extreme and, frankly, warrants concern. The sharpest fall came from non-followers, down 75.2%, which means Instagram stopped showing the content to new people. That comes down to the content, not the calendar. With the scratch kitchen just open and another concept on the way, the account should still be growing at the same pace.",
-      "To their credit, Nativz keeps a cohesive look across the content. However, the numbers above show how the audience has responded to it."
+      "To their credit, Nativz keeps a cohesive look across the content. However, the numbers above show how the audience has responded to it.",
+      "To their credit, Nativz keeps a cohesive look across the content. However, the numbers above show how the audience is responding to it. Full-service agencies often optimize for different KPIs than pure organic social media managers. I'd urge you to ask them directly how the content is driving reservations, walk-ins, events, and revenue."
     ],
     closing: [
       "I want to thank Sherry and David for honoring this contract. Most people in this industry wouldn't have kept their word after hiring a full service firm like Nativz.",
