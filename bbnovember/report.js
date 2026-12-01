@@ -1160,8 +1160,6 @@
     var hero = data.hero || {};
     var comparison = data.comparison || {};
     var narrative = data.narrative || {};
-    var next = data.nextSteps || {};
-    var contact = data.contact || {};
     var main = document.getElementById('report');
     var frag = document.createDocumentFragment();
 
@@ -1244,67 +1242,13 @@
     notes.appendChild(prose);
     frag.appendChild(notes);
 
-    frag.appendChild(renderClaims(data, change));
-
-    var close = el('section', 'block wrap');
-    close.appendChild(el('p', 'eyebrow', isBlank(next.kicker) ? 'Next' : next.kicker));
-    var closeTitle = el('h2', 'section-title', isBlank(next.title) ? 'What happens next.' : next.title);
-    closeTitle.id = 'next-heading';
-    close.setAttribute('aria-labelledby', 'next-heading');
-    close.appendChild(closeTitle);
-
-    var items = (next.items || []).filter(function (item) { return !isBlank(item) && !isDraft(item); });
-    if (items.length) {
-      var ol = el('ol', 'steps');
-      items.forEach(function (item, index) {
-        var li = el('li', 'steps__item');
-        var n = String(index + 1);
-        if (n.length < 2) n = '0' + n;
-        li.appendChild(el('span', 'steps__n', n));
-        var body = el('div', 'steps__body');
-        if (isDraft(item)) appendDraft(body, item);
-        else appendRich(body, item, data, change);
-        li.appendChild(body);
-        ol.appendChild(li);
-      });
-      close.appendChild(ol);
-    }
-
-    var contactBlock = el('div', 'contact');
-    var who = !isBlank(data.author) ? data.author : '';
-    var nameEl = el('h3', 'contact__name');
-    if (who) nameEl.textContent = who;
-    else nameEl.appendChild(el('span', 'pending', 'Pending'));
-    contactBlock.appendChild(nameEl);
-
-    var roleBits = [];
-    if (!isBlank(data.authorRole)) roleBits.push(String(data.authorRole).trim());
-    if (!isBlank(data.studio)) roleBits.push(String(data.studio).trim());
-    var role = el('p', 'contact__role');
-    if (roleBits.length) role.textContent = roleBits.join(', ');
-    else role.appendChild(el('span', 'pending', 'Pending'));
-    contactBlock.appendChild(role);
-
-    contactBlock.appendChild(contactLine('Email', contact.email, 'email'));
-    contactBlock.appendChild(contactLine('Phone', contact.phone, 'phone'));
-
-    if (!isBlank(contact.note)) {
-      var noteWrap = el('div', 'contact__note');
-      appendCopy(noteWrap, contact.note, data, change);
-      contactBlock.appendChild(noteWrap);
-    }
-    close.appendChild(contactBlock);
-
-    var source = el('p', 'source');
-    var sourceTemplate = both ? data.sourceComplete : data.sourcePending;
-    if (!isBlank(sourceTemplate)) appendRich(source, sourceTemplate, data, change);
-    else source.appendChild(el('span', 'pending', 'Pending'));
-    close.appendChild(source);
-    frag.appendChild(close);
-
     var closingParas = narrative.closing || [];
     if (closingParas.length) {
       var closing = el('section', 'block wrap');
+      var thanksTitle = el('h2', 'section-title', 'Thank you');
+      thanksTitle.id = 'thanks-heading';
+      closing.setAttribute('aria-labelledby', 'thanks-heading');
+      closing.appendChild(thanksTitle);
       var closingProse = el('div', 'prose');
       closingParas.forEach(function (paragraph) {
         appendCopy(closingProse, paragraph, data, change);
