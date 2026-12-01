@@ -21,6 +21,7 @@
   --max: 1180px;
   --gutter: max(16px, 4.5vw);
   --ease: cubic-bezier(.22, .8, .24, 1);
+  --section-gap: clamp(36px, 5vh, 64px);
   color-scheme: dark;
 }
 
@@ -230,9 +231,13 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Sections ---------- */
 
-.block { padding-top: clamp(72px, 11vh, 140px); }
+.block {
+  margin-top: var(--section-gap);
+  padding-top: var(--section-gap);
+  border-top: 1px solid var(--rule);
+}
 
-.hero { padding-top: clamp(40px, 6vh, 80px); }
+.block > .prose:first-child { margin-top: 0; }
 
 .eyebrow {
   margin: 0 0 clamp(16px, 2.4vh, 26px);
@@ -319,7 +324,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- The two totals ---------- */
 
 .pair__title {
-  margin-top: clamp(28px, 5vh, 56px);
+  margin-top: 0;
   max-width: 16em;
   color: var(--white);
   font-family: var(--heading);
@@ -523,12 +528,17 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- Reach ---------- */
 
 .reach-block {
-  margin-top: clamp(36px, 5vh, 64px);
-  padding-top: clamp(22px, 3vh, 32px);
+  margin-top: var(--section-gap);
+  padding-top: var(--section-gap);
   border-top: 1px solid var(--rule);
 }
 
-.block > .reach-block:first-child { margin-top: 0; }
+.block > .reach-block:first-child,
+#reach > .reach-block:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 
 .reach__sub {
   margin: clamp(28px, 4vh, 40px) 0 0;
