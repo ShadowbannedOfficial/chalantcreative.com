@@ -229,7 +229,8 @@ window.BBREPORT_DATA = {
       "Chalant posted for thirty days. In that window the account received {{postingViews}} views.",
       "[Brian: replace this with the dates of that posting window and anything you want Sherry and David to remember about the month.]",
       "Around {{handoffDate}}, {{handoffFirm}} took over direction of the account. The total for the thirty days when {{handoffFirm}} took over is {{postHaltViews}}.",
-      "[Brian: replace this once the second total is in. Write what the comparison means, and what you recommend.]"
+      "[Brian: replace this once the second total is in. Write what the comparison means, and what you recommend.]",
+      "To their credit, Nativz keeps a cohesive look across the content, even if it reads sanitized and lifeless. The numbers above show how the audience has responded to it."
     ]
   },
 
