@@ -917,7 +917,7 @@
     pair.appendChild(formatColumn(posting, 'While posting', labels));
     pair.appendChild(formatColumn(halt, 'When Nativz took over', labels));
     block.appendChild(pair);
-    block.appendChild(el('p', 'reach__computed', 'Reels are the most important content format, because Instagram tests reels almost exclusively to judge which content it puts in front of new audiences. The drop in Reels views speaks to how the audience perceives the content, and further explains the nosedive in reach and views.'));
+    block.appendChild(el('p', 'reach__computed', 'Reels matter most. They\'re the main format Instagram uses to test content on new audiences. Fewer Reels views means the content isn\'t landing, and that\'s a big reason reach and views fell.'));
     return block;
   }
 
