@@ -177,12 +177,12 @@ window.BBREPORT_DATA = {
     followerReadings: [
       { date: "September 18, 2026", count: 150, label: "Sept 18 · Chalant takes over" },
       { date: "October 31, 2026", count: 648, label: "Oct 31 · Nativz takes over" },
-      { date: "November 30, 2026", count: 753, label: "Nov 30 · One month under Nativz" }
+      { date: "November 29, 2026", count: 750, label: "Nov 29 · One month under Nativz" }
     ],
-    followersNote: "With no management, the account had grown to 150 followers. Under Nativz, it grew by 105.",
+    followersNote: "With no management, the account had grown to 150 followers. Under Nativz, it grew by 102.",
     growthBars: [
       { who: "Chalant", dates: "Sep 18 \u2013 Oct 30" },
-      { who: "Nativz", dates: "Oct 31 \u2013 Nov 30" }
+      { who: "Nativz", dates: "Oct 31 \u2013 Nov 29" }
     ],
     growthNote: "Note: Follower growth covers each full management period, not the 30-day windows used elsewhere in this report. Chalant's period ran 42 days, about two weeks longer than Nativz's first month.",
     avgViewsPerPost: null,
