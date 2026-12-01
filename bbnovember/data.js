@@ -234,15 +234,13 @@ window.BBREPORT_DATA = {
     title: "",
     paragraphs: [
       "Some of Chalant's early growth was likely helped by the buzz around a new Deep Ellum opening, and a dip after an opening is normal. But this drop is extreme and, frankly, warrants concern. The sharpest fall came from non-followers, down 75.2%, which means Instagram stopped showing the content to new people. That comes down to the content, not the calendar. With the scratch kitchen just open and another concept on the way, the account should still be growing at the same pace.",
-      "To their credit, Nativz keeps a cohesive look across the content. However, the numbers above show how the audience has responded to it.",
       "To their credit, Nativz keeps a cohesive look across the content. However, the numbers above show how the audience is responding to it. Full-service agencies often optimize for different KPIs than pure organic social media managers. I'd urge you to ask them directly how the content is driving reservations, walk-ins, events, and revenue."
     ],
     closing: [
       "I want to thank Sherry and David for honoring this contract. Most people in this industry wouldn't have kept their word after hiring a full service firm like Nativz.",
       "This contract gave me the proof I needed to start my business and land new clients, which I've done as a direct result of the opportunity you gave me. I'll always be thankful for that.",
       "I hope you'll use these metrics as leverage to demand better content and better results from Nativz, and ask for a plan to reverse these numbers, especially the drop in discovery.",
-      "As our contract winds down, I'd advise that my remaining time would add more value creating original reels than just filming events.",
-      "I have multiple reels written and ready to shoot, with 2\u20133 weeks left under our contract."
+      "As our contract winds down, I'd advise that my remaining time would add more value creating original reels than just filming events."
     ]
   },
 
@@ -251,7 +249,7 @@ window.BBREPORT_DATA = {
     paragraphs: [
       "As our contract winds down, I'd advise that my time would add more value creating original reels than just filming events.",
       "Since I was told to stop posting, I'm happy to shoot extra days without billing add-ons, as long as it's part of Chalant's original content strategy.",
-      "I haven't had the chance to produce any of my original B&B concepts yet. Everything so far has been requested or existing footage cut into content, and it still performed well. I've been waiting on the buildout to finish, and I have multiple reels written and ready to shoot.",
+      "I haven't had the chance to produce any of my original B&B concepts yet. Everything so far has been requested or existing footage cut into content, and it still performed well. I've been waiting on the buildout to finish, and I have multiple reels written and ready to shoot, with 2\u20133 weeks left under our contract.",
       "If Nativz is going to handle all of the kitchen and bar content/reels, I'm happy to hire someone to cover the Rumple Party, billed as an add-on per our contract."
     ]
   },
