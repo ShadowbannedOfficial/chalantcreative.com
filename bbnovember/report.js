@@ -827,7 +827,7 @@
     var rows = [
       { label: 'Viewers', key: 'viewers' },
       { label: 'Interactions', key: 'interactions' },
-      { label: 'Interactions from non-followers', key: 'interactionShareNonFollowers', share: true },
+      { label: 'Interactions from non-followers', derived: 'nonFollowerInteractions' },
       { label: 'Accounts engaged', key: 'accountsEngaged' },
       { label: 'Profile visits', key: 'profileVisits' },
       { label: 'Link taps', key: 'linkTaps' }
@@ -836,7 +836,20 @@
     block.appendChild(el('h3', null, isBlank(copy.title) ? 'Engagement & Traffic' : copy.title));
     block.appendChild(el('p', 'reach__note', isBlank(copy.note) ? 'Each line is the figure recorded for that window.' : copy.note));
     block.appendChild(engagementTable(posting, halt, rows));
+    block.appendChild(el('p', 'reach__computed', 'Instagram reports non-follower interactions only as a share of total interactions, so these counts are calculated from those shares.'));
     return block;
+  }
+
+  function nonFollowerInteractions(period) {
+    var interactions = readCount(period && period.interactions);
+    var share = readCount(period && period.interactionShareNonFollowers);
+    if (interactions.state !== 'value' || share.state !== 'value') return { state: 'pending' };
+    return { state: 'value', value: Math.round(interactions.value * share.value / 100) };
+  }
+
+  function engagementReading(period, row) {
+    if (row.derived === 'nonFollowerInteractions') return nonFollowerInteractions(period);
+    return readCount(period[row.key]);
   }
 
   function shortChange(change) {
@@ -854,8 +867,8 @@
     head.appendChild(el('span', 'engage__who engage__who--right', 'Nativz'));
     table.appendChild(head);
     rows.forEach(function (row) {
-      var before = readCount(posting[row.key]);
-      var after = readCount(halt[row.key]);
+      var before = engagementReading(posting, row);
+      var after = engagementReading(halt, row);
       var line = el('div', 'engage__row');
       var top = el('div', 'engage__top');
       top.appendChild(el('span', 'engage__num', row.share ? (before.state === 'value' ? formatShare(before.value) : 'Pending') : (before.state === 'value' ? formatCount(before.value) : 'Pending')));
