@@ -544,6 +544,10 @@
     pair.appendChild(ratioColumn(halt, 'When Nativz took over', benchmark, nonFollowerViews.right, followerViews.right));
     block.appendChild(pair);
     if (!isBlank(copy.ratioCaption)) block.appendChild(el('p', 'ratio__caption', copy.ratioCaption));
+    var nonFollowerDrop = halt.instagramNonFollowerChange;
+    if (typeof nonFollowerDrop === 'number' && isFinite(nonFollowerDrop)) {
+      block.appendChild(el('p', 'reach__computed', 'Views from non-followers dropped ' + formatShare(Math.abs(nonFollowerDrop)) + ' under Nativz.'));
+    }
     if (!isBlank(copy.callout)) {
       var quote = el('blockquote', 'pull');
       if (!isBlank(copy.calloutLabel)) quote.appendChild(el('span', 'pull__label', copy.calloutLabel));
