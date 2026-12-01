@@ -201,7 +201,7 @@ window.BBREPORT_DATA = {
     dek: "",
     ratioCaption: "",
     calloutLabel: "Why it matters",
-    callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views were {{postingNonFollowerAbout}} while Chalant was posting, and {{postHaltNonFollowerViews}} in the later window. Instagram’s comparison to the prior 30 days is {{postHaltNonFollowerChange}}. This explains the fall-off in account growth."
+    callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views were {{postingNonFollowerAbout}} while Chalant was posting, and {{postHaltNonFollowerViews}} under Nativz. Instagram’s comparison to the prior 30 days is {{postHaltNonFollowerChange}}. This explains the fall-off in account growth."
   },
 
   /*
