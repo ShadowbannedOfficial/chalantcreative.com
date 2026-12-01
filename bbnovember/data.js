@@ -227,7 +227,7 @@ window.BBREPORT_DATA = {
     paragraphs: [
       "To their credit, Nativz keeps a cohesive look across the content, even if it reads sanitized and lifeless. The numbers above show how the audience has responded to it.",
       "On October 30, I was told to stop posting, and that Nativz would add me to their content portal. After three weeks of repeated requests, they finally gave me access.",
-      "A full week after I uploaded my content, they've given zero notes, change requests or feedback.",
+      "A full week after I uploaded my content, they've given zero acknowledgement, notes, change requests or feedback.",
       "Nativz has little reason to move my work forward. If my content never sees the light of day, there's nothing to compare their performance to. I fully expect my approvals to be slow-rolled and my content written off as not meeting the quality standard, with no further instruction."
     ],
     closing: [
