@@ -754,7 +754,6 @@
   function renderAverage(posting, halt, metrics) {
     var block = el('article', 'reach-block');
     block.appendChild(el('h3', null, 'Average views per post'));
-    block.appendChild(el('p', 'reach__note', 'Typical is the median post.'));
     var left = resolvedAverage(posting);
     var right = resolvedAverage(halt);
     var leftTypical = readCount(posting.medianViewsPerPost);
