@@ -238,7 +238,6 @@ window.BBREPORT_DATA = {
     ],
     closing: [
       "I want to thank Sherry and David for honoring this contract. Most people in this industry wouldn't have kept their word after hiring a full service firm like Nativz.",
-      "I want to thank Sherry and David for honoring this contract. Most people in this industry wouldn't have kept their word after bringing on a firm like Nativz.",
       "This contract gave me the proof I needed to start my business and land new clients, which I've done as a direct result of the opportunity you gave me. I'll always be thankful for that.",
       "I hope you'll use these metrics as leverage to demand better content and better results from Nativz, and ask for a plan to reverse these numbers, especially the drop in discovery.",
       "As our contract winds down, I'd advise that my remaining time would add more value creating original reels than just filming events.",
