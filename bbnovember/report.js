@@ -1186,6 +1186,19 @@
     notes.appendChild(prose);
     frag.appendChild(notes);
 
+    frag.appendChild(renderAhead(data, change));
+
+    var closingParas = narrative.closing || [];
+    if (closingParas.length) {
+      var closing = el('section', 'block wrap');
+      var closingProse = el('div', 'prose');
+      closingParas.forEach(function (paragraph) {
+        appendCopy(closingProse, paragraph, data, change);
+      });
+      closing.appendChild(closingProse);
+      frag.appendChild(closing);
+    }
+
     frag.appendChild(renderClaims(data, change));
 
     var close = el('section', 'block wrap');
@@ -1261,6 +1274,25 @@
     requestAnimationFrame(function () {
       scaleBars(postingCol._bar, haltCol._bar);
     });
+  }
+
+  function renderAhead(data, change) {
+    var ahead = data.ahead || {};
+    var paragraphs = (ahead.paragraphs || []).filter(function (item) { return !isBlank(item); });
+    if (!paragraphs.length && isBlank(ahead.title)) return document.createDocumentFragment();
+    var section = el('section', 'block wrap');
+    var title = el('h2', 'section-title', isBlank(ahead.title) ? 'What happens next' : ahead.title);
+    title.id = 'ahead-heading';
+    section.setAttribute('aria-labelledby', 'ahead-heading');
+    section.appendChild(title);
+    if (paragraphs.length) {
+      var prose = el('div', 'prose');
+      paragraphs.forEach(function (paragraph) {
+        appendCopy(prose, paragraph, data, change);
+      });
+      section.appendChild(prose);
+    }
+    return section;
   }
 
   function renderClaims(data, change) {
