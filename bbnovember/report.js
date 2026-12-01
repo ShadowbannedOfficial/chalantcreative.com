@@ -670,16 +670,18 @@
   function renderAverage(posting, halt, metrics) {
     var block = el('article', 'reach-block');
     block.appendChild(el('h3', null, 'Average views per post'));
-    block.appendChild(el('p', 'reach__note', 'Typed in directly, or the view total divided by the post count when both of those are numbers.'));
+    block.appendChild(el('p', 'reach__note', 'Typical is the median post.'));
     var left = resolvedAverage(posting);
     var right = resolvedAverage(halt);
+    var leftTypical = readCount(posting.medianViewsPerPost);
+    var rightTypical = readCount(halt.medianViewsPerPost);
     var pair = el('div', 'reach__pair');
-    pair.appendChild(averageColumn(posting, 'While posting', left));
-    pair.appendChild(averageColumn(halt, 'When Nativz took over', right));
+    pair.appendChild(averageColumn(posting, 'While posting', left, leftTypical));
+    pair.appendChild(averageColumn(halt, 'When Nativz took over', right, rightTypical));
     block.appendChild(pair);
     var changes = el('div', 'reach__changes');
-    changes.appendChild(changeLine('Change', left, right));
-    changes.appendChild(changeLine('Change, posts', readCount(posting.posts), readCount(halt.posts)));
+    changes.appendChild(changeLine('Change, average', left, right));
+    changes.appendChild(changeLine('Change, typical post', leftTypical, rightTypical));
     block.appendChild(changes);
     var legacy = readCount(metrics.avgViewsPerPost);
     if (left.state !== 'value' && right.state !== 'value' && legacy.state === 'value') {
@@ -697,11 +699,11 @@
     return block;
   }
 
-  function averageColumn(period, fallback, average) {
+  function averageColumn(period, fallback, average, typical) {
     var col = el('div', 'reach__col');
     col.appendChild(el('h4', 'reach__window', windowName(period, fallback)));
-    col.appendChild(sideLine('Average', average, ''));
-    col.appendChild(sideLine('Posts', readCount(period.posts), ''));
+    col.appendChild(sideLine('Average views per post', average, ''));
+    col.appendChild(sideLine('Typical post', typical, ''));
     if (average.source === 'computed') {
       col.appendChild(el('p', 'reach__computed', 'This window’s view total divided by this window’s post count.'));
     }

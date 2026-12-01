@@ -111,13 +111,18 @@ window.BBREPORT_DATA = {
        Those nine are not listed on the page. Do not divide 114,586 by 9. */
     posts: 9,
     avgViewsPerPost: 3821,
+    /* Median of the same 9 reels. Sorted, the middle value is 4,233. */
+    medianViewsPerPost: 4233,
     averageFromWindowTotal: false,
     avgNote: "Average of the 9 posts still on the account; 8 of Brian's posts were deleted after the handover and their views were not recoverable."
   },
 
   /* Last 30 days read November 28, 2026. The in-app chart is Oct 29–Nov 27.
-     Do not divide views by a post count: Insights mixes posts and stories
-     without dates, so there is no per-post average for this window. */
+     The average below is not that view total divided by a post count.
+     It is 24,789 views across 25 feed posts from Oct 31–Nov 30, 2026
+     that had a view count (24,789 / 25 = 991.56, shown as 992).
+     One collab post published from another account had no view count
+     and is excluded. The median of those 25 posts is 819. */
   postHalt: {
     label: "When Nativz took over",
     span: "30 days",
@@ -153,9 +158,10 @@ window.BBREPORT_DATA = {
       { date: "Nov 19", label: "Reel", viewsLabel: "1.1K" }
     ],
     posts: null,
-    avgViewsPerPost: null,
+    avgViewsPerPost: 992,
+    medianViewsPerPost: 819,
     averageFromWindowTotal: false,
-    avgNote: "No per-post average. Insights mixes 44 posts and stories without dates. Counts only posts published after Oct 30, 2026."
+    avgNote: "Average of 25 feed posts from October 31 to November 30, 2026 with view counts, 24,789 views in total. One collab post published from another account had no view count and is excluded."
   },
 
   /*
