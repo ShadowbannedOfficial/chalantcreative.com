@@ -1042,6 +1042,8 @@
     appendRich(kicker, isBlank(hero.kicker) ? 'Progress report' : hero.kicker, data, change);
     heroBlock.appendChild(kicker);
 
+    heroBlock.appendChild(el('h2', 'pair__title', 'Views, month over month'));
+
     var h1 = el('h1', 'pair');
     h1.id = 'compare-heading';
     var hiddenLead = 'Social progress report';
