@@ -277,7 +277,7 @@
       row._fill = fill;
       row._value = reading.value;
       row.setAttribute('role', 'img');
-      row.setAttribute('aria-label', name + ': ' + formatCount(reading.value) + ' views, drawn to scale.');
+      row.setAttribute('aria-label', name + ': ' + formatCount(reading.value) + ' views.');
     } else {
       row.appendChild(el('div', 'track is-pending'));
       row.setAttribute('role', 'img');
@@ -470,7 +470,7 @@
       bKey: 'reachedNonFollowers'
     }));
     section.appendChild(renderAverage(posting, halt, metrics));
-    section.appendChild(renderExtras(posting, halt));
+    section.appendChild(renderExtras(posting, halt, data));
     section.appendChild(renderWindowPosts(posting, halt));
     return section;
   }
@@ -506,11 +506,17 @@
     return (Math.round(ratio * 10) / 10).toFixed(1) + ' : 1';
   }
 
+  function rawRatio(basis) {
+    if (!basis || !basis.follower) return null;
+    return basis.nonFollower / basis.follower;
+  }
+
   function renderAudience(posting, halt, copy, data, change) {
     var block = el('article', 'reach-block ratio');
+    var benchmark = rawRatio(audienceBasis(posting));
     var pair = el('div', 'ratio__pair');
-    pair.appendChild(ratioColumn(posting, 'While posting'));
-    pair.appendChild(ratioColumn(halt, 'When Nativz took over'));
+    pair.appendChild(ratioColumn(posting, 'While posting', benchmark));
+    pair.appendChild(ratioColumn(halt, 'When Nativz took over', benchmark));
     block.appendChild(pair);
     if (!isBlank(copy.ratioCaption)) block.appendChild(el('p', 'ratio__caption', copy.ratioCaption));
     if (!isBlank(copy.callout)) {
@@ -524,29 +530,23 @@
     return block;
   }
 
-  function ratioColumn(period, fallback) {
+  function ratioColumn(period, fallback, benchmark) {
     var col = el('div', 'ratio__col');
     var basis = audienceBasis(period);
     var figure = el('p', 'ratio__figure');
+    var ratio = rawRatio(basis);
     if (!basis) figure.appendChild(el('span', 'pending', 'Pending'));
     else figure.textContent = formatRatio(basis.nonFollower, basis.follower);
     col.appendChild(figure);
     col.appendChild(el('h4', 'reach__window', windowName(period, fallback)));
-    if (!basis) {
-      col.appendChild(splitBar({ kind: 'pending' }, windowName(period, fallback) + '. Audience split pending, no bar drawn.'));
+    if (!basis || ratio == null) {
+      col.appendChild(ratioScaleBar(null, windowName(period, fallback) + '. Ratio pending, no bar drawn.'));
       return col;
     }
-    var total = basis.nonShare + basis.followerShare;
-    var bar = total === 0 ? { kind: 'undefined' } : {
-      kind: 'ready',
-      aPct: (basis.nonShare / total) * 100,
-      bPct: (basis.followerShare / total) * 100
-    };
-    var visual = splitBar(bar, windowName(period, fallback) + '. Non-followers ' + formatShare(basis.nonShare) + ', followers ' + formatShare(basis.followerShare) + '.');
-    visual.classList.add('ratio__bar');
-    if (visual.firstChild) visual.firstChild.className = 'split__non';
-    if (visual.lastChild && visual.lastChild !== visual.firstChild) visual.lastChild.className = 'split__fol';
-    col.appendChild(visual);
+    /* Width is this window's ratio divided by the posting window's ratio. */
+    var width = benchmark && benchmark > 0 ? (ratio / benchmark) * 100 : 100;
+    var name = windowName(period, fallback);
+    col.appendChild(ratioScaleBar(width, name + '. Non-follower ratio drawn at ' + (Math.round(width * 10) / 10) + '% of the posting period.'));
     col.appendChild(shareLine('Non-followers', { state: 'value', value: basis.nonShare }));
     col.appendChild(shareLine('Followers', { state: 'value', value: basis.followerShare }));
     col.appendChild(viewCountLine('Non-follower views', period, 'viewsFromNonFollowers', 'viewsShareNonFollowers'));
@@ -554,6 +554,20 @@
     if (basis.counts) col.appendChild(instagramCompare(period));
     else col.appendChild(el('p', 'reach__computed', 'Share of views. The view counts are estimated from Instagram\u2019s percentage split.'));
     return col;
+  }
+
+  function ratioScaleBar(widthPct, label) {
+    var track = el('div', 'track ratio__scale');
+    track.setAttribute('role', 'img');
+    track.setAttribute('aria-label', label);
+    if (widthPct == null || !isFinite(widthPct)) {
+      track.classList.add('is-pending');
+      return track;
+    }
+    var fill = el('span', 'fill');
+    fill.style.width = widthPct + '%';
+    track.appendChild(fill);
+    return track;
   }
 
   function viewCountLine(label, period, countKey, shareKey) {
@@ -733,7 +747,8 @@
     return col;
   }
 
-  function renderExtras(posting, halt) {
+  function renderExtras(posting, halt, data) {
+    var copy = (data && data.engagement) || {};
     var rows = [
       { label: 'Viewers', key: 'viewers' },
       { label: 'Interactions', key: 'interactions' },
@@ -743,8 +758,8 @@
       { label: 'Link taps', key: 'linkTaps' }
     ];
     var block = el('article', 'reach-block');
-    block.appendChild(el('h3', null, 'Engagement & Traffic'));
-    block.appendChild(el('p', 'reach__note', 'Each line is the figure recorded for that window.'));
+    block.appendChild(el('h3', null, isBlank(copy.title) ? 'Engagement & Traffic' : copy.title));
+    block.appendChild(el('p', 'reach__note', isBlank(copy.note) ? 'Each line is the figure recorded for that window.' : copy.note));
     var pair = el('div', 'reach__pair');
     pair.appendChild(extraColumn(posting, 'While posting', rows));
     pair.appendChild(extraColumn(halt, 'When Nativz took over', rows));
@@ -880,7 +895,8 @@
       block.appendChild(el('p', 'reach__note', 'Readings of the account. Not split by window.'));
       readings.forEach(function (reading) {
         var count = readCount(reading.count);
-        block.appendChild(sideLine(reading.date || 'Date', count, ''));
+        var name = !isBlank(reading.label) ? reading.label : (reading.date || 'Date');
+        block.appendChild(sideLine(name, count, ''));
       });
       if (!isBlank(metrics.followersNote)) block.appendChild(el('p', 'reach__computed', metrics.followersNote));
       return block;

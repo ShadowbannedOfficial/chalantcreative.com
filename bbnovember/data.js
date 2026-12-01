@@ -178,20 +178,24 @@ window.BBREPORT_DATA = {
   metrics: {
     /* Account readings. The difference is not assigned to either window. */
     followerReadings: [
-      { date: "October 29, 2026", count: 646 },
+      { date: "September 18, 2026", count: 150, label: "Sept 18 · Chalant takes over" },
       { date: "October 31, 2026", count: 648 },
-      { date: "November 27, 2026", count: 748 }
+      { date: "November 28, 2026", count: 748 }
     ],
-    followersNote: "From October 29 to November 27, 2026, the count went from 646 to 748. The October 31 reading was 648. The difference is not assigned to either window.",
+    followersNote: "On September 18, 2026, when Chalant took over, the account had 150 followers. The October 31 reading was 648, and the November 28 reading was 748. The difference is not assigned to either window.",
     avgViewsPerPost: null,
     topPosts: null
   },
 
   comparison: {
     kicker: "Comparison",
-    title: "Drawn to scale.",
     notePending: "Bar length follows the recorded view total. The window that is still open has no bar, so it is not read as zero.",
     noteComplete: "That's roughly two-thirds of the account's views gone."
+  },
+
+  engagement: {
+    title: "Engagement & Traffic",
+    note: "Each line is the figure recorded for that window."
   },
 
   reach: {
