@@ -953,26 +953,7 @@
     pair.appendChild(periodColumn(data.postHalt, 'When Nativz took over'));
     heroBlock.appendChild(pair);
 
-    var changeP = el('p', 'change');
-    changeP.appendChild(el('span', 'change__label', 'Change'));
-    var changeValue = el('span', 'change__value');
-    fillChange(changeValue, change);
-    changeP.appendChild(changeValue);
-    heroBlock.appendChild(changeP);
-
-    var dek = el('p', 'dek');
-    var dekTemplate = both ? hero.dekComplete : hero.dekPending;
-    if (!isBlank(dekTemplate)) {
-      appendRich(dek, dekTemplate, data, change);
-      heroBlock.appendChild(dek);
-    }
-
     var figure = el('figure', 'chart');
-    var caption = el('figcaption', 'chart__note');
-    var noteTemplate = both ? comparison.noteComplete : comparison.notePending;
-    if (!isBlank(noteTemplate)) appendRich(caption, noteTemplate, data, change);
-    figure.appendChild(caption);
-
     var postingBar = barRow(data.postingPeriod || {});
     var haltBar = barRow(data.postHalt || {});
     var visual = el('div', 'chart__visual');
@@ -985,6 +966,27 @@
     visual.appendChild(haltBar);
     figure.appendChild(visual);
     heroBlock.appendChild(figure);
+
+    var changeP = el('p', 'change');
+    changeP.appendChild(el('span', 'change__label', 'Change'));
+    var changeValue = el('span', 'change__value');
+    fillChange(changeValue, change);
+    changeP.appendChild(changeValue);
+    heroBlock.appendChild(changeP);
+
+    var caption = el('p', 'chart__note');
+    var noteTemplate = both ? comparison.noteComplete : comparison.notePending;
+    if (!isBlank(noteTemplate)) {
+      appendRich(caption, noteTemplate, data, change);
+      heroBlock.appendChild(caption);
+    }
+
+    var dek = el('p', 'dek');
+    var dekTemplate = both ? hero.dekComplete : hero.dekPending;
+    if (!isBlank(dekTemplate)) {
+      appendRich(dek, dekTemplate, data, change);
+      heroBlock.appendChild(dek);
+    }
     frag.appendChild(heroBlock);
 
     frag.appendChild(renderReach(data, change));
