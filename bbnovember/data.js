@@ -241,7 +241,7 @@ window.BBREPORT_DATA = {
     title: "What happens next",
     paragraphs: [
       "As our contract winds down, I'd advise that my time would add more value creating original reels than just filming events.",
-      "I haven't yet had the chance to produce any original concepts. Everything so far has been existing footage mixed and edited into content, and it still performed well. I've been waiting on the buildout to finish, and I have multiple reels written and ready to shoot.",
+      "I haven't yet had the chance to produce any of my original concepts. Everything so far has been existing footage mixed and edited into content, and it still performed well. I've been waiting on the buildout to finish, and I have multiple reels written and ready to shoot.",
       "But it's your call."
     ]
   },
