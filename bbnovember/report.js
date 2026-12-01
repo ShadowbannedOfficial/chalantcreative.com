@@ -559,8 +559,11 @@
     var basis = audienceBasis(period);
     var figure = el('p', 'ratio__figure');
     var ratio = rawRatio(basis);
-    if (!basis) figure.appendChild(el('span', 'pending', 'Pending'));
-    else figure.textContent = formatRatio(basis.nonFollower, basis.follower);
+    var num = el('span', 'ratio__num');
+    if (!basis) num.appendChild(el('span', 'pending', 'Pending'));
+    else num.textContent = formatRatio(basis.nonFollower, basis.follower);
+    figure.appendChild(num);
+    figure.appendChild(el('span', 'ratio__unit', 'non\u2011followers to followers'));
     col.appendChild(figure);
     col.appendChild(el('h4', 'reach__window', windowName(period, fallback)));
     if (!basis || ratio == null) {
