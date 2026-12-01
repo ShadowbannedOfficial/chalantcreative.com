@@ -186,7 +186,7 @@ window.BBREPORT_DATA = {
     ],
     growthNote: "Note: Follower growth covers each full management period, not the 30-day windows used elsewhere in this report. Chalant's period ran 42 days, about two weeks longer than Nativz's first month.",
     avgViewsPerPost: null,
-    averageFrequencyNote: "Nativz posted 24 times in 30 days, more often than before, yet views per post fell.",
+    averageFrequencyNote: "Nativz posted 24 times in 30 days, compared to Chalant's 17, yet views per post fell.",
     topPosts: null
   },
 
