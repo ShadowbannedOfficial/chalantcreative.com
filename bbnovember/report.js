@@ -147,11 +147,15 @@
     return 'about ' + formatCount(n);
   }
 
-  function aboutViewsToken(period) {
+  function aboutShareViews(period, shareKey) {
     var views = readCount(period && period.views);
-    var share = readCount(period && period.viewsShareNonFollowers);
+    var share = readCount(period && period[shareKey]);
     if (views.state !== 'value' || share.state !== 'value') return { pending: true };
     return { text: aboutLabel(aboutCount(views.value, share.value)) };
+  }
+
+  function aboutViewsToken(period) {
+    return aboutShareViews(period, 'viewsShareNonFollowers');
   }
 
   function shareToken(value) {
@@ -431,6 +435,7 @@
     }
 
     section.appendChild(renderAudience(posting, halt, copy, data, change));
+    section.appendChild(renderFollowers(metrics));
     section.appendChild(renderFormats(posting, halt));
     section.appendChild(renderSplit(posting, halt, {
       title: 'Accounts reached',
@@ -442,8 +447,6 @@
     }));
     section.appendChild(renderAverage(posting, halt, metrics));
     section.appendChild(renderExtras(posting, halt));
-
-    section.appendChild(renderFollowers(metrics));
     section.appendChild(renderWindowPosts(posting, halt));
     return section;
   }
@@ -524,19 +527,21 @@
     col.appendChild(visual);
     col.appendChild(shareLine('Non-followers', { state: 'value', value: basis.nonShare }));
     col.appendChild(shareLine('Followers', { state: 'value', value: basis.followerShare }));
-    if (basis.counts) {
-      col.appendChild(sideLine('Non-follower views', readCount(period.viewsFromNonFollowers), ''));
-      col.appendChild(sideLine('Follower views', readCount(period.viewsFromFollowers), ''));
-      col.appendChild(instagramCompare(period));
-    } else {
-      var estimate = aboutViewsToken(period);
-      if (!estimate.pending) {
-        col.appendChild(sideLine('Non-follower views', { state: 'pending' }, ''));
-        col.lastChild.querySelector('.reach__num').textContent = estimate.text;
-      }
-      col.appendChild(el('p', 'reach__computed', 'Share of views. The non-follower count is estimated from Instagram\u2019s percentage split.'));
-    }
+    col.appendChild(viewCountLine('Non-follower views', period, 'viewsFromNonFollowers', 'viewsShareNonFollowers'));
+    col.appendChild(viewCountLine('Follower views', period, 'viewsFromFollowers', 'viewsShareFollowers'));
+    if (basis.counts) col.appendChild(instagramCompare(period));
+    else col.appendChild(el('p', 'reach__computed', 'Share of views. The view counts are estimated from Instagram\u2019s percentage split.'));
     return col;
+  }
+
+  function viewCountLine(label, period, countKey, shareKey) {
+    var count = readCount(period[countKey]);
+    var row = sideLine(label, count.state === 'value' ? count : { state: 'pending' }, '');
+    if (count.state !== 'value') {
+      var estimate = aboutShareViews(period, shareKey);
+      if (!estimate.pending) row.querySelector('.reach__num').textContent = estimate.text;
+    }
+    return row;
   }
 
   function instagramCompare(period) {
@@ -762,17 +767,42 @@
     var block = el('article', 'reach-block');
     block.appendChild(el('h3', null, 'Views by format'));
     block.appendChild(el('p', 'reach__note', 'Both windows are counts, in the same order. The posting window\u2019s figures are estimates, derived from Instagram\u2019s percentage split of that window\u2019s view total. The later window is the count Instagram showed.'));
+    var labels = formatLabels(posting, halt);
     var pair = el('div', 'reach__pair');
-    pair.appendChild(formatColumn(posting, 'While posting'));
-    pair.appendChild(formatColumn(halt, 'When Nativz took over'));
+    pair.appendChild(formatColumn(posting, 'While posting', labels));
+    pair.appendChild(formatColumn(halt, 'When Nativz took over', labels));
     block.appendChild(pair);
     return block;
   }
 
-  function formatColumn(period, fallback) {
+  function formatLabels(posting, halt) {
+    var preferred = ['Reels', 'Stories', 'Posts', 'Live'];
+    var labels = [];
+    var seen = {};
+    function add(name) {
+      if (!name || seen[name]) return;
+      seen[name] = true;
+      labels.push(name);
+    }
+    preferred.forEach(function (name) {
+      var present = [posting.viewsByFormat, halt.viewsByFormat].some(function (list) {
+        return (list || []).some(function (item) { return item.label === name; });
+      });
+      if (present) add(name);
+    });
+    [posting.viewsByFormat, halt.viewsByFormat].forEach(function (list) {
+      (list || []).forEach(function (item) { add(item.label); });
+    });
+    return labels;
+  }
+
+  function formatColumn(period, fallback, labels) {
     var col = el('div', 'reach__col');
     col.appendChild(el('h4', 'reach__window', windowName(period, fallback)));
-    var items = Array.isArray(period.viewsByFormat) ? period.viewsByFormat : [];
+    var items = (labels || []).map(function (label) {
+      var found = (period.viewsByFormat || []).filter(function (item) { return item.label === label; })[0];
+      return found || { label: label };
+    });
     if (!items.length) {
       col.appendChild(sideLine('Formats', { state: 'pending' }, ''));
       return col;
