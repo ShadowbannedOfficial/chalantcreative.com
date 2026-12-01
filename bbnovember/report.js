@@ -1162,6 +1162,8 @@
 
     frag.appendChild(renderReach(data, change));
 
+    frag.appendChild(renderAhead(data, change));
+
     var notes = el('section', 'block wrap');
     var notesKicker = isBlank(narrative.kicker) ? 'Notes' : narrative.kicker;
     notes.appendChild(el('p', 'eyebrow', notesKicker));
@@ -1185,8 +1187,6 @@
     }
     notes.appendChild(prose);
     frag.appendChild(notes);
-
-    frag.appendChild(renderAhead(data, change));
 
     var closingParas = narrative.closing || [];
     if (closingParas.length) {
