@@ -176,10 +176,10 @@ window.BBREPORT_DATA = {
     /* Account readings. The difference is not assigned to either window. */
     followerReadings: [
       { date: "September 18, 2026", count: 150, label: "Sept 18 · Chalant takes over" },
-      { date: "October 31, 2026", count: 648 },
-      { date: "November 28, 2026", count: 748 }
+      { date: "October 31, 2026", count: 648, label: "Oct 31 · Nativz takes over" },
+      { date: "November 30, 2026", count: 753, label: "Nov 30 · One month under Nativz" }
     ],
-    followersNote: "With no management, the account had grown to 150 followers. Under Nativz, it gained 100.",
+    followersNote: "With no management, the account had grown to 150 followers. Under Nativz, it gained 105.",
     avgViewsPerPost: null,
     topPosts: null
   },
