@@ -114,7 +114,7 @@ window.BBREPORT_DATA = {
     /* Median of the same 9 reels. Sorted, the middle value is 4,233. */
     medianViewsPerPost: 4233,
     averageFromWindowTotal: false,
-    avgNote: "Average of the 9 posts still on the account; 8 of Brian's posts were deleted after the handover and their views were not recoverable."
+    avgNote: ""
   },
 
   /* Last 30 days read November 28, 2026. The in-app chart is Oct 29–Nov 27.
@@ -158,7 +158,7 @@ window.BBREPORT_DATA = {
     avgViewsPerPost: 992,
     medianViewsPerPost: 819,
     averageFromWindowTotal: false,
-    avgNote: "Average of 25 feed posts from October 31 to November 30, 2026 with view counts, 24,789 views in total. One collab post published from another account had no view count and is excluded."
+    avgNote: ""
   },
 
   /*
