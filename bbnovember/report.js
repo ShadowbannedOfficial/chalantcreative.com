@@ -965,6 +965,7 @@
       });
       var chart = followerGrowthChart(readings, posting, halt);
       if (chart) block.appendChild(chart);
+      if (!isBlank(metrics.followersNote)) block.appendChild(el('p', 'reach__computed', metrics.followersNote));
       return block;
     }
     block.appendChild(el('p', 'reach__note', 'Followers on the account. This figure is not split by window.'));

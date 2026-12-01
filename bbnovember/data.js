@@ -179,7 +179,7 @@ window.BBREPORT_DATA = {
       { date: "October 31, 2026", count: 648 },
       { date: "November 28, 2026", count: 748 }
     ],
-    followersNote: "",
+    followersNote: "With no management, the account had grown to 150 followers. Under Nativz, it gained 100.",
     avgViewsPerPost: null,
     topPosts: null
   },
