@@ -153,7 +153,7 @@ window.BBREPORT_DATA = {
     topPosts: [
       { date: "Nov 18", label: "DJ Sofii G flyer", viewsLabel: "3.5K" }
     ],
-    topPostsNote: "These views came through the collaborator's reach, a good strategy, particularly for weaker content.",
+    topPostsNote: "These views came from DJ Sofii G's audience through post collaboration, a good strategy, particularly for weaker content.",
     posts: null,
     avgViewsPerPost: 992,
     medianViewsPerPost: 819,
