@@ -259,7 +259,31 @@
       dates.appendChild(el('span', 'pending', 'Pending'));
     }
     col.appendChild(dates);
+    col.appendChild(columnBar(period));
+    col._bar = col.lastChild;
     return col;
+  }
+
+  function columnBar(period) {
+    var reading = readCount(period && period.views);
+    var name = isBlank(period && period.label) ? 'Views' : period.label;
+    var row = el('div', 'bar bar--under');
+    if (reading.state === 'value') {
+      var track = el('div', 'track');
+      var fill = el('span', 'fill');
+      fill.style.setProperty('--w', '0%');
+      track.appendChild(fill);
+      row.appendChild(track);
+      row._fill = fill;
+      row._value = reading.value;
+      row.setAttribute('role', 'img');
+      row.setAttribute('aria-label', name + ': ' + formatCount(reading.value) + ' views, drawn to scale.');
+    } else {
+      row.appendChild(el('div', 'track is-pending'));
+      row.setAttribute('role', 'img');
+      row.setAttribute('aria-label', name + ': pending, no bar drawn.');
+    }
+    return row;
   }
 
   function barRow(period) {
@@ -975,29 +999,16 @@
     appendRich(kicker, isBlank(hero.kicker) ? 'Progress report' : hero.kicker, data, change);
     heroBlock.appendChild(kicker);
 
-    var h1 = el('h1', 'section-title');
+    var h1 = el('h1', 'pair');
     h1.id = 'compare-heading';
-    h1.textContent = isBlank(comparison.title) ? 'Drawn to scale.' : comparison.title;
+    var hiddenLead = 'Social progress report';
+    if (!isBlank(data.client)) hiddenLead = data.client + ' social progress report';
+    h1.appendChild(el('span', 'visually-hidden', hiddenLead + '. '));
+    var postingCol = periodColumn(data.postingPeriod, 'While posting');
+    var haltCol = periodColumn(data.postHalt, 'When Nativz took over');
+    h1.appendChild(postingCol);
+    h1.appendChild(haltCol);
     heroBlock.appendChild(h1);
-
-    var pair = el('div', 'pair');
-    pair.appendChild(periodColumn(data.postingPeriod, 'While posting'));
-    pair.appendChild(periodColumn(data.postHalt, 'When Nativz took over'));
-    heroBlock.appendChild(pair);
-
-    var figure = el('figure', 'chart');
-    var postingBar = barRow(data.postingPeriod || {});
-    var haltBar = barRow(data.postHalt || {});
-    var visual = el('div', 'chart__visual');
-    visual.setAttribute('role', 'img');
-    visual.setAttribute('aria-label', chartLabel([
-      { period: data.postingPeriod },
-      { period: data.postHalt }
-    ]));
-    visual.appendChild(postingBar);
-    visual.appendChild(haltBar);
-    figure.appendChild(visual);
-    heroBlock.appendChild(figure);
 
     var changeP = el('p', 'change');
     changeP.appendChild(el('span', 'change__label', 'Change'));
@@ -1120,7 +1131,7 @@
     main.hidden = false;
 
     requestAnimationFrame(function () {
-      scaleBars(postingBar, haltBar);
+      scaleBars(postingCol._bar, haltCol._bar);
     });
   }
 
