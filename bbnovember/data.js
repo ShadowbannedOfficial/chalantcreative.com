@@ -230,7 +230,10 @@ window.BBREPORT_DATA = {
       "[Brian: replace this with the dates of that posting window and anything you want Sherry and David to remember about the month.]",
       "Around {{handoffDate}}, {{handoffFirm}} took over direction of the account. The total for the thirty days when {{handoffFirm}} took over is {{postHaltViews}}.",
       "[Brian: replace this once the second total is in. Write what the comparison means, and what you recommend.]",
-      "To their credit, Nativz keeps a cohesive look across the content, even if it reads sanitized and lifeless. The numbers above show how the audience has responded to it."
+      "To their credit, Nativz keeps a cohesive look across the content, even if it reads sanitized and lifeless. The numbers above show how the audience has responded to it.",
+      "I want to thank Sherry and David for honoring this contract. Most people in this industry wouldn't have kept their word after bringing on a firm like Nativz.",
+      "This contract gave me the proof I needed to start my business and land new clients, and I'll always be grateful to you for that.",
+      "Looking at the account today, B&B is a business I'd approach as a new client, with a proven strategy to turn it around."
     ]
   },
 
