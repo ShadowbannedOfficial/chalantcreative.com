@@ -118,6 +118,7 @@
     }
     if (name === 'postingNonFollowerShare') return shareToken(posting.viewsShareNonFollowers);
     if (name === 'postHaltNonFollowerShare') return shareToken(halt.viewsShareNonFollowers);
+    if (name === 'postingNonFollowerAbout') return aboutViewsToken(posting);
     if (name === 'postHaltNonFollowerViews') return countToken(readCount(halt.viewsFromNonFollowers));
     if (name === 'postHaltNonFollowerChange') return signedShareToken(halt.instagramNonFollowerChange);
     var plain = {
@@ -136,6 +137,21 @@
       return textOrPending(plain[name]);
     }
     return { text: '{{' + name + '}}' };
+  }
+
+  function aboutCount(views, share) {
+    return Math.round((views * share / 100) / 100) * 100;
+  }
+
+  function aboutLabel(n) {
+    return 'about ' + formatCount(n);
+  }
+
+  function aboutViewsToken(period) {
+    var views = readCount(period && period.views);
+    var share = readCount(period && period.viewsShareNonFollowers);
+    if (views.state !== 'value' || share.state !== 'value') return { pending: true };
+    return { text: aboutLabel(aboutCount(views.value, share.value)) };
   }
 
   function shareToken(value) {
@@ -513,7 +529,12 @@
       col.appendChild(sideLine('Follower views', readCount(period.viewsFromFollowers), ''));
       col.appendChild(instagramCompare(period));
     } else {
-      col.appendChild(el('p', 'reach__computed', 'Share of views. Counts were not recorded.'));
+      var estimate = aboutViewsToken(period);
+      if (!estimate.pending) {
+        col.appendChild(sideLine('Non-follower views', { state: 'pending' }, ''));
+        col.lastChild.querySelector('.reach__num').textContent = estimate.text;
+      }
+      col.appendChild(el('p', 'reach__computed', 'Share of views. The non-follower count is estimated from Instagram\u2019s percentage split.'));
     }
     return col;
   }
@@ -740,7 +761,7 @@
     if (!Array.isArray(left) && !Array.isArray(right)) return document.createDocumentFragment();
     var block = el('article', 'reach-block');
     block.appendChild(el('h3', null, 'Views by format'));
-    block.appendChild(el('p', 'reach__note', 'The posting window is a share of views. The later window is the count Instagram showed for each format.'));
+    block.appendChild(el('p', 'reach__note', 'Both windows are counts, in the same order. The posting window\u2019s figures are estimates, derived from Instagram\u2019s percentage split of that window\u2019s view total. The later window is the count Instagram showed.'));
     var pair = el('div', 'reach__pair');
     pair.appendChild(formatColumn(posting, 'While posting'));
     pair.appendChild(formatColumn(halt, 'When Nativz took over'));
@@ -765,8 +786,8 @@
     if (sum > 0) {
       var bar = el('div', 'split');
       bar.setAttribute('role', 'img');
-      bar.setAttribute('aria-label', items.map(function (item, i) {
-        return item.label + ' ' + formatPiece(item);
+      bar.setAttribute('aria-label', items.map(function (item) {
+        return item.label + ' ' + formatPiece(item, period.views);
       }).join(', '));
       items.forEach(function (item, i) {
         if (!(weights[i] > 0)) return;
@@ -779,14 +800,20 @@
     items.forEach(function (item) {
       var row = el('div', 'reach__line');
       row.appendChild(el('span', 'reach__name', item.label));
-      row.appendChild(el('span', 'reach__num', formatPiece(item)));
+      row.appendChild(el('span', 'reach__num', formatPiece(item, period.views)));
       col.appendChild(row);
     });
+    if (items.some(function (item) { return typeof item.share === 'number' && isBlank(item.viewsLabel); })) {
+      col.appendChild(el('p', 'reach__computed', 'Estimated from Instagram\u2019s percentage split.'));
+    }
     return col;
   }
 
-  function formatPiece(item) {
+  function formatPiece(item, views) {
     if (!isBlank(item.viewsLabel)) return String(item.viewsLabel);
+    if (typeof item.share === 'number' && typeof views === 'number') {
+      return aboutLabel(aboutCount(views, item.share));
+    }
     if (typeof item.share === 'number') return formatShare(item.share);
     return 'Pending';
   }

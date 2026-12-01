@@ -140,9 +140,9 @@ window.BBREPORT_DATA = {
     profileVisits: 1709,
     linkTaps: 115,
     viewsByFormat: [
+      { label: "Reels", viewsLabel: "11K", weight: 11 },
       { label: "Stories", viewsLabel: "15K", weight: 15 },
       { label: "Posts", viewsLabel: "14K", weight: 14 },
-      { label: "Reels", viewsLabel: "11K", weight: 11 },
       { label: "Live", viewsLabel: "0", weight: 0 }
     ],
     topPosts: [
@@ -194,7 +194,7 @@ window.BBREPORT_DATA = {
     dek: "The lead figure is how many non-follower views the account got for each view from someone already following.",
     ratioCaption: "The account went from reaching more new people than existing followers to reaching mostly people who already follow it.",
     calloutLabel: "Why it matters",
-    callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views in the later window were {{postHaltNonFollowerViews}}. Instagram’s comparison to the prior 30 days is {{postHaltNonFollowerChange}}."
+    callout: "Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views were {{postingNonFollowerAbout}} while Chalant was posting, and {{postHaltNonFollowerViews}} in the later window. Instagram’s comparison to the prior 30 days is {{postHaltNonFollowerChange}}."
   },
 
   /*
