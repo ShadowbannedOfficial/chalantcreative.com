@@ -916,14 +916,15 @@
     appendRich(kicker, isBlank(hero.kicker) ? 'Progress report' : hero.kicker, data, change);
     heroBlock.appendChild(kicker);
 
-    var h1 = el('h1', 'pair');
+    var h1 = el('h1', 'section-title');
     h1.id = 'compare-heading';
-    var hiddenLead = 'Social progress report';
-    if (!isBlank(data.client)) hiddenLead = data.client + ' social progress report';
-    h1.appendChild(el('span', 'visually-hidden', hiddenLead + '. '));
-    h1.appendChild(periodColumn(data.postingPeriod, 'While posting'));
-    h1.appendChild(periodColumn(data.postHalt, 'When Nativz took over'));
+    h1.textContent = isBlank(comparison.title) ? 'Drawn to scale.' : comparison.title;
     heroBlock.appendChild(h1);
+
+    var pair = el('div', 'pair');
+    pair.appendChild(periodColumn(data.postingPeriod, 'While posting'));
+    pair.appendChild(periodColumn(data.postHalt, 'When Nativz took over'));
+    heroBlock.appendChild(pair);
 
     var changeP = el('p', 'change');
     changeP.appendChild(el('span', 'change__label', 'Change'));
@@ -938,14 +939,6 @@
       appendRich(dek, dekTemplate, data, change);
       heroBlock.appendChild(dek);
     }
-    frag.appendChild(heroBlock);
-
-    var chartSection = el('section', 'block wrap');
-    chartSection.setAttribute('aria-labelledby', 'comparison-heading');
-    chartSection.appendChild(el('p', 'eyebrow', isBlank(comparison.kicker) ? 'Comparison' : comparison.kicker));
-    chartSection.appendChild(el('h2', 'section-title', isBlank(comparison.title) ? 'Drawn to scale.' : comparison.title));
-    chartSection.id = 'comparison-heading-wrap';
-    chartSection.querySelector('h2').id = 'comparison-heading';
 
     var figure = el('figure', 'chart');
     var caption = el('figcaption', 'chart__note');
@@ -964,8 +957,8 @@
     visual.appendChild(postingBar);
     visual.appendChild(haltBar);
     figure.appendChild(visual);
-    chartSection.appendChild(figure);
-    frag.appendChild(chartSection);
+    heroBlock.appendChild(figure);
+    frag.appendChild(heroBlock);
 
     frag.appendChild(renderReach(data, change));
 
