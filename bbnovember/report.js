@@ -835,23 +835,53 @@
     var block = el('article', 'reach-block');
     block.appendChild(el('h3', null, isBlank(copy.title) ? 'Engagement & Traffic' : copy.title));
     block.appendChild(el('p', 'reach__note', isBlank(copy.note) ? 'Each line is the figure recorded for that window.' : copy.note));
-    var pair = el('div', 'reach__pair');
-    pair.appendChild(extraColumn(posting, 'While posting', rows));
-    pair.appendChild(extraColumn(halt, 'When Nativz took over', rows));
-    block.appendChild(pair);
-    var changes = el('div', 'reach__changes');
+    block.appendChild(engagementTable(posting, halt, rows));
+    return block;
+  }
+
+  function shortChange(change) {
+    if (!change || change.kind === 'pending') return 'Pending';
+    if (change.kind === 'flat') return 'No change';
+    if (change.kind === 'undefined') return change.sentence;
+    return (change.kind === 'up' ? 'Up ' : 'Down ') + change.pctText;
+  }
+
+  function engagementTable(posting, halt, rows) {
+    var table = el('div', 'engage');
+    table.setAttribute('data-chart', '');
+    var head = el('div', 'engage__head');
+    head.appendChild(el('span', 'engage__who', 'Chalant'));
+    head.appendChild(el('span', 'engage__who engage__who--right', 'Nativz'));
+    table.appendChild(head);
     rows.forEach(function (row) {
       var before = readCount(posting[row.key]);
       var after = readCount(halt[row.key]);
-      var wrap = el('p', 'change reach__change');
-      wrap.appendChild(el('span', 'change__label', row.label));
-      var value = el('span', 'change__value');
-      fillChange(value, row.share ? pointChange(before, after) : changeBetween(before, after));
-      wrap.appendChild(value);
-      changes.appendChild(wrap);
+      var line = el('div', 'engage__row');
+      var top = el('div', 'engage__top');
+      top.appendChild(el('span', 'engage__num', row.share ? (before.state === 'value' ? formatShare(before.value) : 'Pending') : (before.state === 'value' ? formatCount(before.value) : 'Pending')));
+      var mid = el('span', 'engage__mid');
+      mid.appendChild(el('span', 'engage__name', row.label));
+      var change = row.share ? pointChange(before, after) : changeBetween(before, after);
+      mid.appendChild(el('span', 'engage__delta', shortChange(change)));
+      top.appendChild(mid);
+      top.appendChild(el('span', 'engage__num engage__num--right', row.share ? (after.state === 'value' ? formatShare(after.value) : 'Pending') : (after.state === 'value' ? formatCount(after.value) : 'Pending')));
+      line.appendChild(top);
+      var bars = el('div', 'engage__bars');
+      var ratio = (before.state === 'value' && after.state === 'value' && before.value > 0) ? (after.value / before.value) * 100 : 0;
+      bars.appendChild(engageTrack('left', before.state === 'value' ? 100 : 0));
+      bars.appendChild(engageTrack('right', ratio));
+      line.appendChild(bars);
+      table.appendChild(line);
     });
-    block.appendChild(changes);
-    return block;
+    return table;
+  }
+
+  function engageTrack(side, widthPct) {
+    var track = el('div', 'engage__track engage__track--' + side);
+    var fill = el('span', 'fill engage__fill');
+    fill.style.setProperty('--w', (isFinite(widthPct) ? widthPct : 0) + '%');
+    track.appendChild(fill);
+    return track;
   }
 
   function pointChange(before, after) {
@@ -940,18 +970,36 @@
       items.forEach(function (item, i) {
         if (!(weights[i] > 0)) return;
         var seg = el('span', 'split__seg split__seg--' + i);
-        seg.style.setProperty('--w', ((weights[i] / sum) * 100) + '%');
+        var pct = (weights[i] / sum) * 100;
+        seg.style.setProperty('--w', pct + '%');
+        var shown = segmentPercent(item, sum);
+        var pctText = shown == null ? '' : (Math.round(shown * 10) / 10).toFixed(1) + '%';
+        var full = pctText ? item.label + ' ' + pctText : item.label;
+        var label = el('span', 'split__label');
+        label.setAttribute('data-full', full);
+        label.setAttribute('data-short', pctText || item.label);
+        label.textContent = full;
+        seg.appendChild(label);
         bar.appendChild(seg);
       });
       col.appendChild(bar);
     }
-    items.forEach(function (item) {
+    items.forEach(function (item, i) {
       var row = el('div', 'reach__line');
-      row.appendChild(el('span', 'reach__name', item.label));
+      var name = el('span', 'reach__name format__name');
+      if (weights[i] > 0) name.appendChild(el('span', 'swatch swatch--' + i));
+      name.appendChild(document.createTextNode(item.label));
+      row.appendChild(name);
       row.appendChild(el('span', 'reach__num', formatPiece(item, period.views)));
       col.appendChild(row);
     });
     return col;
+  }
+
+  function segmentPercent(item, sumWeights) {
+    if (typeof item.share === 'number') return item.share;
+    if (typeof item.weight === 'number' && sumWeights > 0) return (item.weight / sumWeights) * 100;
+    return null;
   }
 
   function formatPiece(item, views) {
@@ -1281,6 +1329,48 @@
 
     scaleBars(postingCol._bar, haltCol._bar);
     watchCharts(main);
+    bindFormatFit(main);
+  }
+
+  function bindFormatFit(root) {
+    requestAnimationFrame(function () { fitFormatLabels(root); });
+    if (bindFormatFit.bound) return;
+    bindFormatFit.bound = true;
+    window.addEventListener('resize', function () {
+      var report = document.getElementById('report');
+      if (report) fitFormatLabels(report);
+    });
+  }
+
+  function measureText(sample, text) {
+    var cs = window.getComputedStyle(sample);
+    if (!measureText.el) {
+      var probe = document.createElement('span');
+      probe.style.cssText = 'position:absolute;left:-9999px;top:0;white-space:nowrap;visibility:hidden;';
+      document.body.appendChild(probe);
+      measureText.el = probe;
+    }
+    var probe = measureText.el;
+    probe.style.font = cs.font;
+    probe.style.letterSpacing = cs.letterSpacing;
+    probe.style.fontWeight = cs.fontWeight;
+    probe.textContent = text;
+    return probe.getBoundingClientRect().width;
+  }
+
+  function fitFormatLabels(root) {
+    root.querySelectorAll('.split__label').forEach(function (label) {
+      var seg = label.parentElement;
+      var bar = seg && seg.parentElement;
+      var full = label.getAttribute('data-full') || '';
+      var shortText = label.getAttribute('data-short') || full;
+      if (!bar) return;
+      var pct = parseFloat(seg.style.getPropertyValue('--w'));
+      if (!isFinite(pct)) return;
+      var available = bar.getBoundingClientRect().width * (pct / 100) - 10;
+      if (available <= 0) return;
+      label.textContent = measureText(label, full) <= available ? full : shortText;
+    });
   }
 
   function watchCharts(root) {
