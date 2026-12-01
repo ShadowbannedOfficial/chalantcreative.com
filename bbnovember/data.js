@@ -232,7 +232,7 @@ window.BBREPORT_DATA = {
     ],
     closing: [
       "I want to thank Sherry and David for honoring this contract. Most people in this industry wouldn't have kept their word after bringing on a firm like Nativz.",
-      "This contract gave me the proof I needed to start my business and land new clients, which I've done as a direct result of the opportunity you gave me. I'll always be grateful to you for that.",
+      "This contract gave me the proof I needed to start my business and land new clients, which I've done as a direct result of the opportunity you gave me. I'll always be thankful for that. If this report does nothing else, I hope you'll use these metrics to whip Nativz into shape and get them representing your business at the level it deserves.",
       "Looking at the account today, B&B is a business I'd approach as a new client, with a proven strategy to turn it around."
     ]
   },
