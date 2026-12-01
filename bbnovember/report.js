@@ -1114,7 +1114,7 @@
     var brand = el('a', 'mast__brand', isBlank(data.studio) ? 'Chalant Creative' : data.studio);
     brand.href = '../';
     mast.appendChild(brand);
-    var pageTitle = el('h1', 'page-title', 'Boots & Booze Instagram Progress Report');
+    var pageTitle = el('h1', 'page-title', 'Boots & Booze Instagram Comprehensive Progress Report');
     pageTitle.id = 'page-title';
     mast.appendChild(pageTitle);
     frag.appendChild(mast);
