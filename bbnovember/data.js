@@ -269,5 +269,5 @@ window.BBREPORT_DATA = {
 
   /* Footnote. The page picks one from whether the post-halt total is in. */
   sourcePending: "Instagram views. The thirty days when {{handoffFirm}} took over are still open. That total is expected around {{followUpDate}}.",
-  sourceComplete: "Instagram Insights. The posting window was read October 31, 2026, about October 1–30. The later window was read November 28, 2026; the in-app chart is October 31–November 29, 2026."
+  sourceComplete: "These numbers were pulled directly from Instagram analytics. Feel free to compare this report to Instagram's numbers. Please note that when Nativz took over, they deleted 8 of my 17 posts. I can provide the retroactive report upon request."
 };

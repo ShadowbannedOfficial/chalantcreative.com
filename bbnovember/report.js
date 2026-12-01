@@ -1460,6 +1460,10 @@
     foot.appendChild(footInner);
     frag.appendChild(foot);
 
+    if (!isBlank(data.sourceComplete)) {
+      frag.appendChild(el('p', 'source wrap', data.sourceComplete));
+    }
+
     clear(main);
     main.appendChild(frag);
     main.hidden = false;
