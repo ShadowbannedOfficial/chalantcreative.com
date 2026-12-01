@@ -117,7 +117,7 @@ window.BBREPORT_DATA = {
     avgNote: ""
   },
 
-  /* Last 30 days read November 28, 2026. The in-app chart is Oct 29–Nov 27.
+  /* Last 30 days read November 28, 2026. The in-app chart is Oct 31–Nov 29.
      The average below is not that view total divided by a post count.
      It is 24,789 views across 25 feed posts from Oct 31–Nov 30, 2026
      that had a view count (24,789 / 25 = 991.56, shown as 992).
@@ -127,8 +127,8 @@ window.BBREPORT_DATA = {
     label: "When Nativz took over",
     span: "30 days",
     views: 39428,
-    start: "October 29, 2026",
-    end: "November 27, 2026",
+    start: "October 31, 2026",
+    end: "November 29, 2026",
     viewsFromFollowers: 24679,
     viewsFromNonFollowers: 15597,
     viewsShareFollowers: 61,
@@ -268,5 +268,5 @@ window.BBREPORT_DATA = {
 
   /* Footnote. The page picks one from whether the post-halt total is in. */
   sourcePending: "Instagram views. The thirty days when {{handoffFirm}} took over are still open. That total is expected around {{followUpDate}}.",
-  sourceComplete: "Instagram Insights. The posting window was read October 31, 2026, about October 1–30. The later window was read November 28, 2026; the in-app chart is October 29–November 27, 2026."
+  sourceComplete: "Instagram Insights. The posting window was read October 31, 2026, about October 1–30. The later window was read November 28, 2026; the in-app chart is October 31–November 29, 2026."
 };
