@@ -740,9 +740,10 @@
     var right = resolvedAverage(halt);
     var leftTypical = readCount(posting.medianViewsPerPost);
     var rightTypical = readCount(halt.medianViewsPerPost);
+    var benchmark = left.state === 'value' && left.value > 0 ? left.value : null;
     var pair = el('div', 'reach__pair');
-    pair.appendChild(averageColumn(posting, 'While posting', left, leftTypical));
-    pair.appendChild(averageColumn(halt, 'When Nativz took over', right, rightTypical));
+    pair.appendChild(averageColumn(posting, 'While posting', left, leftTypical, benchmark));
+    pair.appendChild(averageColumn(halt, 'When Nativz took over', right, rightTypical, benchmark));
     block.appendChild(pair);
     var changes = el('div', 'reach__changes');
     changes.appendChild(changeLine('Average', left, right));
@@ -764,16 +765,37 @@
     return block;
   }
 
-  function averageColumn(period, fallback, average, typical) {
+  function averageColumn(period, fallback, average, typical, benchmark) {
     var col = el('div', 'reach__col');
-    col.appendChild(el('h4', 'reach__window', windowName(period, fallback)));
+    var name = windowName(period, fallback);
+    col.appendChild(el('h4', 'reach__window', name));
     col.appendChild(sideLine('Average views per post', average, ''));
     col.appendChild(sideLine('Typical post', typical, ''));
     if (average.source === 'computed') {
       col.appendChild(el('p', 'reach__computed', 'This window’s view total divided by this window’s post count.'));
     }
+    col.appendChild(averageScaleBar(average, benchmark, name));
     if (!isBlank(period.avgNote)) col.appendChild(el('p', 'reach__computed', period.avgNote));
     return col;
+  }
+
+  function averageScaleBar(average, benchmark, name) {
+    var row = el('div', 'bar bar--under');
+    row.setAttribute('role', 'img');
+    if (!average || average.state !== 'value' || !(benchmark > 0)) {
+      row.appendChild(el('div', 'track is-pending'));
+      row.setAttribute('aria-label', name + '. Average pending, no bar drawn.');
+      return row;
+    }
+    /* Width is this window's average divided by the posting window's average. */
+    var width = (average.value / benchmark) * 100;
+    var track = el('div', 'track');
+    var fill = el('span', 'fill');
+    fill.style.width = width + '%';
+    track.appendChild(fill);
+    row.appendChild(track);
+    row.setAttribute('aria-label', name + '. Average drawn at ' + (Math.round(width * 10) / 10) + '% of the posting period.');
+    return row;
   }
 
   function renderExtras(posting, halt, data) {
