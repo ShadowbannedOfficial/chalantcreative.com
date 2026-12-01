@@ -180,6 +180,11 @@ window.BBREPORT_DATA = {
       { date: "November 30, 2026", count: 753, label: "Nov 30 · One month under Nativz" }
     ],
     followersNote: "With no management, the account had grown to 150 followers. Under Nativz, it grew by 105.",
+    growthBars: [
+      { who: "Chalant", dates: "Sep 18 \u2013 Oct 31" },
+      { who: "Nativz", dates: "Oct 31 \u2013 Nov 30" }
+    ],
+    growthNote: "Note: Follower growth covers each full management period, not the 30-day windows used elsewhere in this report. Chalant's period ran 43 days, about two weeks longer than Nativz's first month.",
     avgViewsPerPost: null,
     topPosts: null
   },
@@ -225,12 +230,13 @@ window.BBREPORT_DATA = {
     kicker: "Notes",
     title: "",
     paragraphs: [
+      "Some of Chalant's early growth likely came from the buzz around a new Deep Ellum opening, and a dip after an opening is normal. But a normal post-opening dip would mainly show up as fewer repeat views from followers. Instead, the sharpest drop came from non-followers, down 75.5%. That means Instagram stopped putting the content in front of new people, which comes down to the content, not the calendar. The scratch kitchen opened last week and another concept is on the way, so the account has fresh reasons for people to discover it. It should be growing at the same pace, not slowing.",
       "To their credit, Nativz keeps a cohesive look across the content. However, the numbers above show how the audience has responded to it."
     ],
     closing: [
       "I want to thank Sherry and David for honoring this contract. Most people in this industry wouldn't have kept their word after bringing on a firm like Nativz.",
       "This contract gave me the proof I needed to start my business and land new clients, which I've done as a direct result of the opportunity you gave me. I'll always be thankful for that.",
-      "I hope you'll use these metrics as leverage to ask for better content and better results from Nativz, and demand a plan to reverse these numbers, especially the drop in discovery."
+      "I hope you'll use these metrics as leverage to ask for better content and better results from Nativz, and ask for a plan to reverse these numbers, especially the drop in discovery."
     ]
   },
 

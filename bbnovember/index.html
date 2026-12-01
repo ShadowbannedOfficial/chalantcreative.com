@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=Montserrat:wght@500;600;700&display=swap">
 <!-- Bump ?v= on every edit so GitHub Pages does not serve a stale data.js. -->
-<link rel="stylesheet" href="report.css?v=cd7402b">
+<link rel="stylesheet" href="report.css?v=b71f264">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -47,7 +47,7 @@
 <section class="block hero wrap" aria-labelledby="compare-heading">
 <h2 class="pair__title" id="compare-heading">Views, month over month</h2>
 <div class="pair is-in" data-chart="">
-<div class="pair__col">
+<span class="pair__col">
 <span class="pair__label">While Chalant was posting</span>
 <span class="num">114,586</span>
 <span class="pair__unit">Views · 30 days</span>
@@ -58,8 +58,8 @@
 </span>
 </div>
 </div>
-</div>
-<div class="pair__col">
+</span>
+<span class="pair__col">
 <span class="pair__label">When Nativz took over</span>
 <span class="num">39,428</span>
 <span class="pair__unit">Views · 30 days</span>
@@ -70,7 +70,7 @@
 </span>
 </div>
 </div>
-</div>
+</span>
 </div>
 <p class="change">
 <span class="change__label">Change</span>
@@ -81,52 +81,41 @@
 <section class="block wrap" id="average">
 <article class="reach-block">
 <h3>Average views per post</h3>
-<div class="reach__pair is-in" data-chart="">
-<div class="reach__col">
-<h4 class="reach__window">While Chalant was posting</h4>
-<div class="reach__line">
-<span class="reach__name">Average views per post</span>
-<span class="reach__num">3,821</span>
+<div class="avg is-in" data-chart="">
+<div class="avg__legend">
+<span class="avg__key">
+<i class="avg__swatch avg__swatch--avg">
+</i>Average</span>
+<span class="avg__key">
+<i class="avg__swatch avg__swatch--typ">
+</i>Typical post</span>
 </div>
-<div class="reach__line">
-<span class="reach__name">Typical post</span>
-<span class="reach__num">4,233</span>
-</div>
-<div class="bar bar--under" role="img" aria-label="While Chalant was posting. Average drawn at 100% of the posting period.">
-<div class="track">
-<span class="fill" style="--w: 100%;">
-</span>
-</div>
-</div>
-</div>
-<div class="reach__col">
-<h4 class="reach__window">When Nativz took over</h4>
-<div class="reach__line">
-<span class="reach__name">Average views per post</span>
-<span class="reach__num">992</span>
-</div>
-<div class="reach__line">
-<span class="reach__name">Typical post</span>
-<span class="reach__num">819</span>
-</div>
-<div class="bar bar--under" role="img" aria-label="When Nativz took over. Average drawn at 26% of the posting period.">
-<div class="track">
-<span class="fill" style="--w: 25.961790107301752%;">
-</span>
-</div>
-</div>
+<div class="avg__plot">
+<svg class="avg__svg" viewBox="0 0 640 292" role="img" aria-label="Typical post 4,233 to 819. Average 3,821 to 992.">
+<line class="avg__base" x1="168" y1="236" x2="472" y2="236">
+</line>
+<line class="avg__line avg__line--avg" x1="168" y1="68.36137828625428" x2="472" y2="192.47801289190375">
+</line>
+<line class="avg__line avg__line--typ" x1="168" y1="50.28571428571428" x2="472" y2="200.06803685329555">
+</line>
+<circle class="avg__dot avg__dot--avg" cx="168" cy="68.36137828625428" r="5.5">
+</circle>
+<circle class="avg__dot avg__dot--avg" cx="472" cy="192.47801289190375" r="5.5">
+</circle>
+<circle class="avg__dot avg__dot--typ" cx="168" cy="50.28571428571428" r="5.5">
+</circle>
+<circle class="avg__dot avg__dot--typ" cx="472" cy="200.06803685329555" r="5.5">
+</circle>
+</svg>
+<span class="avg__tag avg__tag--left avg__tag--typ" style="left: 26.25%; top: 14.1519%;">4,233</span>
+<span class="avg__tag avg__tag--left avg__tag--avg" style="left: 26.25%; top: 26.4807%;">3,821</span>
+<span class="avg__tag avg__tag--right avg__tag--typ" style="left: 73.75%; top: 73.3812%;">819</span>
+<span class="avg__tag avg__tag--right avg__tag--avg" style="left: 73.75%; top: 61.0524%;">992</span>
+<span class="avg__axis" style="left: 26.25%;">Chalant</span>
+<span class="avg__axis" style="left: 73.75%;">Nativz</span>
 </div>
 </div>
-<div class="reach__changes">
-<p class="change reach__change">
-<span class="change__label">Average</span>
-<span class="change__value">Down <strong>74%</strong> from the posting period.</span>
-</p>
-<p class="change reach__change">
-<span class="change__label">Typical post</span>
-<span class="change__value">Down <strong>80.7%</strong> from the posting period.</span>
-</p>
-</div>
+<p class="change__value statline">A typical post now gets <strong>80.7%</strong> fewer views.</p>
 </article>
 </section>
 <section class="block wrap" id="reach" aria-labelledby="reach-heading">
@@ -134,63 +123,61 @@
 <h2 class="section-title" id="reach-heading">Followers vs <span class="nowrap">non‑followers</span>
 </h2>
 <article class="reach-block ratio">
-<div class="ratio__pair is-in" data-chart="">
-<div class="ratio__col">
-<p class="ratio__figure">
-<span class="ratio__num">1.2 : 1</span>
-<span class="ratio__unit">non‑followers to followers</span>
-</p>
-<h4 class="reach__window">While Chalant was posting</h4>
-<div class="track ratio__scale" role="img" aria-label="While Chalant was posting. Non-follower ratio drawn at 100% of the posting period.">
-<span class="fill" style="--w: 100%;">
+<div class="donuts">
+<div class="donut">
+<h4 class="donut__who">Chalant</h4>
+<div class="donut__ring" role="img" aria-label="Chalant. 1.2 : 1. Non-followers 54.3%, followers 45.7%." style="background: conic-gradient(#555 0 45.7%, #E8C90A 45.7% 100%);">
+<span class="donut__hole">
+<span class="donut__ratio">1.2 : 1</span>
 </span>
 </div>
-<div class="reach__line">
-<span class="reach__name">Non-followers</span>
-<span class="reach__num">54.3%</span>
-</div>
-<div class="reach__line">
-<span class="reach__name">Followers</span>
-<span class="reach__num">45.7%</span>
-</div>
-<div class="reach__line">
-<span class="reach__name">Non-follower views</span>
-<span class="reach__num">62K</span>
-</div>
-<div class="reach__line">
-<span class="reach__name">Follower views</span>
-<span class="reach__num">52K</span>
-</div>
-</div>
-<div class="ratio__col">
-<p class="ratio__figure">
-<span class="ratio__num">0.6 : 1</span>
-<span class="ratio__unit">non‑followers to followers</span>
-</p>
-<h4 class="reach__window">When Nativz took over</h4>
-<div class="track ratio__scale" role="img" aria-label="When Nativz took over. Non-follower ratio drawn at 53.2% of the posting period.">
-<span class="fill" style="--w: 53.18998705813587%;">
+<div class="donut__key">
+<div class="donut__item">
+<span class="donut__swatch donut__swatch--non">
+</span>
+<span class="donut__copy">
+<span class="donut__label">Non-followers 54.3%</span>
+<span class="donut__views">62K views</span>
 </span>
 </div>
-<div class="reach__line">
-<span class="reach__name">Non-followers</span>
-<span class="reach__num">39%</span>
-</div>
-<div class="reach__line">
-<span class="reach__name">Followers</span>
-<span class="reach__num">61%</span>
-</div>
-<div class="reach__line">
-<span class="reach__name">Non-follower views</span>
-<span class="reach__num">16K</span>
-</div>
-<div class="reach__line">
-<span class="reach__name">Follower views</span>
-<span class="reach__num">25K</span>
+<div class="donut__item">
+<span class="donut__swatch donut__swatch--fol">
+</span>
+<span class="donut__copy">
+<span class="donut__label">Followers 45.7%</span>
+<span class="donut__views">52K views</span>
+</span>
 </div>
 </div>
 </div>
-<p class="reach__computed reach__computed--accent">Views from non-followers dropped 75.5% under Nativz.</p>
+<div class="donut">
+<h4 class="donut__who">Nativz</h4>
+<div class="donut__ring" role="img" aria-label="Nativz. 0.6 : 1. Non-followers 39%, followers 61%." style="background: conic-gradient(#555 0 61%, #E8C90A 61% 100%);">
+<span class="donut__hole">
+<span class="donut__ratio">0.6 : 1</span>
+</span>
+</div>
+<div class="donut__key">
+<div class="donut__item">
+<span class="donut__swatch donut__swatch--non">
+</span>
+<span class="donut__copy">
+<span class="donut__label">Non-followers 39%</span>
+<span class="donut__views">16K views</span>
+</span>
+</div>
+<div class="donut__item">
+<span class="donut__swatch donut__swatch--fol">
+</span>
+<span class="donut__copy">
+<span class="donut__label">Followers 61%</span>
+<span class="donut__views">24K views</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<p class="change__value statline">Views from non-followers dropped <strong>75.5%</strong> under Nativz.</p>
 <blockquote class="pull">
 <span class="pull__label">Why it matters</span>
 <p class="pull__text">Reaching people who do not already follow the account is one of the most important drivers of growth. That is where new followers, and new customers, come from. Non-follower views were 62K under Chalant, and 16K under Nativz. This explains the fall-off in account growth.</p>
@@ -198,30 +185,33 @@
 </article>
 <article class="reach-block">
 <h3>Account growth</h3>
-<div class="reach__pair growth is-in" data-chart="">
-<div class="reach__col">
-<h4 class="reach__window">While Chalant was posting</h4>
-<p class="growth__pct">+332%</p>
-<p class="growth__span">150 → 648 followers</p>
-<div class="bar bar--under" role="img" aria-label="While Chalant was posting. +332%, drawn at 100% of the posting-period change.">
-<div class="track">
-<span class="fill" style="--w: 100%;">
+<div class="vbars is-in" data-chart="" role="img" aria-label="Chalant +332%, 150 to 648 followers. Nativz +16.2%, 648 to 753 followers">
+<div class="vbar">
+<div class="vbar__stage">
+<div class="vbar__stack">
+<span class="vbar__pct">+332%</span>
+<span class="vbar__fill" style="--h: 100;">
 </span>
 </div>
 </div>
+<p class="vbar__who">Chalant</p>
+<p class="vbar__dates">Sep 18 – Oct 31</p>
+<p class="vbar__span">150 → 648 followers</p>
 </div>
-<div class="reach__col">
-<h4 class="reach__window">When Nativz took over</h4>
-<p class="growth__pct">+16.2%</p>
-<p class="growth__span">648 → 753 followers</p>
-<div class="bar bar--under" role="img" aria-label="When Nativz took over. +16.2%, drawn at 4.9% of the posting-period change.">
-<div class="track">
-<span class="fill" style="--w: 4.879518072289157%;">
+<div class="vbar">
+<div class="vbar__stage">
+<div class="vbar__stack">
+<span class="vbar__pct">+16.2%</span>
+<span class="vbar__fill" style="--h: 4.879518072289157;">
 </span>
 </div>
 </div>
+<p class="vbar__who">Nativz</p>
+<p class="vbar__dates">Oct 31 – Nov 30</p>
+<p class="vbar__span">648 → 753 followers</p>
 </div>
 </div>
+<p class="vbar__note">Note: Follower growth covers each full management period, not the 30-day windows used elsewhere in this report. Chalant's period ran 43 days, about two weeks longer than Nativz's first month.</p>
 <h4 class="reach__sub">Followers</h4>
 <div class="reach__line">
 <span class="reach__name">Sept 18 · Chalant takes over</span>
@@ -465,6 +455,7 @@
 <section class="block wrap" aria-label="Notes">
 <p class="eyebrow">Notes</p>
 <div class="prose">
+<p>Some of Chalant's early growth likely came from the buzz around a new Deep Ellum opening, and a dip after an opening is normal. But a normal post-opening dip would mainly show up as fewer repeat views from followers. Instead, the sharpest drop came from non-followers, down 75.5%. That means Instagram stopped putting the content in front of new people, which comes down to the content, not the calendar. The scratch kitchen opened last week and another concept is on the way, so the account has fresh reasons for people to discover it. It should be growing at the same pace, not slowing.</p>
 <p>To their credit, Nativz keeps a cohesive look across the content. However, the numbers above show how the audience has responded to it.</p>
 </div>
 </section>
@@ -482,7 +473,7 @@
 <div class="prose">
 <p>I want to thank Sherry and David for honoring this contract. Most people in this industry wouldn't have kept their word after bringing on a firm like Nativz.</p>
 <p>This contract gave me the proof I needed to start my business and land new clients, which I've done as a direct result of the opportunity you gave me. I'll always be thankful for that.</p>
-<p>I hope you'll use these metrics as leverage to ask for better content and better results from Nativz, and demand a plan to reverse these numbers, especially the drop in discovery.</p>
+<p>I hope you'll use these metrics as leverage to ask for better content and better results from Nativz, and ask for a plan to reverse these numbers, especially the drop in discovery.</p>
 </div>
 </section>
 <footer class="foot">
@@ -496,7 +487,7 @@
   /* Hide the snapshot before first paint. report.js clears #report, draws the live page, then shows it. */
   document.getElementById('report').hidden = true;
 </script>
-<script src="data.js?v=cd7402b"></script>
-<script src="report.js?v=cd7402b"></script>
+<script src="data.js?v=b71f264"></script>
+<script src="report.js?v=b71f264"></script>
 </body>
 </html>

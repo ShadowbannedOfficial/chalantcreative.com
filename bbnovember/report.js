@@ -529,24 +529,22 @@
 
   function renderAudience(posting, halt, copy, data, change) {
     var block = el('article', 'reach-block ratio');
-    var benchmark = rawRatio(audienceBasis(posting));
     var nonFollowerViews = pairedViewText(
       viewFigure(posting, 'viewsFromNonFollowers', 'viewsShareNonFollowers'),
       viewFigure(halt, 'viewsFromNonFollowers', 'viewsShareNonFollowers')
     );
-    var followerViews = pairedViewText(
-      viewFigure(posting, 'viewsFromFollowers', 'viewsShareFollowers'),
-      viewFigure(halt, 'viewsFromFollowers', 'viewsShareFollowers')
-    );
-    var pair = el('div', 'ratio__pair');
-    pair.setAttribute('data-chart', '');
-    pair.appendChild(ratioColumn(posting, 'While posting', benchmark, nonFollowerViews.left, followerViews.left));
-    pair.appendChild(ratioColumn(halt, 'When Nativz took over', benchmark, nonFollowerViews.right, followerViews.right));
+    var pair = el('div', 'donuts');
+    pair.appendChild(donutColumn(posting, 'Chalant', nonFollowerViews.left));
+    pair.appendChild(donutColumn(halt, 'Nativz', nonFollowerViews.right));
     block.appendChild(pair);
     if (!isBlank(copy.ratioCaption)) block.appendChild(el('p', 'ratio__caption', copy.ratioCaption));
     var nonFollowerDrop = halt.instagramNonFollowerChange;
     if (typeof nonFollowerDrop === 'number' && isFinite(nonFollowerDrop)) {
-      block.appendChild(el('p', 'reach__computed reach__computed--accent', 'Views from non-followers dropped ' + formatShare(Math.abs(nonFollowerDrop)) + ' under Nativz.'));
+      var drop = el('p', 'change__value statline');
+      drop.appendChild(document.createTextNode('Views from non-followers dropped '));
+      drop.appendChild(el('strong', null, formatShare(Math.abs(nonFollowerDrop))));
+      drop.appendChild(document.createTextNode(' under Nativz.'));
+      block.appendChild(drop);
     }
     if (!isBlank(copy.callout)) {
       var quote = el('blockquote', 'pull');
@@ -557,6 +555,55 @@
       block.appendChild(quote);
     }
     return block;
+  }
+
+  function shareStop(n) {
+    return formatShare(n).replace('%', '');
+  }
+
+  function followerShareViews(period) {
+    var views = readCount(period && period.views);
+    var share = readCount(period && period.viewsShareFollowers);
+    if (views.state !== 'value' || share.state !== 'value') return '';
+    return kLabel(views.value * share.value / 100);
+  }
+
+  function donutColumn(period, who, nonFollowerViews) {
+    var col = el('div', 'donut');
+    col.appendChild(el('h4', 'donut__who', who));
+    var basis = audienceBasis(period);
+    var ring = el('div', 'donut__ring');
+    var ratio = el('span', 'donut__ratio');
+    if (!basis) {
+      ring.classList.add('is-pending');
+      ratio.appendChild(el('span', 'pending', 'Pending'));
+    } else {
+      var stop = shareStop(basis.followerShare);
+      ring.style.background = 'conic-gradient(#555 0 ' + stop + '%, #E8C90A ' + stop + '% 100%)';
+      ring.setAttribute('role', 'img');
+      ring.setAttribute('aria-label', who + '. ' + formatRatio(basis.nonFollower, basis.follower) + '. Non-followers ' + formatShare(basis.nonShare) + ', followers ' + formatShare(basis.followerShare) + '.');
+      ratio.textContent = formatRatio(basis.nonFollower, basis.follower);
+    }
+    var hole = el('span', 'donut__hole');
+    hole.appendChild(ratio);
+    ring.appendChild(hole);
+    col.appendChild(ring);
+    if (!basis) return col;
+    var key = el('div', 'donut__key');
+    key.appendChild(donutKey('non', 'Non-followers ' + formatShare(basis.nonShare), nonFollowerViews));
+    key.appendChild(donutKey('fol', 'Followers ' + formatShare(basis.followerShare), followerShareViews(period)));
+    col.appendChild(key);
+    return col;
+  }
+
+  function donutKey(kind, label, views) {
+    var item = el('div', 'donut__item');
+    item.appendChild(el('span', 'donut__swatch donut__swatch--' + kind));
+    var copy = el('span', 'donut__copy');
+    copy.appendChild(el('span', 'donut__label', label));
+    if (views) copy.appendChild(el('span', 'donut__views', views + ' views'));
+    item.appendChild(copy);
+    return item;
   }
 
   function ratioColumn(period, fallback, benchmark, nonFollowerViews, followerViews) {
@@ -763,16 +810,19 @@
     var right = resolvedAverage(halt);
     var leftTypical = readCount(posting.medianViewsPerPost);
     var rightTypical = readCount(halt.medianViewsPerPost);
-    var benchmark = left.state === 'value' && left.value > 0 ? left.value : null;
-    var pair = el('div', 'reach__pair');
-    pair.setAttribute('data-chart', '');
-    pair.appendChild(averageColumn(posting, 'While posting', left, leftTypical, benchmark));
-    pair.appendChild(averageColumn(halt, 'When Nativz took over', right, rightTypical, benchmark));
-    block.appendChild(pair);
-    var changes = el('div', 'reach__changes');
-    changes.appendChild(changeLine('Average', left, right));
-    changes.appendChild(changeLine('Typical post', leftTypical, rightTypical));
-    block.appendChild(changes);
+    if (left.state === 'value' && right.state === 'value' && leftTypical.state === 'value' && rightTypical.state === 'value') {
+      block.appendChild(averageChart(left.value, right.value, leftTypical.value, rightTypical.value));
+      var fewer = changeBetween(leftTypical, rightTypical);
+      if (fewer.kind === 'down') {
+        var line = el('p', 'change__value statline');
+        line.appendChild(document.createTextNode('A typical post now gets '));
+        line.appendChild(el('strong', null, fewer.pctText));
+        line.appendChild(document.createTextNode(' fewer views.'));
+        block.appendChild(line);
+      }
+    } else {
+      block.appendChild(el('p', 'reach__note', 'Pending'));
+    }
     var legacy = readCount(metrics.avgViewsPerPost);
     if (left.state !== 'value' && right.state !== 'value' && legacy.state === 'value') {
       var note = el('p', 'reach__note');
@@ -787,6 +837,87 @@
       block.appendChild(bad);
     }
     return block;
+  }
+
+  function svgEl(name, attrs) {
+    var node = document.createElementNS('http://www.w3.org/2000/svg', name);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+    }
+    return node;
+  }
+
+  function averageChart(avgA, avgB, typA, typB) {
+    var wrap = el('div', 'avg');
+    wrap.setAttribute('data-chart', '');
+    var legend = el('div', 'avg__legend');
+    legend.appendChild(avgKey('avg', 'Average'));
+    legend.appendChild(avgKey('typ', 'Typical post'));
+    wrap.appendChild(legend);
+
+    var max = Math.max(avgA, avgB, typA, typB) * 1.12;
+    var top = 28;
+    var base = 236;
+    var x1 = 168;
+    var x2 = 472;
+    var vbW = 640;
+    var vbH = 292;
+    function yOf(v) { return base - (v / max) * (base - top); }
+    var yTypA = yOf(typA);
+    var yAvgA = yOf(avgA);
+    var yTypB = yOf(typB);
+    var yAvgB = yOf(avgB);
+    function spread(first, second) {
+      if (Math.abs(first - second) >= 36) return [first, second];
+      var mid = (first + second) / 2;
+      return first <= second ? [mid - 18, mid + 18] : [mid + 18, mid - 18];
+    }
+    var leftLabels = spread(yTypA, yAvgA);
+    var rightLabels = spread(yTypB, yAvgB);
+    function pct(n, total) { return (n / total * 100) + '%'; }
+
+    var plot = el('div', 'avg__plot');
+    var svg = svgEl('svg', {
+      class: 'avg__svg',
+      viewBox: '0 0 ' + vbW + ' ' + vbH,
+      role: 'img',
+      'aria-label': 'Typical post ' + formatCount(typA) + ' to ' + formatCount(typB) + '. Average ' + formatCount(avgA) + ' to ' + formatCount(avgB) + '.'
+    });
+    svg.appendChild(svgEl('line', { class: 'avg__base', x1: x1, y1: base, x2: x2, y2: base }));
+    svg.appendChild(svgEl('line', { class: 'avg__line avg__line--avg', x1: x1, y1: yAvgA, x2: x2, y2: yAvgB }));
+    svg.appendChild(svgEl('line', { class: 'avg__line avg__line--typ', x1: x1, y1: yTypA, x2: x2, y2: yTypB }));
+    [[x1, yAvgA, 'avg'], [x2, yAvgB, 'avg'], [x1, yTypA, 'typ'], [x2, yTypB, 'typ']].forEach(function (dot) {
+      svg.appendChild(svgEl('circle', { class: 'avg__dot avg__dot--' + dot[2], cx: dot[0], cy: dot[1], r: 5.5 }));
+    });
+    plot.appendChild(svg);
+    plot.appendChild(avgTag('left', 'typ', pct(x1, vbW), pct(leftLabels[0], vbH), formatCount(typA)));
+    plot.appendChild(avgTag('left', 'avg', pct(x1, vbW), pct(leftLabels[1], vbH), formatCount(avgA)));
+    plot.appendChild(avgTag('right', 'typ', pct(x2, vbW), pct(rightLabels[0], vbH), formatCount(typB)));
+    plot.appendChild(avgTag('right', 'avg', pct(x2, vbW), pct(rightLabels[1], vbH), formatCount(avgB)));
+    plot.appendChild(avgAxis(pct(x1, vbW), 'Chalant'));
+    plot.appendChild(avgAxis(pct(x2, vbW), 'Nativz'));
+    wrap.appendChild(plot);
+    return wrap;
+  }
+
+  function avgTag(side, kind, left, top, text) {
+    var node = el('span', 'avg__tag avg__tag--' + side + ' avg__tag--' + kind, text);
+    node.style.left = left;
+    node.style.top = top;
+    return node;
+  }
+
+  function avgAxis(left, text) {
+    var node = el('span', 'avg__axis', text);
+    node.style.left = left;
+    return node;
+  }
+
+  function avgKey(kind, label) {
+    var item = el('span', 'avg__key');
+    item.appendChild(el('i', 'avg__swatch avg__swatch--' + kind));
+    item.appendChild(document.createTextNode(label));
+    return item;
   }
 
   function averageColumn(period, fallback, average, typical, benchmark) {
@@ -1028,8 +1159,9 @@
     block.appendChild(el('h3', null, 'Account growth'));
     var readings = Array.isArray(metrics.followerReadings) ? metrics.followerReadings : [];
     if (readings.length) {
-      var chart = followerGrowthChart(readings, posting, halt);
+      var chart = followerGrowthChart(readings, metrics);
       if (chart) block.appendChild(chart);
+      if (!isBlank(metrics.growthNote)) block.appendChild(el('p', 'vbar__note', metrics.growthNote));
       block.appendChild(el('h4', 'reach__sub', 'Followers'));
       readings.forEach(function (reading) {
         var count = readCount(reading.count);
@@ -1057,25 +1189,37 @@
     return (rounded > 0 ? '+' : '') + body + '%';
   }
 
-  function followerGrowthChart(readings, posting, halt) {
+  function followerGrowthChart(readings, metrics) {
     var counts = readings.map(function (reading) { return readCount(reading.count); });
     if (counts.length < 3 || counts[0].state !== 'value' || counts[1].state !== 'value' || counts[2].state !== 'value') return null;
+    var bars = Array.isArray(metrics.growthBars) ? metrics.growthBars : [];
     var spans = [
-      { name: windowName(posting, 'While posting'), from: counts[0].value, to: counts[1].value },
-      { name: windowName(halt, 'When Nativz took over'), from: counts[1].value, to: counts[2].value }
+      { who: (bars[0] && bars[0].who) || 'Chalant', dates: (bars[0] && bars[0].dates) || '', from: counts[0].value, to: counts[1].value },
+      { who: (bars[1] && bars[1].who) || 'Nativz', dates: (bars[1] && bars[1].dates) || '', from: counts[1].value, to: counts[2].value }
     ];
     spans.forEach(function (span) { span.pct = growthPercent(span.from, span.to); });
     if (spans[0].pct == null || spans[1].pct == null) return null;
     var shown = spans.map(function (span) { return Math.round(span.pct * 10) / 10; });
-    var pair = el('div', 'reach__pair growth');
+    var pair = el('div', 'vbars');
     pair.setAttribute('data-chart', '');
+    pair.setAttribute('role', 'img');
+    pair.setAttribute('aria-label', spans.map(function (span) {
+      return span.who + ' ' + formatGrowthPct(span.pct) + ', ' + formatCount(span.from) + ' to ' + formatCount(span.to) + ' followers';
+    }).join('. '));
     spans.forEach(function (span, i) {
-      var col = el('div', 'reach__col');
-      col.appendChild(el('h4', 'reach__window', span.name));
-      col.appendChild(el('p', 'growth__pct', formatGrowthPct(span.pct)));
-      col.appendChild(el('p', 'growth__span', formatCount(span.from) + ' \u2192 ' + formatCount(span.to) + ' followers'));
-      var width = shown[0] === 0 ? 0 : (shown[i] / shown[0]) * 100;
-      col.appendChild(growthBar(width, span.name + '. ' + formatGrowthPct(span.pct) + ', drawn at ' + (Math.round(width * 10) / 10) + '% of the posting-period change.'));
+      var col = el('div', 'vbar');
+      var stage = el('div', 'vbar__stage');
+      var stack = el('div', 'vbar__stack');
+      stack.appendChild(el('span', 'vbar__pct', formatGrowthPct(span.pct)));
+      var fill = el('span', 'vbar__fill');
+      var height = shown[0] === 0 ? 0 : (shown[i] / shown[0]) * 100;
+      fill.style.setProperty('--h', String(height));
+      stack.appendChild(fill);
+      stage.appendChild(stack);
+      col.appendChild(stage);
+      col.appendChild(el('p', 'vbar__who', span.who));
+      if (span.dates) col.appendChild(el('p', 'vbar__dates', span.dates));
+      col.appendChild(el('p', 'vbar__span', formatCount(span.from) + ' \u2192 ' + formatCount(span.to) + ' followers'));
       pair.appendChild(col);
     });
     return pair;
