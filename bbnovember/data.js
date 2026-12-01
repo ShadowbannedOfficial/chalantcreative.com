@@ -228,7 +228,7 @@ window.BBREPORT_DATA = {
       "To their credit, Nativz keeps a cohesive look across the content, even if it reads sanitized and lifeless. The numbers above show how the audience has responded to it.",
       "On October 30, I was told to stop posting, and that Nativz would add me to their content portal. After three weeks of repeated requests, they finally gave me access.",
       "A full week after I uploaded my content, they've given zero notes, change requests or feedback.",
-      "Given the numbers above, Nativz has little reason to move my work forward, and I expect it will be slow-rolled and written off as 'not proper,' with no further instruction.",
+      "Nativz has little reason to move my work forward, as it would put a spotlight on the disparity between metrics. If my content never sees the light of day, there's nothing to compare their performance to. I expect it will be slow-rolled and written off as not meeting the quality standard, with no further instruction.",
       "I want to thank Sherry and David for honoring this contract. Most people in this industry wouldn't have kept their word after bringing on a firm like Nativz.",
       "This contract gave me the proof I needed to start my business and land new clients, and I'll always be grateful to you for that.",
       "Looking at the account today, B&B is a business I'd approach as a new client, with a proven strategy to turn it around."
