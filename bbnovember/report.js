@@ -1024,31 +1024,19 @@
     var brand = el('a', 'mast__brand', isBlank(data.studio) ? 'Chalant Creative' : data.studio);
     brand.href = '../';
     mast.appendChild(brand);
-    var metaBits = ['Progress report'];
-    if (!isBlank(data.client)) metaBits.push(data.client);
-    if (!isBlank(data.place)) metaBits.push(data.place);
-    if (!isBlank(data.platform)) metaBits.push(data.platform);
-    var meta = el('p', 'mast__meta');
-    metaBits.forEach(function (bit, i) {
-      if (i) meta.appendChild(document.createElement('br'));
-      meta.appendChild(document.createTextNode(bit));
-    });
-    mast.appendChild(meta);
+    var pageTitle = el('h1', 'page-title', 'Boots & Booze Instagram Progress Report');
+    pageTitle.id = 'page-title';
+    mast.appendChild(pageTitle);
     frag.appendChild(mast);
 
     var heroBlock = el('section', 'block hero wrap');
     heroBlock.setAttribute('aria-labelledby', 'compare-heading');
-    var kicker = el('p', 'eyebrow');
-    appendRich(kicker, isBlank(hero.kicker) ? 'Progress report' : hero.kicker, data, change);
-    heroBlock.appendChild(kicker);
 
-    heroBlock.appendChild(el('h2', 'pair__title', 'Views, month over month'));
+    var viewsTitle = el('h2', 'pair__title', 'Views, month over month');
+    viewsTitle.id = 'compare-heading';
+    heroBlock.appendChild(viewsTitle);
 
-    var h1 = el('h1', 'pair');
-    h1.id = 'compare-heading';
-    var hiddenLead = 'Social progress report';
-    if (!isBlank(data.client)) hiddenLead = data.client + ' social progress report';
-    h1.appendChild(el('span', 'visually-hidden', hiddenLead + '. '));
+    var h1 = el('div', 'pair');
     var postingCol = periodColumn(data.postingPeriod, 'While posting');
     var haltCol = periodColumn(data.postHalt, 'When Nativz took over');
     h1.appendChild(postingCol);
