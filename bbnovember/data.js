@@ -50,7 +50,7 @@ window.BBREPORT_DATA = {
     /* Shown while postHalt.views is null. */
     dekPending: "The first window is the thirty days Chalant was posting to the {{client}} {{platform}}. The second is the thirty days when {{handoffFirm}} took over, and it is not in yet.",
     /* Shown once both view totals are numbers. {{changeSentence}} is computed. */
-    dekComplete: "The first window is the thirty days Chalant was posting to the {{client}} {{platform}}. The second is the thirty days when {{handoffFirm}} took over."
+    dekComplete: ""
   },
 
   /*
